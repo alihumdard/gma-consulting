@@ -23,7 +23,12 @@ export function Testimonials({ eyebrow, title, text, items, labels }: Props) {
   const go = (step: number) => setI((v) => (v + step + n) % n);
 
   useEffect(() => {
-    if (paused || n < 2 || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    if (
+      paused ||
+      n < 2 ||
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches
+    )
+      return;
     const t = window.setTimeout(() => setI((v) => (v + 1) % n), 7000);
     return () => window.clearTimeout(t);
   }, [i, paused, n]);
@@ -32,14 +37,28 @@ export function Testimonials({ eyebrow, title, text, items, labels }: Props) {
     "absolute top-1/2 z-10 grid size-10 -translate-y-1/2 place-items-center rounded-full border border-black/10 bg-white shadow-sm transition-all duration-300 hover:border-gold hover:bg-gold hover:text-white";
 
   return (
-    <section className="bg-[#fcf9f4] py-12 lg:py-14" onMouseEnter={() => setPaused(true)} onMouseLeave={() => setPaused(false)}>
+    <section
+      className="bg-[#fcf9f4] py-12 lg:py-14"
+      onMouseEnter={() => setPaused(true)}
+      onMouseLeave={() => setPaused(false)}
+    >
       <div className="relative mx-auto max-w-[1240px] px-16">
         {n > 1 && (
           <>
-            <button type="button" aria-label={labels.previous} onClick={() => go(-1)} className={`${arrow} left-3`}>
+            <button
+              type="button"
+              aria-label={labels.previous}
+              onClick={() => go(-1)}
+              className={`${arrow} left-3`}
+            >
               <ChevronLeft className="size-5" />
             </button>
-            <button type="button" aria-label={labels.next} onClick={() => go(1)} className={`${arrow} right-3`}>
+            <button
+              type="button"
+              aria-label={labels.next}
+              onClick={() => go(1)}
+              className={`${arrow} right-3`}
+            >
               <ChevronRight className="size-5" />
             </button>
           </>
@@ -52,29 +71,65 @@ export function Testimonials({ eyebrow, title, text, items, labels }: Props) {
             <p className="mt-2 text-[15px] text-grey">{text}</p>
           </Reveal>
 
-          <div className="relative min-h-[190px]" aria-live="polite">
-            {items.map((t, idx) => (
-              <figure
-                key={t.name}
-                aria-hidden={idx !== i}
-                className={`absolute inset-0 transition-all duration-700 ${idx === i ? "translate-x-0 opacity-100" : "pointer-events-none translate-x-6 opacity-0"}`}
-              >
-                <blockquote className="flex gap-3">
-                  <span aria-hidden className="-mt-3 font-serif text-[64px] font-bold leading-none text-gold">
-                    “
-                  </span>
-                  <p className="text-[16px] italic leading-relaxed text-ink/90">{t.quote}</p>
-                </blockquote>
-                <figcaption className="mt-4 flex items-center gap-4 pl-12">
-                  <Image src={t.photo} alt="" width={56} height={56} className="size-14 rounded-full object-cover shadow-md ring-2 ring-white" />
-                  <div>
-                    <p className="text-[15px] font-bold">{t.name}</p>
-                    <p className="text-[13px] text-grey">{t.role}</p>
-                    <span aria-hidden className="mt-1.5 block h-[2px] w-14 bg-gold/60" />
-                  </div>
-                </figcaption>
-              </figure>
-            ))}
+          {/* All quotes share one grid cell: the box is as tall as the longest quote, and stays
+              vertically centred against the heading. */}
+          <div>
+            <div className="grid" aria-live="polite">
+              {items.map((t, idx) => (
+                <figure
+                  key={t.name}
+                  aria-hidden={idx !== i}
+                  className={`[grid-area:1/1] self-center transition-all duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] ${
+                    idx === i
+                      ? "translate-x-0 opacity-100"
+                      : "pointer-events-none translate-x-6 opacity-0"
+                  }`}
+                >
+                  <blockquote className="flex gap-3">
+                    <span
+                      aria-hidden
+                      className="-mt-3 font-serif text-[64px] font-bold leading-none text-gold"
+                    >
+                      “
+                    </span>
+                    <p className="text-[16px] italic leading-relaxed text-ink/90">
+                      {t.quote}
+                    </p>
+                  </blockquote>
+                  <figcaption className="mt-4 flex items-center gap-4 pl-12">
+                    <Image
+                      src={t.photo}
+                      alt=""
+                      width={56}
+                      height={56}
+                      className="size-14 rounded-full object-cover shadow-md ring-2 ring-white"
+                    />
+                    <div>
+                      <p className="text-[15px] font-bold">{t.name}</p>
+                      <p className="text-[13px] text-grey">{t.role}</p>
+                      <span
+                        aria-hidden
+                        className="mt-1.5 block h-[2px] w-14 bg-gold/60"
+                      />
+                    </div>
+                  </figcaption>
+                </figure>
+              ))}
+            </div>
+            {n > 1 && (
+              <div className="mt-5 flex gap-2 pl-12">
+                {items.map((t, idx) => (
+                  <button
+                    key={t.name}
+                    type="button"
+                    aria-label={`${idx + 1} / ${n}`}
+                    aria-current={idx === i}
+                    onClick={() => setI(idx)}
+                    className={`h-2 rounded-full transition-all duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] ${idx === i ? "w-7 bg-gold" : "w-2 bg-ink/20 hover:bg-ink/40"}`}
+                  />
+                ))}
+              </div>
+            )}
           </div>
         </div>
       </div>

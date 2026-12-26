@@ -237,6 +237,24 @@ export const testimonials: { quote: L; name: string; role: L; photo: string }[] 
     role: { fr: "Directeur administratif", en: "Administrative Director" },
     photo: `${IMG}/avatar-3.jpg`,
   },
+  {
+    quote: {
+      fr: "Leur accompagnement stratégique nous a permis de structurer notre programme et d’atteindre nos objectifs plus rapidement.",
+      en: "Their strategic support helped us structure our programme and reach our objectives faster.",
+    },
+    name: "Mme Fatouma Souley",
+    role: { fr: "Chargée de programme", en: "Programme Officer" },
+    photo: `${IMG}/avatar-4.jpg`,
+  },
+  {
+    quote: {
+      fr: "Une équipe réactive et créative qui a su donner de la visibilité à notre événement institutionnel. Un vrai partenaire.",
+      en: "A responsive, creative team that gave our institutional event real visibility. A true partner.",
+    },
+    name: "M. Abdoulaye Moussa",
+    role: { fr: "Directeur des opérations", en: "Operations Director" },
+    photo: `${IMG}/avatar-5.jpg`,
+  },
 ];
 
 // Placeholder logos until the client sends the partner logo files.
