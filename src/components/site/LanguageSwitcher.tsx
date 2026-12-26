@@ -1,0 +1,102 @@
+"use client";
+
+import Link from "next/link";
+import { useEffect, useRef, useState } from "react";
+import { Check, ChevronDown } from "lucide-react";
+import type { Locale } from "@/lib/i18n";
+
+/* SVG flags: emoji flags do not render on Windows. */
+export function FlagFR({ className = "" }: { className?: string }) {
+  return (
+    <svg viewBox="0 0 3 2" className={`overflow-hidden rounded-[2px] ${className}`} aria-hidden>
+      <rect width="1" height="2" fill="#0055A4" />
+      <rect x="1" width="1" height="2" fill="#fff" />
+      <rect x="2" width="1" height="2" fill="#EF4135" />
+    </svg>
+  );
+}
+
+export function FlagGB({ className = "" }: { className?: string }) {
+  return (
+    <svg viewBox="0 0 60 30" className={`overflow-hidden rounded-[2px] ${className}`} aria-hidden>
+      <clipPath id="gb-clip">
+        <path d="M30 15h30v15zv15H0zH0V0zV0h30z" />
+      </clipPath>
+      <path d="M0 0v30h60V0z" fill="#012169" />
+      <path d="M0 0l60 30m0-30L0 30" stroke="#fff" strokeWidth="6" />
+      <path d="M0 0l60 30m0-30L0 30" clipPath="url(#gb-clip)" stroke="#C8102E" strokeWidth="4" />
+      <path d="M30 0v30M0 15h60" stroke="#fff" strokeWidth="10" />
+      <path d="M30 0v30M0 15h60" stroke="#C8102E" strokeWidth="6" />
+    </svg>
+  );
+}
+
+export const languages: { code: Locale; label: string; Flag: typeof FlagFR }[] = [
+  { code: "fr", label: "Français", Flag: FlagFR },
+  { code: "en", label: "English", Flag: FlagGB },
+];
+
+/** Dropdown: flag + code + chevron. Each option links to the same page in the other language. */
+export function LanguageSwitcher({ lang, hrefFor, className = "" }: { lang: Locale; hrefFor: (l: Locale) => string; className?: string }) {
+  const [open, setOpen] = useState(false);
+  const ref = useRef<HTMLDivElement>(null);
+  const current = languages.find((l) => l.code === lang) ?? languages[0];
+
+  useEffect(() => {
+    if (!open) return;
+    const onClick = (e: MouseEvent) => {
+      if (!ref.current?.contains(e.target as Node)) setOpen(false);
+    };
+    const onKey = (e: KeyboardEvent) => e.key === "Escape" && setOpen(false);
+    document.addEventListener("mousedown", onClick);
+    document.addEventListener("keydown", onKey);
+    return () => {
+      document.removeEventListener("mousedown", onClick);
+      document.removeEventListener("keydown", onKey);
+    };
+  }, [open]);
+
+  return (
+    <div ref={ref} className={`relative ${className}`}>
+      <button
+        type="button"
+        onClick={() => setOpen((v) => !v)}
+        aria-haspopup="menu"
+        aria-expanded={open}
+        aria-label={current.label}
+        className={`flex items-center gap-2 rounded-lg border px-3 py-2 text-[13.5px] font-bold transition-colors duration-200 ${
+          open ? "border-gold/50 bg-cream" : "border-black/10 bg-neutral-50 hover:border-gold/40 hover:bg-cream"
+        }`}
+      >
+        <current.Flag className="h-[14px] w-[21px] shadow-[0_0_0_1px_rgb(0_0_0/0.08)]" />
+        {current.code.toUpperCase()}
+        <ChevronDown className={`size-4 text-neutral-500 transition-transform duration-300 ${open ? "rotate-180" : ""}`} aria-hidden />
+      </button>
+
+      <div
+        role="menu"
+        className={`absolute right-0 top-full z-20 mt-2 w-44 origin-top-right rounded-xl border border-black/5 bg-white p-1.5 shadow-xl transition-all duration-300 ease-[cubic-bezier(0.32,0.72,0,1)] ${
+          open ? "visible translate-y-0 scale-100 opacity-100" : "invisible -translate-y-1 scale-95 opacity-0"
+        }`}
+      >
+        {languages.map(({ code, label, Flag }) => (
+          <Link
+            key={code}
+            href={hrefFor(code)}
+            hrefLang={code}
+            role="menuitem"
+            tabIndex={open ? 0 : -1}
+            onClick={() => setOpen(false)}
+            className={`flex items-center gap-3 rounded-lg px-3 py-2.5 text-[14px] font-semibold transition-colors ${
+              code === lang ? "bg-cream text-gold-dark" : "hover:bg-neutral-50"
+            }`}
+          >
+            <Flag className="h-[14px] w-[21px] shadow-[0_0_0_1px_rgb(0_0_0/0.08)]" />
+            <span className="flex-1">{label}</span>
+            {code === lang && <Check className="size-4" aria-hidden />}
+          </Link>
+        ))}
+      </div>
+    </div>
+  );
+}

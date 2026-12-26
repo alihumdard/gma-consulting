@@ -6,6 +6,7 @@ import { useEffect, useState } from "react";
 import { ArrowRight, ChevronDown, Menu, X } from "lucide-react";
 import type { Dictionary } from "@/app/[lang]/dictionaries";
 import type { Locale } from "@/lib/i18n";
+import { LanguageSwitcher, languages } from "./LanguageSwitcher";
 import { Logo } from "./Logo";
 
 type Props = {
@@ -28,8 +29,11 @@ export function Header({ lang, nav, services }: Props) {
 
   // Lock page scroll while the mobile menu is open. Menu links close it on click.
   useEffect(() => {
+    const onKey = (e: KeyboardEvent) => e.key === "Escape" && setOpen(false);
+    document.addEventListener("keydown", onKey);
     document.body.style.overflow = open ? "hidden" : "";
     return () => {
+      document.removeEventListener("keydown", onKey);
       document.body.style.overflow = "";
     };
   }, [open]);
@@ -49,6 +53,7 @@ export function Header({ lang, nav, services }: Props) {
   const switchTo = (l: Locale) => pathname.replace(/^\/(fr|en)(?=\/|$)/, `/${l}`);
 
   return (
+    <>
     <header
       className={`sticky top-0 z-50 bg-white transition-shadow duration-300 ${scrolled ? "shadow-[0_6px_24px_-12px_rgb(0_0_0/0.25)]" : ""}`}
     >
@@ -74,7 +79,7 @@ export function Header({ lang, nav, services }: Props) {
                   {link.dropdown && <ChevronDown className="size-3.5 transition-transform duration-300 group-hover/dd:rotate-180" aria-hidden />}
                 </Link>
                 {link.dropdown && (
-                  <div className="invisible absolute left-1/2 top-full z-10 w-64 -translate-x-1/2 translate-y-2 pt-3 opacity-0 transition-all duration-300 group-hover/dd:visible group-hover/dd:translate-y-0 group-hover/dd:opacity-100 group-focus-within/dd:visible group-focus-within/dd:translate-y-0 group-focus-within/dd:opacity-100">
+                  <div className="invisible absolute left-1/2 top-full z-10 w-64 -translate-x-1/2 translate-y-2 scale-[0.98] pt-3 opacity-0 transition-all duration-300 ease-[cubic-bezier(0.32,0.72,0,1)] group-hover/dd:visible group-hover/dd:scale-100 group-focus-within/dd:scale-100 group-hover/dd:translate-y-0 group-hover/dd:opacity-100 group-focus-within/dd:visible group-focus-within/dd:translate-y-0 group-focus-within/dd:opacity-100">
                     <ul className="overflow-hidden rounded-xl border border-black/5 bg-white p-2 shadow-xl">
                       {services.map((s) => (
                         <li key={s.slug}>
@@ -104,15 +109,7 @@ export function Header({ lang, nav, services }: Props) {
         </nav>
 
         <div className="flex items-center gap-3">
-          <div className="hidden items-center rounded-md bg-neutral-100 px-3.5 py-2 text-[13.5px] font-bold sm:flex">
-            <Link href={switchTo("fr")} hrefLang="fr" className={lang === "fr" ? "text-ink" : "text-neutral-400 hover:text-ink"}>
-              FR
-            </Link>
-            <span className="mx-2 h-3.5 w-px bg-gold" aria-hidden />
-            <Link href={switchTo("en")} hrefLang="en" className={lang === "en" ? "text-ink" : "text-neutral-400 hover:text-ink"}>
-              EN
-            </Link>
-          </div>
+          <LanguageSwitcher lang={lang} hrefFor={switchTo} className="hidden sm:block" />
           <Link
             href={`${base}/quote`}
             className="btn-gold group hidden items-center gap-2 whitespace-nowrap rounded-md px-5 py-2.5 text-[14px] font-bold sm:inline-flex"
@@ -132,14 +129,19 @@ export function Header({ lang, nav, services }: Props) {
         </div>
       </div>
 
+    </header>
+
       {/* Mobile menu */}
       <div
-        className={`fixed inset-0 z-[60] bg-black/50 transition-opacity duration-300 xl:hidden ${open ? "opacity-100" : "pointer-events-none opacity-0"}`}
+        className={`fixed inset-0 z-[60] bg-black/45 backdrop-blur-[2px] transition-opacity duration-500 ease-[cubic-bezier(0.32,0.72,0,1)] xl:hidden ${open ? "opacity-100" : "pointer-events-none opacity-0"}`}
         onClick={() => setOpen(false)}
         aria-hidden
       />
       <aside
-        className={`fixed inset-y-0 right-0 z-[61] flex w-[86%] max-w-sm flex-col bg-white shadow-2xl transition-[transform,visibility] duration-300 xl:hidden ${open ? "visible translate-x-0" : "invisible translate-x-full"}`}
+        className={`fixed inset-y-0 right-0 z-[61] flex w-[86%] max-w-sm flex-col bg-white shadow-2xl transition-[translate,visibility] duration-500 ease-[cubic-bezier(0.32,0.72,0,1)] xl:hidden ${open ? "visible translate-x-0" : "invisible translate-x-full"}`}
+        role="dialog"
+        aria-modal="true"
+        aria-label={nav.menu}
         aria-hidden={!open}
       >
         <div className="flex items-center justify-between border-b border-black/5 px-6 py-5">
@@ -153,7 +155,7 @@ export function Header({ lang, nav, services }: Props) {
             <li
               key={link.href}
               style={{ transitionDelay: open ? `${80 + i * 40}ms` : "0ms" }}
-              className={`transition-all duration-300 ${open ? "translate-x-0 opacity-100" : "translate-x-6 opacity-0"}`}
+              className={`transition-[translate,opacity] duration-500 ease-[cubic-bezier(0.32,0.72,0,1)] ${open ? "translate-x-0 opacity-100" : "translate-x-8 opacity-0"}`}
             >
               <Link
                 href={link.href}
@@ -167,15 +169,22 @@ export function Header({ lang, nav, services }: Props) {
           ))}
         </ul>
         <div className="space-y-3 border-t border-black/5 p-6">
-          <div className="flex justify-center gap-6 text-[15px] font-bold">
-            <Link href={switchTo("fr")} tabIndex={open ? 0 : -1}
-                onClick={() => setOpen(false)} className={lang === "fr" ? "text-gold" : "text-neutral-400"}>
-              Français
-            </Link>
-            <Link href={switchTo("en")} tabIndex={open ? 0 : -1}
-                onClick={() => setOpen(false)} className={lang === "en" ? "text-gold" : "text-neutral-400"}>
-              English
-            </Link>
+          <div className="grid grid-cols-2 gap-2">
+            {languages.map(({ code, label, Flag }) => (
+              <Link
+                key={code}
+                href={switchTo(code)}
+                hrefLang={code}
+                tabIndex={open ? 0 : -1}
+                onClick={() => setOpen(false)}
+                className={`flex items-center justify-center gap-2 rounded-lg border px-3 py-2.5 text-[14px] font-bold ${
+                  code === lang ? "border-gold/50 bg-cream text-gold-dark" : "border-black/10 hover:bg-neutral-50"
+                }`}
+              >
+                <Flag className="h-[14px] w-[21px]" />
+                {label}
+              </Link>
+            ))}
           </div>
           <Link
             href={`${base}/quote`}
@@ -188,6 +197,6 @@ export function Header({ lang, nav, services }: Props) {
           </Link>
         </div>
       </aside>
-    </header>
+    </>
   );
 }

@@ -8,10 +8,10 @@ Bilingual (FR/EN) website and the `/admin` panel. Content comes from the Laravel
 ```bash
 npm install
 cp .env.example .env.local   # set REVALIDATE_SECRET to the same value as in api/.env
-npm run dev                  # http://localhost:3020  ( / redirects to /fr )
+npm run dev                  # http://localhost:4710  ( / redirects to /fr )
 ```
 
-The API must be running at `API_URL` (default `http://localhost:8020/api/v1`).
+The API must be running at `API_URL` (default `http://localhost:8710/api/v1`).
 
 ## Structure
 

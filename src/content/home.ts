@@ -35,20 +35,20 @@ export const heroSlides = [
   },
   {
     image: `${IMG}/hero-2.jpg`,
-    titleTop: { fr: "Des événements", en: "Events that" },
-    titleAccent: { fr: "qui marquent", en: "leave a mark" },
+    titleTop: { fr: "Des idées", en: "Ideas into" },
+    titleAccent: { fr: "en actions", en: "action" },
     text: {
-      fr: "Séminaires, conférences et cérémonies institutionnelles : nous concevons et coordonnons chaque détail, de la logistique à la communication.",
-      en: "Seminars, conferences and institutional ceremonies: we design and coordinate every detail, from logistics to communication.",
+      fr: "De la planification à la livraison, nous pilotons vos projets avec méthode pour transformer chaque idée en résultat concret et mesurable.",
+      en: "From planning to delivery, we manage your projects with method to turn every idea into a concrete, measurable result.",
     },
   },
   {
     image: `${IMG}/hero-3.jpg`,
-    titleTop: { fr: "Votre marque,", en: "Your brand," },
-    titleAccent: { fr: "mise en valeur", en: "brought to life" },
+    titleTop: { fr: "Une vision", en: "A strategic" },
+    titleAccent: { fr: "stratégique", en: "vision" },
     text: {
-      fr: "Des produits promotionnels personnalisés et de qualité pour renforcer votre visibilité auprès de vos partenaires et de vos équipes.",
-      en: "Quality custom promotional products that strengthen your visibility with your partners and your teams.",
+      fr: "Un partenaire local avec une perspective régionale, pour définir vos priorités et prendre les bonnes décisions au bon moment.",
+      en: "A local partner with a regional perspective, helping you set priorities and make the right decisions at the right time.",
     },
   },
 ];

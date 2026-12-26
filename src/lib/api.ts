@@ -1,7 +1,7 @@
 import { cacheLife, cacheTag } from "next/cache";
 import type { Locale } from "./i18n";
 
-const API_URL = process.env.API_URL ?? "http://localhost:8020/api/v1";
+const API_URL = process.env.API_URL ?? "http://localhost:8710/api/v1";
 
 /**
  * Cached GET to the public Laravel API.
