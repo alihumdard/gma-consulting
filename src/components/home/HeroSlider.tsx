@@ -64,7 +64,7 @@ export function HeroSlider({ slides, eyebrow, quoteLabel, quoteHref, whatsappLab
             >
               {/* Full background. The subject is on the right, so phones show the image's right-hand part and the
                   slow zoom grows from the right edge, keeping the subject in frame. */}
-              <div className={`absolute inset-0 origin-right ${isActive ? "animate-ken-burns-soft sm:animate-ken-burns" : ""}`}>
+              <div className={`absolute inset-0 origin-center sm:origin-right ${isActive ? "animate-ken-burns" : ""}`}>
                 <Image src={slide.image} alt="" fill priority={i === 0} sizes="100vw" className="object-cover object-[68%_center] sm:object-right" />
               </div>
               {/* Readability overlay: phones darken evenly with a little extra at the bottom; larger screens darken the text side */}

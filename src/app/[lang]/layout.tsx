@@ -13,6 +13,8 @@ import "../globals.css";
 
 export const metadata: Metadata = {
   title: { default: "GMA Consulting", template: "%s | GMA Consulting" },
+  // The site has its own FR/EN versions: stop the browser from machine-translating one into the other
+  other: { google: "notranslate" },
 };
 
 export async function generateStaticParams() {
@@ -25,7 +27,7 @@ export default async function SiteLayout({ children }: LayoutProps<"/[lang]">) {
   const [dict, settings] = await Promise.all([getDictionary(), getSettings(lang)]);
 
   return (
-    <html lang={lang} className={`${manrope.variable} antialiased`}>
+    <html lang={lang} translate="no" className={`notranslate ${manrope.variable} antialiased`}>
       <body className="min-h-screen font-sans">
         <div aria-hidden className="scroll-progress" />
         {/* Without JavaScript, show content that would otherwise wait for the scroll reveal */}
