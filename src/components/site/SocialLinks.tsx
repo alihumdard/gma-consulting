@@ -27,9 +27,9 @@ export function SocialLinks({
             aria-label={label}
             target={links[key] ? "_blank" : undefined}
             rel="noopener noreferrer"
-            className="block transition-all duration-300 hover:-translate-y-0.5 hover:text-gold"
+            className="flex transition-colors duration-300 hover:text-gold"
           >
-            <Icon className={iconClass} />
+            <Icon className={`shrink-0 overflow-visible ${iconClass}`} />
           </a>
         </li>
       ))}

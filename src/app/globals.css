@@ -79,10 +79,10 @@ body {
   opacity: 0;
   transition:
     opacity 1.6s cubic-bezier(0.16, 1, 0.3, 1),
-    transform 1.7s cubic-bezier(0.16, 1, 0.3, 1),
-    filter 1.6s cubic-bezier(0.16, 1, 0.3, 1);
-  will-change: opacity, transform;
+    transform 1.7s cubic-bezier(0.16, 1, 0.3, 1);
 }
+/* GPU layer only while waiting to animate; once shown, render normally so small icons and text stay sharp */
+.reveal:not(.is-visible) { will-change: opacity, transform; }
 .reveal[data-reveal="up"] { transform: translateY(36px); }
 .reveal[data-reveal="left"] { transform: translateX(-48px); }
 .reveal[data-reveal="right"] { transform: translateX(48px); }
@@ -99,7 +99,6 @@ body {
 .reveal.is-visible {
   opacity: 1;
   transform: none;
-  filter: none;
 }
 
 /* Thin gold reading-progress bar driven by page scroll (no JS) */
