@@ -65,7 +65,7 @@ export function ProjectsSection({ eyebrow, title, allLabel, cta, ctaHref, empty,
               href={p.href}
               className="group block h-full overflow-hidden rounded-xl bg-white shadow-[0_4px_18px_-10px_rgb(0_0_0/0.2)] transition-all duration-300 hover:-translate-y-1.5 hover:shadow-[0_22px_40px_-20px_rgb(0_0_0/0.35)]"
             >
-              <div data-demo className="relative aspect-[2/1] overflow-hidden">
+              <div data-demo className="relative aspect-[8/3] overflow-hidden">
                 <Image
                   src={p.image}
                   alt={p.title}
