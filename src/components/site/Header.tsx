@@ -138,7 +138,7 @@ export function Header({ lang, nav, services }: Props) {
 
       {/* Mobile menu */}
       <div
-        className={`fixed inset-0 z-[60] touch-none bg-black/45 backdrop-blur-[2px] transition-opacity duration-500 ease-[cubic-bezier(0.32,0.72,0,1)] xl:hidden ${open ? "opacity-100" : "pointer-events-none opacity-0"}`}
+        className={`fixed inset-0 z-[60] touch-none bg-black/50 transition-opacity duration-500 ease-[cubic-bezier(0.32,0.72,0,1)] xl:hidden ${open ? "opacity-100" : "pointer-events-none opacity-0"}`}
         onClick={() => setOpen(false)}
         aria-hidden
       />

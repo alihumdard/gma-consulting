@@ -30,7 +30,8 @@ export function Reveal({
           io.disconnect();
         }
       },
-      { threshold: 0.15, rootMargin: "0px 0px -40px 0px" },
+      // Start once the element is well inside the screen (not at the very bottom edge), so the motion is seen.
+      { threshold: 0.2, rootMargin: "0px 0px -15% 0px" },
     );
     io.observe(el);
     return () => io.disconnect();
