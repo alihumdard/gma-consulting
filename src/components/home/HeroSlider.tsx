@@ -115,16 +115,16 @@ export function HeroSlider({ slides, eyebrow, quoteLabel, quoteHref, whatsappLab
                   {slide.text}
                 </p>
                 <div className="animate-fade-up mt-6 inline-grid max-w-full grid-cols-2 gap-2.5 sm:mt-8 sm:flex sm:flex-wrap sm:gap-4" style={{ animationDelay: "1000ms" }}>
-                  <Link href={quoteHref} className="btn-gold group flex items-center justify-center gap-1.5 rounded-md px-3 py-3 text-[13.5px] font-bold sm:gap-2 sm:px-6 sm:py-3.5 sm:text-[15px]">
+                  <Link href={quoteHref} className="btn-gold group flex items-center justify-center gap-1.5 whitespace-nowrap rounded-md px-2.5 py-3 text-[13px] font-bold sm:gap-2 sm:px-6 sm:py-3.5 sm:text-[15px]">
                     {quoteLabel}
-                    <ArrowRight className="arrow-nudge size-4" aria-hidden />
+                    <ArrowRight className="arrow-nudge size-3.5 sm:size-4" aria-hidden />
                   </Link>
                   <a
                     href={whatsappHref}
                     target="_blank"
                     rel="noopener noreferrer"
                     data-track="whatsapp_click"
-                    className="group/wa flex items-center justify-center gap-2 rounded-md border border-white/80 px-3 py-3 text-[13.5px] font-bold sm:gap-2.5 sm:px-6 sm:py-3.5 sm:text-[15px] transition-colors duration-300 hover:border-white hover:bg-white hover:text-ink"
+                    className="group/wa flex items-center justify-center gap-2 whitespace-nowrap rounded-md border border-white/80 px-2.5 py-3 text-[13px] font-bold sm:gap-2.5 sm:px-6 sm:py-3.5 sm:text-[15px] transition-colors duration-300 hover:border-white hover:bg-white hover:text-ink"
                   >
                     <WhatsappIcon className="size-5 transition-colors duration-300 group-hover/wa:text-[#25D366]" />
                     {whatsappLabel}
