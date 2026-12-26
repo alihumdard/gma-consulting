@@ -33,7 +33,7 @@ export function ProductsBand({ eyebrow, title, text, cta, href, items }: Props) 
               <Link
                 href={href}
                 data-demo="short"
-                className="group relative block aspect-[5/4] overflow-hidden rounded-lg bg-[#e6ddd7] shadow-[0_10px_30px_-12px_rgb(0_0_0/0.6)] ring-1 ring-white/10 transition-all duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] hover:-translate-y-1.5 hover:shadow-[0_22px_40px_-14px_rgb(0_0_0/0.75)] hover:ring-gold/50"
+                className="group relative block aspect-[5/4] overflow-hidden after:transition-opacity after:duration-300 hover:after:opacity-0 rounded-lg bg-[#e6ddd7] shadow-[0_10px_30px_-12px_rgb(0_0_0/0.6)] ring-1 ring-white/10 transition-all duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] hover:-translate-y-1.5 hover:shadow-[0_22px_40px_-14px_rgb(0_0_0/0.75)] hover:ring-gold/50"
               >
                 {/* The square product photo sits centred in the wider tile; its sides fade into the tile colour */}
                 <div className="absolute inset-y-0 left-1/2 aspect-square -translate-x-1/2 [mask-image:linear-gradient(90deg,transparent,#000_14%,#000_86%,transparent)]">
@@ -45,7 +45,7 @@ export function ProductsBand({ eyebrow, title, text, cta, href, items }: Props) 
                     className="object-cover transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.08]"
                   />
                 </div>
-                <span className="absolute inset-x-0 bottom-0 translate-y-full bg-gradient-to-t from-black/80 to-transparent px-3 pb-2.5 pt-6 text-[13px] font-semibold transition-transform duration-300 group-hover:translate-y-0">
+                <span className="absolute inset-x-0 bottom-0 translate-y-full bg-gradient-to-t from-black/90 via-black/70 to-transparent px-3 pb-3 pt-8 text-center text-[14px] font-bold text-white transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:translate-y-0">
                   {item.name}
                 </span>
               </Link>
