@@ -98,13 +98,13 @@ export function HeroSlider({ slides, eyebrow, quoteLabel, quoteHref, whatsappLab
                 {/* Each title line rises out of its own mask */}
                 <h1 className="mt-4 font-bold tracking-[-0.025em]">
                   <span className="-mb-[0.3em] block overflow-hidden pb-[0.3em]">
-                    <span className="animate-line-up block text-[34px] leading-[1.1] sm:text-[54px] lg:text-[64px] lg:leading-[68px]" style={{ animationDelay: "200ms" }}>
+                    <span className="animate-line-up block text-[32px] leading-[1.1] sm:text-[54px] lg:text-[64px] lg:leading-[68px]" style={{ animationDelay: "200ms" }}>
                       {slide.titleTop}
                     </span>
                   </span>
                   <span className="-mb-[0.3em] mt-1 block overflow-hidden pb-[0.3em]">
                     <span
-                      className="animate-line-up block text-[34px] leading-[1.1] text-gold sm:text-[54px] lg:text-[64px] lg:leading-[68px]"
+                      className="animate-line-up block text-[32px] leading-[1.1] text-gold sm:text-[54px] lg:text-[64px] lg:leading-[68px]"
                       style={{ animationDelay: "420ms" }}
                     >
                       {slide.titleAccent}

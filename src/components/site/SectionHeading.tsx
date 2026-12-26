@@ -22,7 +22,7 @@ export function SectionTitle({
   as?: "h1" | "h2" | "h3";
 }) {
   return (
-    <Tag className={`text-[30px] font-bold leading-[1.15] tracking-[-0.02em] sm:text-[38px] lg:text-[44px] lg:leading-[50px] ${className}`}>
+    <Tag className={`text-[26px] font-bold leading-[1.2] tracking-[-0.02em] sm:text-[36px] sm:leading-[1.15] lg:text-[44px] lg:leading-[50px] ${className}`}>
       {children}
     </Tag>
   );
