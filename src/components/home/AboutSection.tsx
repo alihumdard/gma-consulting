@@ -26,11 +26,11 @@ export function AboutSection({ buildingImage, teamImage, eyebrow, title, text, p
         <polygon points="200,0 228,0 300,300 286,300" opacity="0.7" />
       </svg>
 
-      <div className="relative mx-auto grid max-w-[1240px] items-center gap-10 px-6 lg:grid-cols-[1.1fr_1fr] lg:items-stretch lg:gap-12">
+      <div className="relative mx-auto grid max-w-[1240px] items-center gap-10 px-6 lg:grid-cols-[1fr_1fr] lg:gap-12">
         {/* Building photo fills the column height (so both columns line up top and bottom);
             the team photo overlaps its bottom-right corner in a white frame, as in mockup 01. */}
-        <Reveal variant="mask" className="lg:h-full">
-          <div className="relative aspect-[16/10] lg:aspect-auto lg:h-full lg:min-h-[340px]">
+        <Reveal variant="mask">
+          <div className="relative aspect-[16/10] lg:aspect-[16/11]">
             <div data-demo className="absolute bottom-[14%] left-0 top-0 w-[86%] overflow-hidden rounded-2xl lg:bottom-[9%] lg:w-[76%]">
               <Image src={buildingImage} alt="GMA Consulting" fill sizes="(min-width: 1024px) 440px, 72vw" className="object-cover object-[52%_center]" />
             </div>
@@ -42,7 +42,7 @@ export function AboutSection({ buildingImage, teamImage, eyebrow, title, text, p
 
         <Reveal variant="right">
           <Eyebrow>{eyebrow}</Eyebrow>
-          <SectionTitle className="mt-1.5 max-w-md">{title}</SectionTitle>
+          <SectionTitle className="mt-1.5 max-w-[540px] lg:!text-[36px] lg:!leading-[44px]">{title}</SectionTitle>
           <p className="mt-2.5 max-w-[520px] text-[14.5px] leading-relaxed text-ink/75">{text}</p>
 
           <div className="mt-5 grid items-center gap-5 sm:grid-cols-[1fr_auto]">
