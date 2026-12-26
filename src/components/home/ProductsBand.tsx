@@ -20,8 +20,8 @@ export function ProductsBand({ eyebrow, title, text, cta, href, items }: Props) 
         <Reveal variant="left">
           <Eyebrow className="!text-white/80">{eyebrow}</Eyebrow>
           <h2 className="mt-1.5 text-[24px] font-bold leading-[29px] tracking-[-0.02em]">{title}</h2>
-          <p className="mt-2 max-w-[260px] text-[13.5px] leading-snug text-white/80">{text}</p>
-          <Link href={href} className="btn-gold group mt-4 inline-flex items-center gap-2 rounded-md px-5 py-2.5 text-[13.5px] font-bold">
+          <p className="mt-1.5 max-w-[270px] text-[13px] leading-snug text-white/80">{text}</p>
+          <Link href={href} className="btn-gold group mt-3.5 inline-flex items-center gap-2 rounded-md px-5 py-2.5 text-[13.5px] font-bold">
             {cta}
             <ArrowRight className="arrow-nudge size-4" aria-hidden />
           </Link>
@@ -33,7 +33,7 @@ export function ProductsBand({ eyebrow, title, text, cta, href, items }: Props) 
               <Link
                 href={href}
                 data-demo="short"
-                className="group relative block aspect-[5/4] overflow-hidden after:transition-opacity after:duration-300 hover:after:opacity-0 rounded-lg bg-[#e6ddd7] shadow-[0_10px_30px_-12px_rgb(0_0_0/0.6)] ring-1 ring-white/10 transition-all duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] hover:-translate-y-1.5 hover:shadow-[0_22px_40px_-14px_rgb(0_0_0/0.75)] hover:ring-gold/50"
+                className="group relative block aspect-square overflow-hidden after:transition-opacity after:duration-300 hover:after:opacity-0 rounded-lg bg-[#e6ddd7] shadow-[0_10px_30px_-12px_rgb(0_0_0/0.6)] ring-1 ring-white/10 transition-all duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] hover:-translate-y-1.5 hover:shadow-[0_22px_40px_-14px_rgb(0_0_0/0.75)] hover:ring-gold/50"
               >
                 {/* The square product photo sits centred in the wider tile; its sides fade into the tile colour */}
                 <div className="absolute inset-y-0 left-1/2 aspect-square -translate-x-1/2 [mask-image:linear-gradient(90deg,transparent,#000_14%,#000_86%,transparent)]">
