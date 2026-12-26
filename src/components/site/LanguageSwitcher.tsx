@@ -1,7 +1,6 @@
 "use client";
 
-import { useRouter } from "next/navigation";
-import { useEffect, useRef, useState, useTransition } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Check, ChevronDown } from "lucide-react";
 import { LOCALE_COOKIE, type Locale } from "@/lib/i18n";
 
@@ -31,14 +30,17 @@ export function FlagGB({ className = "" }: { className?: string }) {
   );
 }
 
-/** Stores the chosen language in the cookie the proxy reads, then re-renders the current URL. */
+/**
+ * Stores the chosen language in the cookie the proxy reads, then reloads the current URL.
+ * A full reload (not a client refresh) guarantees no page from the other language is reused.
+ */
 export function useChangeLocale(lang: Locale) {
-  const [pending, startTransition] = useTransition();
-  const router = useRouter();
+  const [pending, setPending] = useState(false);
   const change = (code: Locale) => {
     if (code === lang) return;
     document.cookie = `${LOCALE_COOKIE}=${code}; path=/; max-age=31536000; samesite=lax`;
-    startTransition(() => router.refresh());
+    setPending(true);
+    window.location.reload();
   };
   return { change, pending };
 }

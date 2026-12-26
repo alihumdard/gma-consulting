@@ -15,8 +15,8 @@ type Props = {
 
 export function ProductsBand({ eyebrow, title, text, cta, href, items }: Props) {
   return (
-    <section className="bg-[linear-gradient(180deg,#232323,#1b1b1b)] py-16 text-white">
-      <div className="mx-auto grid max-w-[1240px] items-center gap-10 px-6 lg:grid-cols-[330px_1fr]">
+    <section className="bg-[linear-gradient(180deg,#232323,#1b1b1b)] py-10 text-white lg:py-12">
+      <div className="mx-auto grid max-w-[1240px] items-center gap-8 px-6 lg:grid-cols-[300px_1fr] lg:gap-10">
         <Reveal variant="left">
           <Eyebrow>{eyebrow}</Eyebrow>
           <h2 className="mt-2 font-serif text-[28px] font-bold leading-tight sm:text-[32px]">{title}</h2>

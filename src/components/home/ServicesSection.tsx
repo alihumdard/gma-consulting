@@ -16,7 +16,7 @@ type Props = {
 
 export function ServicesSection({ eyebrow, title, cta, ctaHref, learnMore, items }: Props) {
   return (
-    <section className="border-y border-black/[0.04] bg-[#f7f5f1] py-16 lg:py-20">
+    <section className="border-y border-black/[0.04] bg-[#f7f5f1] py-12 lg:py-14">
       <div className="mx-auto max-w-[1240px] px-6">
         <Reveal className="flex flex-wrap items-end justify-between gap-4">
           <div>

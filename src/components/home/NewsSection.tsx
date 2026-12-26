@@ -14,7 +14,7 @@ type Props = {
 
 export function NewsSection({ eyebrow, title, cta, ctaHref, items }: Props) {
   return (
-    <section className="bg-white py-16 lg:py-20">
+    <section className="bg-white py-12 lg:py-14">
       <div className="mx-auto grid max-w-[1240px] gap-6 px-6 lg:grid-cols-[230px_1fr] lg:gap-8">
         <Reveal className="flex items-end justify-between gap-4 lg:block">
           <div>

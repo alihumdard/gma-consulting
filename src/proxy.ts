@@ -25,7 +25,10 @@ export function proxy(request: NextRequest) {
   const lang = hasLocale(cookie) ? cookie : defaultLocale;
   const url = request.nextUrl.clone();
   url.pathname = `/${lang}${pathname === "/" ? "" : pathname}`;
-  return NextResponse.rewrite(url);
+  const res = NextResponse.rewrite(url);
+  // Same URL, different language per cookie: caches must not mix them up.
+  res.headers.set("Vary", "Cookie");
+  return res;
 }
 
 export const config = {

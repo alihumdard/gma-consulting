@@ -78,8 +78,15 @@ body {
 .reveal[data-reveal="left"] { transform: translateX(-48px); }
 .reveal[data-reveal="right"] { transform: translateX(48px); }
 .reveal[data-reveal="zoom"] { transform: scale(0.92); filter: blur(4px); }
-/* Image wipe: uncovers left to right with a slight settle */
-.reveal[data-reveal="mask"] { opacity: 1; clip-path: inset(0 100% 0 0); transform: scale(1.04); }
+/* Image wipe: the child is uncovered left to right with a slight settle.
+   The clip sits on the child so the observed element itself stays "visible" to IntersectionObserver. */
+.reveal[data-reveal="mask"] { opacity: 1; }
+.reveal[data-reveal="mask"] > * {
+  clip-path: inset(0 100% 0 0);
+  transform: scale(1.04);
+  transition: clip-path 1.4s cubic-bezier(0.16, 1, 0.3, 1), transform 1.6s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.reveal[data-reveal="mask"].is-visible > * { clip-path: inset(0 0 0 0); transform: none; }
 .reveal.is-visible {
   opacity: 1;
   transform: none;
@@ -139,7 +146,7 @@ body {
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  .reveal { opacity: 1; transform: none; filter: none; clip-path: none; transition: none; }
+  .reveal, .reveal[data-reveal="mask"] > * { opacity: 1; transform: none; filter: none; clip-path: none; transition: none; }
   .scroll-progress { display: none; }
   *, *::before, *::after {
     animation-duration: 0.01ms !important;

@@ -30,7 +30,7 @@ export default async function SiteLayout({ children }: LayoutProps<"/[lang]">) {
         <div aria-hidden className="scroll-progress" />
         {/* Without JavaScript, show content that would otherwise wait for the scroll reveal */}
         <noscript>
-          <style>{`.reveal{opacity:1!important;transform:none!important}`}</style>
+          <style>{`.reveal,.reveal>*{opacity:1!important;transform:none!important;filter:none!important;clip-path:none!important}`}</style>
         </noscript>
         <TopBar settings={settings} />
         <Header lang={lang} nav={dict.nav} services={services.map((s) => ({ slug: s.slug, title: tr(s.title, lang) }))} />

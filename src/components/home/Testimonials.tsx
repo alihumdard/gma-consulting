@@ -32,7 +32,7 @@ export function Testimonials({ eyebrow, title, text, items, labels }: Props) {
     "absolute top-1/2 z-10 grid size-10 -translate-y-1/2 place-items-center rounded-full border border-black/10 bg-white shadow-sm transition-all duration-300 hover:border-gold hover:bg-gold hover:text-white";
 
   return (
-    <section className="bg-[#fcf9f4] py-16 lg:py-20" onMouseEnter={() => setPaused(true)} onMouseLeave={() => setPaused(false)}>
+    <section className="bg-[#fcf9f4] py-12 lg:py-14" onMouseEnter={() => setPaused(true)} onMouseLeave={() => setPaused(false)}>
       <div className="relative mx-auto max-w-[1240px] px-16">
         {n > 1 && (
           <>
