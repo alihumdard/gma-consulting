@@ -31,9 +31,11 @@ export function Header({ lang, nav, services }: Props) {
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => e.key === "Escape" && setOpen(false);
     document.addEventListener("keydown", onKey);
+    document.documentElement.style.overflow = open ? "hidden" : "";
     document.body.style.overflow = open ? "hidden" : "";
     return () => {
       document.removeEventListener("keydown", onKey);
+      document.documentElement.style.overflow = "";
       document.body.style.overflow = "";
     };
   }, [open]);
@@ -58,7 +60,7 @@ export function Header({ lang, nav, services }: Props) {
       className={`animate-header-in sticky top-0 z-50 bg-white transition-shadow duration-300 ${scrolled ? "shadow-[0_6px_24px_-12px_rgb(0_0_0/0.25)]" : ""}`}
     >
       <div
-        className={`mx-auto flex max-w-[1240px] items-center justify-between gap-5 px-6 transition-all duration-300 ${scrolled ? "h-[84px]" : "h-[92px]"}`}
+        className={`mx-auto flex max-w-[1240px] items-center justify-between gap-5 px-6 transition-all duration-300 ${scrolled ? "h-[64px] sm:h-[84px]" : "h-[72px] sm:h-[92px]"}`}
       >
         <Link href={base} aria-label="GMA Consulting" className="shrink-0">
           <Logo />
@@ -138,19 +140,19 @@ export function Header({ lang, nav, services }: Props) {
         aria-hidden
       />
       <aside
-        className={`fixed inset-y-0 right-0 z-[61] flex w-[86%] max-w-sm flex-col bg-white shadow-2xl transition-[translate,visibility] duration-500 ease-[cubic-bezier(0.32,0.72,0,1)] xl:hidden ${open ? "visible translate-x-0" : "invisible translate-x-full"}`}
+        className={`fixed right-0 top-0 z-[61] flex h-dvh w-[86%] max-w-sm flex-col overflow-hidden overscroll-contain bg-white shadow-2xl transition-[translate,visibility] duration-500 ease-[cubic-bezier(0.32,0.72,0,1)] xl:hidden ${open ? "visible translate-x-0" : "invisible translate-x-full"}`}
         role="dialog"
         aria-modal="true"
         aria-label={nav.menu}
         aria-hidden={!open}
       >
-        <div className="flex items-center justify-between border-b border-black/5 px-6 py-5">
-          <Logo />
+        <div className="flex shrink-0 items-center justify-between border-b border-black/5 px-5 py-3">
+          <Logo className="w-[120px]" />
           <button type="button" onClick={() => setOpen(false)} aria-label={nav.close} className="rounded-md p-2 hover:bg-neutral-100">
             <X className="size-6" />
           </button>
         </div>
-        <ul className="flex-1 overflow-y-auto px-4 py-4">
+        <ul className="min-h-0 flex-1 overflow-y-auto overscroll-contain px-4 py-3">
           {links.map((link, i) => (
             <li
               key={link.href}
@@ -161,14 +163,14 @@ export function Header({ lang, nav, services }: Props) {
                 href={link.href}
                 tabIndex={open ? 0 : -1}
                 onClick={() => setOpen(false)}
-                className={`block rounded-lg px-3 py-3 text-[16px] font-semibold ${isActive(link.href) ? "bg-paper text-ink" : "hover:bg-neutral-50"}`}
+                className={`block rounded-lg px-3 py-2.5 text-[16px] font-semibold ${isActive(link.href) ? "bg-paper text-ink" : "hover:bg-neutral-50"}`}
               >
                 {link.label}
               </Link>
             </li>
           ))}
         </ul>
-        <div className="space-y-3 border-t border-black/5 p-6">
+        <div className="shrink-0 space-y-3 border-t border-black/5 p-5">
           <div translate="no" className="notranslate grid grid-cols-2 gap-2">
             {languages.map(({ code, label, Flag }) => (
               <Link

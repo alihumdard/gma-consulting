@@ -34,7 +34,7 @@ export function Testimonials({ eyebrow, title, text, items, labels }: Props) {
   }, [i, paused, n]);
 
   const arrow =
-    "absolute top-1/2 z-10 grid size-10 -translate-y-1/2 place-items-center rounded-full border border-black/10 bg-white shadow-sm transition-all duration-300 hover:border-gold hover:bg-gold hover:text-white";
+    "absolute top-1/2 z-10 hidden size-10 sm:grid -translate-y-1/2 place-items-center rounded-full border border-black/10 bg-white shadow-sm transition-all duration-300 hover:border-gold hover:bg-gold hover:text-white";
 
   return (
     <section
@@ -42,7 +42,7 @@ export function Testimonials({ eyebrow, title, text, items, labels }: Props) {
       onMouseEnter={() => setPaused(true)}
       onMouseLeave={() => setPaused(false)}
     >
-      <div className="relative mx-auto max-w-[1240px] px-16">
+      <div className="relative mx-auto max-w-[1240px] px-6 sm:px-16">
         {n > 1 && (
           <>
             <button
@@ -88,7 +88,7 @@ export function Testimonials({ eyebrow, title, text, items, labels }: Props) {
                   <blockquote className="flex gap-3">
                     <span
                       aria-hidden
-                      className="-mt-2 text-[64px] font-extrabold leading-none text-gold"
+                      className="-mt-2 text-[52px] sm:text-[64px] font-extrabold leading-none text-gold"
                     >
                       “
                     </span>

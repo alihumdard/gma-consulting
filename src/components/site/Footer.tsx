@@ -37,10 +37,10 @@ export async function Footer({ lang, dict, settings }: { lang: Locale; dict: Dic
 
   return (
     <footer className="bg-ink text-white">
-      <div className="mx-auto grid max-w-[1240px] gap-10 px-6 py-14 sm:grid-cols-2 lg:grid-cols-[1.6fr_1fr_1fr_1.4fr]">
-        <Reveal delay={0}>
+      <div className="mx-auto grid max-w-[1240px] grid-cols-2 gap-x-6 gap-y-9 px-6 py-12 sm:gap-10 sm:py-14 lg:grid-cols-[1.6fr_1fr_1fr_1.4fr]">
+        <Reveal delay={0} className="col-span-2 sm:col-span-1">
           <Link href={base} aria-label="GMA Consulting">
-            <Logo light />
+            <Logo light className="w-[140px] sm:w-[160px]" />
           </Link>
           <p className="mt-5 max-w-xs text-[14px] leading-relaxed text-white/80">{settings.footer_text}</p>
         </Reveal>
@@ -71,7 +71,7 @@ export async function Footer({ lang, dict, settings }: { lang: Locale; dict: Dic
           </ul>
         </Reveal>
 
-        <Reveal delay={360}>
+        <Reveal delay={360} className="col-span-2 sm:col-span-1">
           <h3 className={headCls}>{dict.footer.contact}</h3>
           <ul className="space-y-3 text-[14.5px] text-white/85">
             <li className="flex items-center gap-3">

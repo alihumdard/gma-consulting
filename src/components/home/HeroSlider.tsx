@@ -42,7 +42,7 @@ export function HeroSlider({ slides, eyebrow, quoteLabel, quoteHref, whatsappLab
   return (
     <section
       aria-roledescription="carousel"
-      className="relative h-[calc(100svh-92px)] max-h-[820px] min-h-[440px] overflow-hidden bg-black text-white md:h-[calc(100svh-132px)]"
+      className="relative overflow-hidden bg-black text-white sm:h-[calc(100svh-92px)] sm:max-h-[820px] sm:min-h-[440px] md:h-[calc(100svh-132px)]"
       onTouchStart={(e) => (touchX.current = e.touches[0].clientX)}
       onTouchEnd={(e) => {
         if (touchX.current === null) return;
@@ -51,85 +51,95 @@ export function HeroSlider({ slides, eyebrow, quoteLabel, quoteHref, whatsappLab
         touchX.current = null;
       }}
     >
-      {slides.map((slide, i) => {
-        const isActive = i === active;
-        return (
+      {/* Images. Phones: a 16:10 band on top so the picture is not cropped away; larger screens: full background. */}
+      <div className="relative aspect-[16/10] sm:absolute sm:inset-0 sm:aspect-auto">
+        {slides.map((slide, i) => {
+          const isActive = i === active;
+          return (
+            <div
+              key={slide.image + i}
+              aria-hidden
+              data-demo="hero"
+              className={`absolute inset-0 overflow-hidden transition-opacity duration-[1400ms] ease-in-out ${isActive ? "z-10 opacity-100" : "z-0 opacity-0"}`}
+            >
+              <div className={`absolute inset-0 ${isActive ? "animate-ken-burns" : ""}`}>
+                <Image
+                  src={slide.image}
+                  alt=""
+                  fill
+                  priority={i === 0}
+                  sizes="100vw"
+                  className="object-cover object-[68%_center] sm:object-right"
+                />
+              </div>
+              {/* Readability overlay: phones fade the image into the black text area; larger screens darken the text side */}
+              <div className="absolute inset-0 bg-[linear-gradient(180deg,transparent_55%,#000_100%)] sm:bg-[linear-gradient(90deg,rgb(0_0_0/0.92)_0%,rgb(0_0_0/0.78)_38%,rgb(0_0_0/0.15)_70%,transparent_100%)]" />
+              {i === 0 && (
+                <div
+                  aria-hidden
+                  className="animate-glow pointer-events-none absolute right-[22%] top-[22%] hidden size-72 rounded-full bg-gold/25 blur-3xl sm:block"
+                />
+              )}
+            </div>
+          );
+        })}
+      </div>
+
+      {slides.map((slide, i) =>
+        i === active ? (
           <div
             key={slide.image + i}
             role="group"
             aria-roledescription="slide"
             aria-label={`${i + 1} / ${count}`}
-            aria-hidden={!isActive}
-            data-demo="hero"
-            className={`absolute inset-0 transition-opacity duration-[1400ms] ease-in-out ${isActive ? "z-10 opacity-100" : "z-0 opacity-0"}`}
+            className="relative z-10 sm:absolute sm:inset-0"
           >
-            <div className={`absolute inset-0 ${isActive ? "animate-ken-burns" : ""}`}>
-              <Image
-                src={slide.image}
-                alt=""
-                fill
-                priority={i === 0}
-                sizes="100vw"
-                className="object-cover object-[70%_center] sm:object-right"
-              />
-            </div>
-            {/* Readability overlay: solid black on the text side, fading out to the image */}
-            <div className="absolute inset-0 bg-[linear-gradient(90deg,rgb(0_0_0/0.92)_0%,rgb(0_0_0/0.78)_38%,rgb(0_0_0/0.15)_70%,transparent_100%)] max-sm:bg-black/65" />
-            {i === 0 && (
-              <div
-                aria-hidden
-                className="animate-glow pointer-events-none absolute right-[22%] top-[22%] hidden size-72 rounded-full bg-gold/25 blur-3xl sm:block"
-              />
-            )}
-
-            {isActive && (
-              <div className="relative mx-auto flex h-full max-w-[1240px] items-center px-6 sm:px-20 lg:px-6">
-                <div className="max-w-[560px]">
-                  <p className="animate-fade-up flex items-center gap-3 text-[13px] font-bold uppercase tracking-[0.1em] text-gold">
-                    <span aria-hidden className="animate-progress h-px w-8 origin-left bg-gold [animation-duration:1400ms]" />
-                    {eyebrow}
-                  </p>
-                  {/* Each title line rises out of its own mask */}
-                  <h1 className="mt-4 font-bold tracking-[-0.025em]">
-                    <span className="-mb-[0.3em] block overflow-hidden pb-[0.3em]">
-                      <span className="animate-line-up block text-[40px] leading-[1.08] sm:text-[54px] lg:text-[64px] lg:leading-[68px]" style={{ animationDelay: "200ms" }}>
-                        {slide.titleTop}
-                      </span>
+            <div className="mx-auto flex h-full max-w-[1240px] items-center px-6 pb-16 pt-6 sm:px-20 sm:py-0 lg:px-6">
+              <div className="max-w-[560px]">
+                <p className="animate-fade-up flex items-center gap-3 text-[13px] font-bold uppercase tracking-[0.1em] text-gold">
+                  <span aria-hidden className="animate-progress h-px w-8 origin-left bg-gold [animation-duration:1400ms]" />
+                  {eyebrow}
+                </p>
+                {/* Each title line rises out of its own mask */}
+                <h1 className="mt-4 font-bold tracking-[-0.025em]">
+                  <span className="-mb-[0.3em] block overflow-hidden pb-[0.3em]">
+                    <span className="animate-line-up block text-[34px] leading-[1.1] sm:text-[54px] lg:text-[64px] lg:leading-[68px]" style={{ animationDelay: "200ms" }}>
+                      {slide.titleTop}
                     </span>
-                    <span className="-mb-[0.3em] mt-1 block overflow-hidden pb-[0.3em]">
-                      <span
-                        className="animate-line-up block text-[40px] leading-[1.08] text-gold sm:text-[54px] lg:text-[64px] lg:leading-[68px]"
-                        style={{ animationDelay: "420ms" }}
-                      >
-                        {slide.titleAccent}
-                      </span>
-                    </span>
-                  </h1>
-                  <p className="animate-fade-up mt-5 max-w-[460px] text-[16px] leading-relaxed text-white/90 sm:text-[18px] lg:text-[20px] lg:leading-[30px]" style={{ animationDelay: "750ms" }}>
-                    {slide.text}
-                  </p>
-                  <div className="animate-fade-up mt-8 flex flex-wrap gap-4" style={{ animationDelay: "1000ms" }}>
-                    <Link href={quoteHref} className="btn-gold group inline-flex items-center gap-2 rounded-md px-6 py-3.5 text-[15px] font-bold">
-                      {quoteLabel}
-                      <ArrowRight className="arrow-nudge size-4" aria-hidden />
-                    </Link>
-                    <a
-                      href={whatsappHref}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      data-track="whatsapp_click"
-                      className="inline-flex items-center gap-2.5 rounded-md border border-white/80 px-6 py-3.5 text-[15px] font-bold transition-colors duration-300 hover:border-[#25D366] hover:bg-[#25D366]"
+                  </span>
+                  <span className="-mb-[0.3em] mt-1 block overflow-hidden pb-[0.3em]">
+                    <span
+                      className="animate-line-up block text-[34px] leading-[1.1] text-gold sm:text-[54px] lg:text-[64px] lg:leading-[68px]"
+                      style={{ animationDelay: "420ms" }}
                     >
-                      <WhatsappIcon className="size-5" />
-                      {whatsappLabel}
-                    </a>
-                  </div>
+                      {slide.titleAccent}
+                    </span>
+                  </span>
+                </h1>
+                <p className="animate-fade-up mt-4 max-w-[460px] text-[16px] leading-relaxed text-white/90 sm:mt-5 sm:text-[18px] lg:text-[20px] lg:leading-[30px]" style={{ animationDelay: "750ms" }}>
+                  {slide.text}
+                </p>
+                <div className="animate-fade-up mt-6 flex flex-wrap gap-3 sm:mt-8 sm:gap-4" style={{ animationDelay: "1000ms" }}>
+                  <Link href={quoteHref} className="btn-gold group inline-flex items-center gap-2 rounded-md px-6 py-3.5 text-[15px] font-bold">
+                    {quoteLabel}
+                    <ArrowRight className="arrow-nudge size-4" aria-hidden />
+                  </Link>
+                  <a
+                    href={whatsappHref}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    data-track="whatsapp_click"
+                    className="inline-flex items-center gap-2.5 rounded-md border border-white/80 px-6 py-3.5 text-[15px] font-bold transition-colors duration-300 hover:border-[#25D366] hover:bg-[#25D366]"
+                  >
+                    <WhatsappIcon className="size-5" />
+                    {whatsappLabel}
+                  </a>
                 </div>
               </div>
-            )}
+            </div>
           </div>
-        );
-      })}
+        ) : null,
+      )}
 
       {count > 1 && (
         <>
@@ -150,7 +160,7 @@ export function HeroSlider({ slides, eyebrow, quoteLabel, quoteHref, whatsappLab
             </button>
           ))}
 
-          <div className="absolute inset-x-0 bottom-7 z-20 flex justify-center gap-2.5">
+          <div className="absolute inset-x-0 bottom-6 z-20 sm:bottom-7 flex justify-center gap-2.5">
             {slides.map((_, i) => (
               <button
                 key={i}

@@ -13,7 +13,7 @@ export function Logo({ light = false, className = "" }: { light?: boolean; class
       width={640}
       height={272}
       priority={!light}
-      className={`h-auto w-[160px] ${className}`}
+      className={`h-auto ${className || "w-[120px] sm:w-[160px]"}`}
     />
   );
 }

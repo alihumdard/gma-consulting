@@ -21,8 +21,8 @@
   --animate-marquee: marquee 45s linear infinite;
 
   @keyframes fade-up {
-    from { opacity: 0; transform: translateY(24px); filter: blur(6px); }
-    to { opacity: 1; transform: none; filter: blur(0); }
+    from { opacity: 0; transform: translateY(24px); }
+    to { opacity: 1; transform: none; }
   }
   @keyframes line-up {
     from { transform: translateY(110%) rotate(2deg); }
@@ -62,6 +62,13 @@ html {
   scroll-behavior: smooth;
 }
 
+/* Reveal slide-ins and decorative shapes must never cause sideways scrolling on phones.
+   `clip` (not `hidden`) keeps the sticky header working. */
+html,
+body {
+  overflow-x: clip;
+}
+
 body {
   background: #ffffff;
   color: var(--color-ink);
@@ -76,10 +83,10 @@ body {
     filter 1.6s cubic-bezier(0.16, 1, 0.3, 1);
   will-change: opacity, transform;
 }
-.reveal[data-reveal="up"] { transform: translateY(36px); filter: blur(6px); }
+.reveal[data-reveal="up"] { transform: translateY(36px); }
 .reveal[data-reveal="left"] { transform: translateX(-48px); }
 .reveal[data-reveal="right"] { transform: translateX(48px); }
-.reveal[data-reveal="zoom"] { transform: scale(0.92); filter: blur(4px); }
+.reveal[data-reveal="zoom"] { transform: scale(0.92); }
 /* Image wipe: the child is uncovered left to right with a slight settle.
    The clip sits on the child so the observed element itself stays "visible" to IntersectionObserver. */
 .reveal[data-reveal="mask"] { opacity: 1; }
