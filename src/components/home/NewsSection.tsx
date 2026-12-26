@@ -16,7 +16,7 @@ type Props = {
 export function NewsSection({ eyebrow, title, cta, ctaHref, items }: Props) {
   return (
     <section className="bg-white py-12 lg:py-14">
-      <div className="mx-auto grid max-w-[1240px] grid-cols-[minmax(0,1fr)] gap-6 px-6 lg:grid-cols-[210px_minmax(0,1fr)] lg:items-center lg:gap-8">
+      <div className="mx-auto grid max-w-[1240px] grid-cols-[minmax(0,1fr)] gap-6 px-6 lg:grid-cols-[190px_minmax(0,1fr)] lg:items-center lg:gap-7">
         <Reveal className="flex items-end justify-between gap-4 lg:block">
           <div>
             <Eyebrow className="whitespace-nowrap">{eyebrow}</Eyebrow>
@@ -35,15 +35,15 @@ export function NewsSection({ eyebrow, title, cta, ctaHref, items }: Props) {
               <ArrowRight className="arrow-nudge size-4 text-gold" aria-hidden />
             </Link>
           </Reveal>
-          <ul className="grid gap-4 md:grid-cols-3">
+          <ul className="grid gap-3.5 md:grid-cols-3">
             {items.map((n, i) => (
               <Reveal as="li" key={n.href} delay={i * 110} className="h-full">
                 <Link
                   href={n.href}
-                  className="group flex h-full items-center gap-3.5 rounded-xl border border-black/[0.07] bg-white p-2.5 shadow-[0_6px_24px_-14px_rgb(0_0_0/0.25)] transition-all duration-300 hover:-translate-y-1 hover:border-gold/30 hover:shadow-[0_18px_36px_-18px_rgb(0_0_0/0.3)]"
+                  className="group flex h-full items-center gap-3 rounded-xl border border-black/[0.07] bg-white p-2.5 shadow-[0_6px_24px_-14px_rgb(0_0_0/0.25)] transition-all duration-300 hover:-translate-y-1 hover:border-gold/30 hover:shadow-[0_18px_36px_-18px_rgb(0_0_0/0.3)]"
                 >
                   {/* 3:2 thumbnail, the photos' own shape, so nothing is cropped */}
-                  <div data-demo="short" className="relative aspect-[3/2] w-[42%] shrink-0 overflow-hidden rounded-lg">
+                  <div data-demo="short" className="relative aspect-[3/2] w-[36%] shrink-0 overflow-hidden rounded-lg">
                     <Image
                       src={n.image}
                       alt=""
