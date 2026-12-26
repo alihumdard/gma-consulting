@@ -150,10 +150,10 @@ export function Header({ lang, nav, services }: Props) {
         aria-hidden={!open}
       >
         {/* Brand band */}
-        <div className="relative flex shrink-0 items-center justify-between overflow-hidden bg-ink px-5 py-4">
+        <div className="relative flex shrink-0 items-center justify-between overflow-hidden bg-ink px-5 py-3">
           <span aria-hidden className="absolute -right-10 -top-14 size-36 rounded-full bg-gold/25" />
           <span aria-hidden className="absolute -right-4 top-8 size-16 rounded-full border border-gold/40" />
-          <Logo light className="relative w-[118px]" />
+          <Logo light className="relative w-[108px]" />
           <button
             type="button"
             onClick={() => setOpen(false)}
@@ -165,14 +165,14 @@ export function Header({ lang, nav, services }: Props) {
           </button>
         </div>
 
-        <ul className="min-h-0 flex-1 space-y-1 overflow-y-auto overscroll-contain px-4 py-4">
+        <ul className="min-h-0 flex-1 space-y-0.5 overflow-y-auto overscroll-contain px-3 py-3">
           {links.map((link, i) => {
             const active = isActive(link.href);
             const Icon = icons[i];
-            const row = `flex w-full items-center gap-3.5 rounded-xl px-2.5 py-2 text-[15.5px] font-bold transition-colors ${active ? "bg-paper text-ink" : "text-ink/85 hover:bg-neutral-50"}`;
+            const row = `flex w-full items-center gap-3 rounded-xl px-2 py-1.5 text-[15px] font-bold transition-colors ${active ? "bg-paper text-ink" : "text-ink/85 hover:bg-neutral-50"}`;
             const tile = (
-              <span className={`grid size-10 shrink-0 place-items-center rounded-lg transition-colors ${active ? "bg-gold text-white" : "bg-gold/10 text-gold-dark"}`}>
-                <Icon className="size-[18px]" aria-hidden />
+              <span className={`grid size-9 shrink-0 place-items-center rounded-lg transition-colors ${active ? "bg-gold text-white" : "bg-gold/10 text-gold-dark"}`}>
+                <Icon className="size-[17px]" aria-hidden />
               </span>
             );
             return (
@@ -189,14 +189,14 @@ export function Header({ lang, nav, services }: Props) {
                       <ChevronDown className={`mr-1 size-4 text-ink/50 transition-transform duration-300 ${svcOpen ? "rotate-180" : ""}`} aria-hidden />
                     </button>
                     <div className={`grid transition-[grid-template-rows] duration-500 ease-[cubic-bezier(0.32,0.72,0,1)] ${svcOpen ? "grid-rows-[1fr]" : "grid-rows-[0fr]"}`}>
-                      <ul className="ml-[30px] overflow-hidden border-l-2 border-gold/30 pl-4">
+                      <ul className="ml-[26px] overflow-hidden border-l-2 border-gold/30 pl-4">
                         {services.map((sv) => (
                           <li key={sv.slug}>
                             <Link
                               href={`${base}/services/${sv.slug}`}
                               tabIndex={open && svcOpen ? 0 : -1}
                               onClick={() => setOpen(false)}
-                              className="block py-2 text-[14px] font-medium text-ink/75 transition-colors hover:text-gold-dark"
+                              className="block py-1.5 text-[14px] font-medium text-ink/75 transition-colors hover:text-gold-dark"
                             >
                               {sv.title}
                             </Link>
@@ -207,7 +207,7 @@ export function Header({ lang, nav, services }: Props) {
                             href={link.href}
                             tabIndex={open && svcOpen ? 0 : -1}
                             onClick={() => setOpen(false)}
-                            className="flex items-center gap-1.5 py-2 text-[14px] font-bold text-gold-dark"
+                            className="flex items-center gap-1.5 py-1.5 text-[14px] font-bold text-gold-dark"
                           >
                             {nav.allServices}
                             <ArrowRight className="size-3.5" aria-hidden />
@@ -238,7 +238,7 @@ export function Header({ lang, nav, services }: Props) {
                 lang={code}
                 tabIndex={open ? 0 : -1}
                 onClick={() => setOpen(false)}
-                className={`flex items-center justify-center gap-2 rounded-lg px-3 py-2.5 text-[14px] font-bold transition-all ${
+                className={`flex items-center justify-center gap-2 rounded-lg px-3 py-2 text-[14px] font-bold transition-all ${
                   code === lang ? "bg-white text-ink shadow-sm" : "text-ink/60 hover:text-ink"
                 }`}
               >
@@ -251,7 +251,7 @@ export function Header({ lang, nav, services }: Props) {
             href={`${base}/quote`}
             tabIndex={open ? 0 : -1}
             onClick={() => setOpen(false)}
-            className="btn-gold flex items-center justify-center gap-2 rounded-lg px-5 py-3 font-bold"
+            className="btn-gold flex items-center justify-center gap-2 rounded-lg px-5 py-2.5 font-bold"
           >
             {nav.quote}
             <ArrowRight className="size-4" aria-hidden />
