@@ -138,12 +138,12 @@ export function Header({ lang, nav, services }: Props) {
 
       {/* Mobile menu */}
       <div
-        className={`fixed inset-0 z-[60] bg-black/45 backdrop-blur-[2px] transition-opacity duration-500 ease-[cubic-bezier(0.32,0.72,0,1)] xl:hidden ${open ? "opacity-100" : "pointer-events-none opacity-0"}`}
+        className={`fixed inset-0 z-[60] touch-none bg-black/45 backdrop-blur-[2px] transition-opacity duration-500 ease-[cubic-bezier(0.32,0.72,0,1)] xl:hidden ${open ? "opacity-100" : "pointer-events-none opacity-0"}`}
         onClick={() => setOpen(false)}
         aria-hidden
       />
       <aside
-        className={`fixed right-0 top-0 z-[61] flex h-dvh w-[min(86vw,24rem)] flex-col overflow-hidden overscroll-contain bg-white shadow-2xl transition-[translate,visibility] duration-500 ease-[cubic-bezier(0.32,0.72,0,1)] xl:hidden ${open ? "visible translate-x-0" : "invisible translate-x-full"}`}
+        className={`fixed right-0 top-0 z-[61] flex h-dvh w-[min(86vw,24rem)] flex-col overflow-hidden overscroll-none bg-white shadow-2xl transition-[translate,visibility] duration-500 ease-[cubic-bezier(0.32,0.72,0,1)] xl:hidden ${open ? "visible translate-x-0" : "invisible translate-x-full"}`}
         role="dialog"
         aria-modal="true"
         aria-label={nav.menu}
@@ -165,7 +165,7 @@ export function Header({ lang, nav, services }: Props) {
           </button>
         </div>
 
-        <ul className="min-h-0 flex-1 space-y-[clamp(2px,0.7dvh,6px)] overflow-y-auto overscroll-contain px-3 py-[clamp(8px,2dvh,16px)]">
+        <ul className={`min-h-0 flex-1 space-y-[clamp(2px,0.7dvh,6px)] overscroll-none px-3 py-[clamp(8px,2dvh,16px)] ${svcOpen ? "overflow-y-auto" : "touch-none overflow-hidden"}`}>
           {links.map((link, i) => {
             const active = isActive(link.href);
             const Icon = icons[i];

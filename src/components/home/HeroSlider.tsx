@@ -62,18 +62,16 @@ export function HeroSlider({ slides, eyebrow, quoteLabel, quoteHref, whatsappLab
               data-demo="hero"
               className={`absolute inset-0 overflow-hidden transition-opacity duration-[1400ms] ease-in-out ${isActive ? "z-10 opacity-100" : "z-0 opacity-0"}`}
             >
-              <div className={`absolute inset-0 ${isActive ? "animate-ken-burns" : ""}`}>
-                <Image
-                  src={slide.image}
-                  alt=""
-                  fill
-                  priority={i === 0}
-                  sizes="100vw"
-                  className="object-cover object-[68%_center] sm:object-right"
-                />
+              {/* Phones: the image is twice the screen width, anchored bottom-right, so its subject (right half) shows
+                  whole below the text; the photos have black backgrounds, so the rest of the hero blends in.
+                  Larger screens: full background. The zoom is anchored on the right so the subject never gets cut. */}
+              <div
+                className={`absolute bottom-0 right-0 aspect-[3/1] w-[200%] origin-bottom-right [mask-image:linear-gradient(180deg,transparent,#000_40%)] sm:inset-0 sm:aspect-auto sm:w-auto sm:origin-right sm:[mask-image:none] ${isActive ? "animate-ken-burns" : ""}`}
+              >
+                <Image src={slide.image} alt="" fill priority={i === 0} sizes="(min-width: 640px) 100vw, 200vw" className="object-cover object-right" />
               </div>
-              {/* Readability overlay: phones darken evenly (text spans the width); larger screens darken the text side */}
-              <div className="absolute inset-0 bg-[linear-gradient(180deg,rgb(0_0_0/0.45)_0%,rgb(0_0_0/0.7)_55%,rgb(0_0_0/0.85)_100%)] sm:bg-[linear-gradient(90deg,rgb(0_0_0/0.92)_0%,rgb(0_0_0/0.78)_38%,rgb(0_0_0/0.15)_70%,transparent_100%)]" />
+              {/* Readability overlay: larger screens darken the text side */}
+              <div className="absolute inset-0 bg-[linear-gradient(180deg,transparent_60%,rgb(0_0_0/0.35)_100%)] sm:bg-[linear-gradient(90deg,rgb(0_0_0/0.92)_0%,rgb(0_0_0/0.78)_38%,rgb(0_0_0/0.15)_70%,transparent_100%)]" />
               {i === 0 && (
                 <div
                   aria-hidden
@@ -94,7 +92,7 @@ export function HeroSlider({ slides, eyebrow, quoteLabel, quoteHref, whatsappLab
             aria-label={`${i + 1} / ${count}`}
             className="absolute inset-0 z-10"
           >
-            <div className="mx-auto flex h-full max-w-[1240px] items-center px-6 pb-10 sm:px-20 sm:pb-0 lg:px-6">
+            <div className="mx-auto flex h-full max-w-[1240px] items-start px-6 pt-10 sm:items-center sm:px-20 sm:pt-0 lg:px-6">
               <div className="max-w-[560px]">
                 <p className="animate-fade-up flex items-center gap-3 text-[13px] font-bold uppercase tracking-[0.1em] text-gold">
                   <span aria-hidden className="animate-progress h-px w-8 origin-left bg-gold [animation-duration:1400ms]" />
