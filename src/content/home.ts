@@ -239,7 +239,11 @@ export const testimonials: { quote: L; name: string; role: L; photo: string }[] 
 ];
 
 // Placeholder logos until the client sends the partner logo files.
-export const clientLogos = Array.from({ length: 6 }, (_, i) => ({
-  name: `Client ${i + 1}`,
-  logo: `${IMG}/logo-${i + 1}.png`,
-}));
+export const clientLogos = [
+  "PNUD",
+  "UNICEF",
+  "USAID",
+  "Banque mondiale",
+  "Union européenne",
+  "Coopération allemande",
+].map((name, i) => ({ name, logo: `${IMG}/logo-${i + 1}.png` }));
