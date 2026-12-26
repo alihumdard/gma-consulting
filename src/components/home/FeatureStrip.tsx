@@ -4,7 +4,7 @@ import type { IconName } from "@/content/home";
 
 export function FeatureStrip({ items }: { items: { icon: IconName; title: string; text: string }[] }) {
   return (
-    <section className="border-b border-black/5 bg-[#f8f7f4]">
+    <section className="border-b border-black/5 bg-paper">
       <ul className="mx-auto grid max-w-[1240px] grid-cols-1 px-6 sm:grid-cols-2 lg:grid-cols-4">
         {items.map((item, i) => (
           <Reveal

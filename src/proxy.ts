@@ -1,34 +1,14 @@
 import { NextResponse, type NextRequest } from "next/server";
-import { defaultLocale, hasLocale, LOCALE_COOKIE } from "@/lib/i18n";
+import { defaultLocale, locales } from "@/lib/i18n";
 
-const ONE_YEAR = 60 * 60 * 24 * 365;
-
-/**
- * Public URLs carry no language prefix (e.g. /about). The language comes from the
- * `locale` cookie (set by the header switcher), falling back to French, and the
- * request is rewritten internally to /fr/... or /en/....
- * Old prefixed URLs (/en/about) set the cookie and redirect to the clean URL.
- */
+// French is the default: any public URL without /fr or /en is redirected to /fr/...
 export function proxy(request: NextRequest) {
   const { pathname } = request.nextUrl;
-  const [, first, ...rest] = pathname.split("/");
+  const hasLocale = locales.some((l) => pathname === `/${l}` || pathname.startsWith(`/${l}/`));
+  if (hasLocale) return;
 
-  if (hasLocale(first)) {
-    const url = request.nextUrl.clone();
-    url.pathname = `/${rest.join("/")}`;
-    const res = NextResponse.redirect(url);
-    res.cookies.set(LOCALE_COOKIE, first, { path: "/", maxAge: ONE_YEAR, sameSite: "lax" });
-    return res;
-  }
-
-  const cookie = request.cookies.get(LOCALE_COOKIE)?.value ?? "";
-  const lang = hasLocale(cookie) ? cookie : defaultLocale;
-  const url = request.nextUrl.clone();
-  url.pathname = `/${lang}${pathname === "/" ? "" : pathname}`;
-  const res = NextResponse.rewrite(url);
-  // Same URL, different language per cookie: caches must not mix them up.
-  res.headers.set("Vary", "Cookie");
-  return res;
+  request.nextUrl.pathname = `/${defaultLocale}${pathname === "/" ? "" : pathname}`;
+  return NextResponse.redirect(request.nextUrl);
 }
 
 export const config = {

@@ -7,19 +7,18 @@
   --color-gold-light: #d9a845;
   --color-gold-dark: #a87724;
   --color-paper: #f3f2ef;
-  --color-cream: #faf6ee;
   --color-grey: #666666;
 
   --font-sans: var(--font-manrope), ui-sans-serif, system-ui, sans-serif;
-  --font-serif: var(--font-heading), ui-serif, Georgia, serif;
 
-  --animate-fade-up: fade-up 1.3s cubic-bezier(0.16, 1, 0.3, 1) both;
-  --animate-line-up: line-up 1.4s cubic-bezier(0.16, 1, 0.3, 1) both;
+  --animate-fade-up: fade-up 1.6s cubic-bezier(0.16, 1, 0.3, 1) both;
+  --animate-line-up: line-up 1.7s cubic-bezier(0.16, 1, 0.3, 1) both;
   --animate-progress: progress linear both;
-  --animate-ken-burns: ken-burns 9s cubic-bezier(0.25, 0.1, 0.25, 1) both;
+  --animate-header-in: header-in 1.1s cubic-bezier(0.16, 1, 0.3, 1) both;
+  --animate-ken-burns: ken-burns 12s cubic-bezier(0.25, 0.1, 0.25, 1) both;
   --animate-glow: glow 3.5s ease-in-out infinite;
   --animate-pulse-ring: pulse-ring 2.2s ease-out infinite;
-  --animate-marquee: marquee 28s linear infinite;
+  --animate-marquee: marquee 45s linear infinite;
 
   @keyframes fade-up {
     from { opacity: 0; transform: translateY(24px); filter: blur(6px); }
@@ -28,6 +27,10 @@
   @keyframes line-up {
     from { transform: translateY(110%) rotate(2deg); }
     to { transform: none; }
+  }
+  @keyframes header-in {
+    from { opacity: 0; transform: translateY(-100%); }
+    to { opacity: 1; transform: none; }
   }
   @keyframes progress {
     from { transform: scaleX(0); }
@@ -68,9 +71,9 @@ body {
 .reveal {
   opacity: 0;
   transition:
-    opacity 1.3s cubic-bezier(0.16, 1, 0.3, 1),
-    transform 1.4s cubic-bezier(0.16, 1, 0.3, 1),
-    filter 1.3s cubic-bezier(0.16, 1, 0.3, 1);
+    opacity 1.6s cubic-bezier(0.16, 1, 0.3, 1),
+    transform 1.7s cubic-bezier(0.16, 1, 0.3, 1),
+    filter 1.6s cubic-bezier(0.16, 1, 0.3, 1);
   will-change: opacity, transform;
 }
 .reveal[data-reveal="up"] { transform: translateY(36px); filter: blur(6px); }
@@ -83,7 +86,7 @@ body {
 .reveal[data-reveal="mask"] > * {
   clip-path: inset(0 100% 0 0);
   transform: scale(1.04);
-  transition: clip-path 1.4s cubic-bezier(0.16, 1, 0.3, 1), transform 1.6s cubic-bezier(0.16, 1, 0.3, 1);
+  transition: clip-path 1.8s cubic-bezier(0.16, 1, 0.3, 1), transform 2s cubic-bezier(0.16, 1, 0.3, 1);
 }
 .reveal[data-reveal="mask"].is-visible > * { clip-path: inset(0 0 0 0); transform: none; }
 .reveal.is-visible {
@@ -108,14 +111,39 @@ body {
   }
 }
 
+/* Demo photo label (brand rule: mark demo images until real photos arrive).
+   Put data-demo on an already positioned image wrapper; data-demo="short" for small thumbnails. */
+[data-demo]::after {
+  content: "Demo image";
+  position: absolute;
+  left: 10px;
+  bottom: 10px;
+  z-index: 5;
+  padding: 4px 8px;
+  border-radius: 4px;
+  background: rgb(17 17 17 / 0.6);
+  color: #fff;
+  font-size: 10px;
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  pointer-events: none;
+}
+html[lang="fr"] [data-demo]::after { content: "Image de démonstration"; }
+[data-demo="short"]::after { content: "Demo"; left: 6px; bottom: 6px; padding: 3px 6px; font-size: 9px; }
+html[lang="fr"] [data-demo="short"]::after { content: "Démo"; }
+[data-demo="hero"]::after { left: auto; right: 24px; bottom: 24px; }
+
 /* Gold button with a light sweep on hover */
 .btn-gold {
   position: relative;
   overflow: hidden;
   isolation: isolate;
-  background: linear-gradient(180deg, var(--color-gold-light), var(--color-gold));
-  color: var(--color-ink);
-  transition: box-shadow 0.3s, transform 0.3s;
+  /* Brand gold with white text (brand rule: white on gold) */
+  background: var(--color-gold);
+  color: #ffffff;
+  transition: box-shadow 0.4s, transform 0.4s, background-color 0.4s;
 }
 .btn-gold::after {
   content: "";
@@ -127,11 +155,12 @@ body {
   z-index: -1;
 }
 .btn-gold:hover {
+  background: var(--color-gold-dark);
   box-shadow: 0 10px 24px -10px rgb(194 141 44 / 0.75);
   transform: translateY(-1px);
 }
 .btn-gold:hover::after {
-  animation: shine 0.9s ease;
+  animation: shine 1.2s ease;
 }
 
 /* Arrow that nudges right when its link is hovered */

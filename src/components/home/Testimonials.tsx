@@ -29,7 +29,7 @@ export function Testimonials({ eyebrow, title, text, items, labels }: Props) {
       window.matchMedia("(prefers-reduced-motion: reduce)").matches
     )
       return;
-    const t = window.setTimeout(() => setI((v) => (v + 1) % n), 7000);
+    const t = window.setTimeout(() => setI((v) => (v + 1) % n), 9000);
     return () => window.clearTimeout(t);
   }, [i, paused, n]);
 
@@ -38,7 +38,7 @@ export function Testimonials({ eyebrow, title, text, items, labels }: Props) {
 
   return (
     <section
-      className="bg-[#fcf9f4] py-12 lg:py-14"
+      className="bg-paper py-12 lg:py-14"
       onMouseEnter={() => setPaused(true)}
       onMouseLeave={() => setPaused(false)}
     >
@@ -73,13 +73,13 @@ export function Testimonials({ eyebrow, title, text, items, labels }: Props) {
 
           {/* All quotes share one grid cell: the box is as tall as the longest quote, and stays
               vertically centred against the heading. */}
-          <div>
+          <Reveal variant="right" delay={150}>
             <div className="grid" aria-live="polite">
               {items.map((t, idx) => (
                 <figure
                   key={t.name}
                   aria-hidden={idx !== i}
-                  className={`[grid-area:1/1] self-center transition-all duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] ${
+                  className={`[grid-area:1/1] self-center transition-all duration-1000 ease-[cubic-bezier(0.16,1,0.3,1)] ${
                     idx === i
                       ? "translate-x-0 opacity-100"
                       : "pointer-events-none translate-x-6 opacity-0"
@@ -88,7 +88,7 @@ export function Testimonials({ eyebrow, title, text, items, labels }: Props) {
                   <blockquote className="flex gap-3">
                     <span
                       aria-hidden
-                      className="-mt-3 font-serif text-[64px] font-bold leading-none text-gold"
+                      className="-mt-2 text-[64px] font-extrabold leading-none text-gold"
                     >
                       “
                     </span>
@@ -130,7 +130,7 @@ export function Testimonials({ eyebrow, title, text, items, labels }: Props) {
                 ))}
               </div>
             )}
-          </div>
+          </Reveal>
         </div>
       </div>
     </section>

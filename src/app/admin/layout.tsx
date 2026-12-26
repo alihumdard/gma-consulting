@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { heading, manrope } from "@/lib/fonts";
+import { manrope } from "@/lib/fonts";
 import "../globals.css";
 
 export const metadata: Metadata = {
@@ -10,7 +10,7 @@ export const metadata: Metadata = {
 // Separate root layout: the admin panel is English-only and outside /[lang].
 export default function AdminLayout({ children }: LayoutProps<"/admin">) {
   return (
-    <html lang="en" className={`${manrope.variable} ${heading.variable} antialiased`}>
+    <html lang="en" className={`${manrope.variable} antialiased`}>
       <body className="min-h-screen bg-paper font-sans">{children}</body>
     </html>
   );

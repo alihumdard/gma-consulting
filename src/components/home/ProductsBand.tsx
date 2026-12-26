@@ -18,8 +18,8 @@ export function ProductsBand({ eyebrow, title, text, cta, href, items }: Props) 
     <section className="bg-[#202123] py-9 text-white lg:py-10">
       <div className="mx-auto grid max-w-[1240px] items-center gap-8 px-6 lg:grid-cols-[280px_1fr] lg:gap-12">
         <Reveal variant="left">
-          <Eyebrow>{eyebrow}</Eyebrow>
-          <h2 className="mt-1.5 font-serif text-[28px] font-bold leading-[1.1] sm:text-[31px]">{title}</h2>
+          <Eyebrow className="!text-white/80">{eyebrow}</Eyebrow>
+          <h2 className="mt-2 text-[28px] font-bold leading-[36px] tracking-[-0.02em]">{title}</h2>
           <p className="mt-2.5 max-w-[270px] text-[14px] leading-snug text-white/85">{text}</p>
           <Link href={href} className="btn-gold group mt-5 inline-flex items-center gap-2 rounded-md px-5 py-2.5 text-[14px] font-bold">
             {cta}
@@ -32,6 +32,7 @@ export function ProductsBand({ eyebrow, title, text, cta, href, items }: Props) 
             <Reveal as="li" key={item.image} variant="zoom" delay={i * 90}>
               <Link
                 href={href}
+                data-demo="short"
                 className="group relative block aspect-[4/3] overflow-hidden rounded-lg bg-[radial-gradient(circle_at_50%_45%,#efe8de,#d8cec2)] shadow-[0_10px_30px_-12px_rgb(0_0_0/0.6)] ring-1 ring-white/10 transition-all duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] hover:-translate-y-1.5 hover:shadow-[0_22px_40px_-14px_rgb(0_0_0/0.75)] hover:ring-gold/50"
               >
                 <Image

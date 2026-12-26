@@ -11,23 +11,24 @@ export type SiteSettings = {
   social_links: { facebook?: string | null; linkedin?: string | null; youtube?: string | null; instagram?: string | null };
 };
 
+// Fallbacks use the client's real contact details (architecture doc, "Client details for settings").
 const defaults: Record<Locale, SiteSettings> = {
   fr: {
     site_name: "GMA Consulting",
-    phones: ["+227 20 00 00 00"],
-    emails: ["contact@gmaconsulting.com"],
-    address: "Niamey, Niger",
-    whatsapp_number: "22720000000",
+    phones: ["+227 96 61 74 08", "+227 98 96 70 42"],
+    emails: ["infogmaconsulting@gmail.com"],
+    address: "Quartier RYAD, Niamey, Niger",
+    whatsapp_number: "22796617408",
     footer_text:
       "Cabinet de conseil basé au Niger, accompagnant les organisations en expertise, gestion de projets, communication et solutions promotionnelles.",
     social_links: {},
   },
   en: {
     site_name: "GMA Consulting",
-    phones: ["+227 20 00 00 00"],
-    emails: ["contact@gmaconsulting.com"],
-    address: "Niamey, Niger",
-    whatsapp_number: "22720000000",
+    phones: ["+227 96 61 74 08", "+227 98 96 70 42"],
+    emails: ["infogmaconsulting@gmail.com"],
+    address: "Quartier RYAD, Niamey, Niger",
+    whatsapp_number: "22796617408",
     footer_text:
       "A consulting firm based in Niger, supporting organizations with expertise, project management, communication and promotional solutions.",
     social_links: {},

@@ -1,15 +1,9 @@
-import { Lora, Manrope } from "next/font/google";
+import { Manrope } from "next/font/google";
 
-// Body text: Manrope (brand guide). Headings: serif, as in the mockups.
+// Brand guide: Manrope only. Regular for text, Medium for labels, Bold for titles.
 export const manrope = Manrope({
   subsets: ["latin"],
+  weight: ["400", "500", "600", "700", "800"],
   variable: "--font-manrope",
-  display: "swap",
-});
-
-export const heading = Lora({
-  subsets: ["latin"],
-  weight: ["500", "600", "700"],
-  variable: "--font-heading",
   display: "swap",
 });

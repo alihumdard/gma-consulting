@@ -18,7 +18,7 @@ type Props = {
   labels: { previous: string; next: string; goToSlide: string };
 };
 
-const INTERVAL = 7000;
+const INTERVAL = 8000;
 
 const REDUCED = "(prefers-reduced-motion: reduce)";
 const subscribeReducedMotion = (cb: () => void) => {
@@ -60,6 +60,7 @@ export function HeroSlider({ slides, eyebrow, quoteLabel, quoteHref, whatsappLab
             aria-roledescription="slide"
             aria-label={`${i + 1} / ${count}`}
             aria-hidden={!isActive}
+            data-demo="hero"
             className={`absolute inset-0 transition-opacity duration-[1400ms] ease-in-out ${isActive ? "z-10 opacity-100" : "z-0 opacity-0"}`}
           >
             <div className={`absolute inset-0 ${isActive ? "animate-ken-burns" : ""}`}>
@@ -85,29 +86,29 @@ export function HeroSlider({ slides, eyebrow, quoteLabel, quoteHref, whatsappLab
               <div className="relative mx-auto flex h-full max-w-[1240px] items-center px-6 sm:px-20 lg:px-6">
                 <div className="max-w-[560px]">
                   <p className="animate-fade-up flex items-center gap-3 text-[13px] font-bold uppercase tracking-[0.1em] text-gold">
-                    <span aria-hidden className="animate-progress h-px w-8 origin-left bg-gold [animation-duration:900ms]" />
+                    <span aria-hidden className="animate-progress h-px w-8 origin-left bg-gold [animation-duration:1400ms]" />
                     {eyebrow}
                   </p>
                   {/* Each title line rises out of its own mask */}
-                  <h1 className="mt-3 font-serif">
+                  <h1 className="mt-4 font-bold tracking-[-0.025em]">
                     <span className="-mb-[0.3em] block overflow-hidden pb-[0.3em]">
-                      <span className="animate-line-up block text-[46px] font-normal leading-none sm:text-[60px] lg:text-[66px]" style={{ animationDelay: "120ms" }}>
+                      <span className="animate-line-up block text-[40px] leading-[1.08] sm:text-[54px] lg:text-[64px] lg:leading-[68px]" style={{ animationDelay: "200ms" }}>
                         {slide.titleTop}
                       </span>
                     </span>
                     <span className="-mb-[0.3em] mt-1 block overflow-hidden pb-[0.3em]">
                       <span
-                        className="animate-line-up block text-[52px] font-bold leading-[1.05] text-gold sm:text-[68px] lg:text-[76px]"
-                        style={{ animationDelay: "260ms" }}
+                        className="animate-line-up block text-[40px] leading-[1.08] text-gold sm:text-[54px] lg:text-[64px] lg:leading-[68px]"
+                        style={{ animationDelay: "420ms" }}
                       >
                         {slide.titleAccent}
                       </span>
                     </span>
                   </h1>
-                  <p className="animate-fade-up mt-5 max-w-[460px] text-[15.5px] leading-relaxed text-white/90 sm:text-[17px]" style={{ animationDelay: "480ms" }}>
+                  <p className="animate-fade-up mt-5 max-w-[460px] text-[16px] leading-relaxed text-white/90 sm:text-[18px] lg:text-[20px] lg:leading-[30px]" style={{ animationDelay: "750ms" }}>
                     {slide.text}
                   </p>
-                  <div className="animate-fade-up mt-8 flex flex-wrap gap-4" style={{ animationDelay: "640ms" }}>
+                  <div className="animate-fade-up mt-8 flex flex-wrap gap-4" style={{ animationDelay: "1000ms" }}>
                     <Link href={quoteHref} className="btn-gold group inline-flex items-center gap-2 rounded-md px-6 py-3.5 text-[15px] font-bold">
                       {quoteLabel}
                       <ArrowRight className="arrow-nudge size-4" aria-hidden />

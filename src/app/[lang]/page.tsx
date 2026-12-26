@@ -39,7 +39,7 @@ export default async function HomePage() {
   const lang = raw && hasLocale(raw) ? raw : defaultLocale;
   const [dict, settings] = await Promise.all([getDictionary(), getSettings(lang)]);
   const h = dict.home;
-  const base = "";
+  const base = `/${lang}`;
   const dateFmt = new Intl.DateTimeFormat(lang === "fr" ? "fr-FR" : "en-US", { day: "2-digit", month: "short", year: "numeric" });
 
   return (

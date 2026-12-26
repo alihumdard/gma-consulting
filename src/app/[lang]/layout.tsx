@@ -5,7 +5,7 @@ import { Header } from "@/components/site/Header";
 import { TopBar } from "@/components/site/TopBar";
 import { WhatsAppButton } from "@/components/site/WhatsAppButton";
 import { services, tr } from "@/content/home";
-import { heading, manrope } from "@/lib/fonts";
+import { manrope } from "@/lib/fonts";
 import { defaultLocale, hasLocale, locales } from "@/lib/i18n";
 import { getSettings } from "@/lib/settings";
 import { getDictionary } from "./dictionaries";
@@ -25,7 +25,7 @@ export default async function SiteLayout({ children }: LayoutProps<"/[lang]">) {
   const [dict, settings] = await Promise.all([getDictionary(), getSettings(lang)]);
 
   return (
-    <html lang={lang} className={`${manrope.variable} ${heading.variable} antialiased`}>
+    <html lang={lang} className={`${manrope.variable} antialiased`}>
       <body className="min-h-screen font-sans">
         <div aria-hidden className="scroll-progress" />
         {/* Without JavaScript, show content that would otherwise wait for the scroll reveal */}
@@ -35,7 +35,7 @@ export default async function SiteLayout({ children }: LayoutProps<"/[lang]">) {
         <TopBar settings={settings} />
         <Header lang={lang} nav={dict.nav} services={services.map((s) => ({ slug: s.slug, title: tr(s.title, lang) }))} />
         <main>{children}</main>
-        <Footer dict={dict} settings={settings} />
+        <Footer lang={lang} dict={dict} settings={settings} />
         <WhatsAppButton number={settings.whatsapp_number} label={dict.common.chatWhatsapp} />
       </body>
     </html>

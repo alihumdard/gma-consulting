@@ -2,8 +2,10 @@ import Link from "next/link";
 import { cacheLife } from "next/cache";
 import { Mail, MapPin, Phone } from "lucide-react";
 import type { Dictionary } from "@/app/[lang]/dictionaries";
+import type { Locale } from "@/lib/i18n";
 import type { SiteSettings } from "@/lib/settings";
 import { Logo } from "./Logo";
+import { Reveal } from "./Reveal";
 import { SocialLinks } from "./SocialLinks";
 
 /** Current year, cached for a day (Cache Components does not allow a bare `new Date()` while prerendering). */
@@ -13,10 +15,10 @@ async function currentYear() {
   return new Date().getFullYear();
 }
 
-export async function Footer({ dict, settings }: { dict: Dictionary; settings: SiteSettings }) {
-  const base = "";
+export async function Footer({ lang, dict, settings }: { lang: Locale; dict: Dictionary; settings: SiteSettings }) {
+  const base = `/${lang}`;
   const quick = [
-    { href: "/", label: dict.nav.home },
+    { href: base, label: dict.nav.home },
     { href: `${base}/about`, label: dict.nav.about },
     { href: `${base}/services`, label: dict.nav.services },
     { href: `${base}/projects`, label: dict.nav.projects },
@@ -27,7 +29,6 @@ export async function Footer({ dict, settings }: { dict: Dictionary; settings: S
     { href: `${base}/news`, label: dict.nav.news },
     { href: `${base}/quote`, label: dict.nav.quote },
   ];
-  const phone = settings.phones[0];
   const email = settings.emails[0];
   const year = await currentYear();
 
@@ -37,14 +38,14 @@ export async function Footer({ dict, settings }: { dict: Dictionary; settings: S
   return (
     <footer className="bg-ink text-white">
       <div className="mx-auto grid max-w-[1240px] gap-10 px-6 py-14 sm:grid-cols-2 lg:grid-cols-[1.6fr_1fr_1fr_1.4fr]">
-        <div>
-          <Link href="/" aria-label="GMA Consulting">
+        <Reveal delay={0}>
+          <Link href={base} aria-label="GMA Consulting">
             <Logo light />
           </Link>
           <p className="mt-5 max-w-xs text-[14px] leading-relaxed text-white/80">{settings.footer_text}</p>
-        </div>
+        </Reveal>
 
-        <div>
+        <Reveal delay={120}>
           <h3 className={headCls}>{dict.footer.quickLinks}</h3>
           <ul className="space-y-2.5">
             {quick.map((l) => (
@@ -55,9 +56,9 @@ export async function Footer({ dict, settings }: { dict: Dictionary; settings: S
               </li>
             ))}
           </ul>
-        </div>
+        </Reveal>
 
-        <div>
+        <Reveal delay={240}>
           <h3 className={headCls}>{dict.footer.more}</h3>
           <ul className="space-y-2.5">
             {more.map((l) => (
@@ -68,20 +69,24 @@ export async function Footer({ dict, settings }: { dict: Dictionary; settings: S
               </li>
             ))}
           </ul>
-        </div>
+        </Reveal>
 
-        <div>
+        <Reveal delay={360}>
           <h3 className={headCls}>{dict.footer.contact}</h3>
           <ul className="space-y-3 text-[14.5px] text-white/85">
             <li className="flex items-center gap-3">
               <MapPin className="size-4 shrink-0" aria-hidden />
               {settings.address}
             </li>
-            <li>
-              <a href={`tel:${phone.replace(/\s/g, "")}`} className="flex items-center gap-3 transition-colors hover:text-gold">
-                <Phone className="size-4 shrink-0" aria-hidden />
-                {phone}
-              </a>
+            <li className="flex items-start gap-3">
+              <Phone className="mt-1 size-4 shrink-0" aria-hidden />
+              <span className="flex flex-col gap-1">
+                {settings.phones.map((phone) => (
+                  <a key={phone} href={`tel:${phone.replace(/\s/g, "")}`} className="transition-colors hover:text-gold">
+                    {phone}
+                  </a>
+                ))}
+              </span>
             </li>
             <li>
               <a href={`mailto:${email}`} className="flex items-center gap-3 break-all transition-colors hover:text-gold">
@@ -91,7 +96,7 @@ export async function Footer({ dict, settings }: { dict: Dictionary; settings: S
             </li>
           </ul>
           <SocialLinks links={settings.social_links} className="mt-5 gap-5" iconClass="size-5" />
-        </div>
+        </Reveal>
       </div>
 
       <div className="mx-auto max-w-[1240px] px-6">

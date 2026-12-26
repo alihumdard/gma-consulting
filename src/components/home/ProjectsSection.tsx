@@ -28,7 +28,7 @@ export function ProjectsSection({ eyebrow, title, allLabel, cta, ctaHref, empty,
   const tabs = [{ key: "all", label: allLabel }, ...filters];
 
   return (
-    <section className="bg-[#f9f4ec] py-12 lg:py-14">
+    <section className="bg-paper py-12 lg:py-14">
       <div className="mx-auto max-w-[1240px] px-6">
         <Reveal className="flex flex-wrap items-end justify-between gap-5">
           <div>
@@ -51,22 +51,21 @@ export function ProjectsSection({ eyebrow, title, allLabel, cta, ctaHref, empty,
               </button>
             ))}
           </div>
-          <Link href={ctaHref} className="group inline-flex items-center gap-2 text-[15px] font-bold text-gold-dark hover:text-gold">
+          <Link href={ctaHref} className="group inline-flex items-center gap-2 text-[15px] font-bold text-ink transition-colors hover:text-ink/70">
             {cta}
-            <ArrowRight className="arrow-nudge size-4" aria-hidden />
+            <ArrowRight className="arrow-nudge size-4 text-gold" aria-hidden />
           </Link>
         </Reveal>
 
         <div key={filter} className="mt-7 grid gap-6 md:grid-cols-3">
           {shown.length === 0 && <p className="animate-fade-up col-span-full py-10 text-center text-grey">{empty}</p>}
           {shown.map((p, i) => (
+            <Reveal key={p.href} delay={i * 140} className="h-full">
             <Link
-              key={p.href}
               href={p.href}
-              style={{ animationDelay: `${i * 110}ms` }}
-              className="animate-fade-up group overflow-hidden rounded-xl bg-white shadow-[0_4px_18px_-10px_rgb(0_0_0/0.2)] transition-all duration-300 hover:-translate-y-1.5 hover:shadow-[0_22px_40px_-20px_rgb(0_0_0/0.35)]"
+              className="group block h-full overflow-hidden rounded-xl bg-white shadow-[0_4px_18px_-10px_rgb(0_0_0/0.2)] transition-all duration-300 hover:-translate-y-1.5 hover:shadow-[0_22px_40px_-20px_rgb(0_0_0/0.35)]"
             >
-              <div className="relative aspect-[2/1] overflow-hidden">
+              <div data-demo className="relative aspect-[2/1] overflow-hidden">
                 <Image
                   src={p.image}
                   alt={p.title}
@@ -78,13 +77,14 @@ export function ProjectsSection({ eyebrow, title, allLabel, cta, ctaHref, empty,
               <div className="flex items-center justify-between gap-4 p-5">
                 <div>
                   <h3 className="text-[15.5px] font-bold leading-snug">{p.title}</h3>
-                  <span className="mt-2 inline-block rounded-full bg-cream px-3 py-0.5 text-[12px] font-semibold text-gold-dark">
+                  <span className="mt-2 inline-block rounded-full bg-paper px-3 py-0.5 text-[12px] font-semibold text-ink/80">
                     {p.categoryLabel}
                   </span>
                 </div>
                 <ArrowRight className="arrow-nudge size-5 shrink-0 text-gold" aria-hidden />
               </div>
             </Link>
+            </Reveal>
           ))}
         </div>
       </div>

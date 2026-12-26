@@ -20,17 +20,10 @@ type Props = {
 export function AboutSection({ buildingImage, teamImage, eyebrow, title, text, points, cta, href }: Props) {
   return (
     <section className="relative overflow-hidden bg-white py-12 lg:py-14">
-      {/* Faint gold crescent between the columns and a ring at the right edge, as in mockup 01 */}
-      <svg aria-hidden viewBox="0 0 200 400" className="pointer-events-none absolute left-[40%] top-6 hidden h-[70%] text-gold/[0.12] lg:block" fill="currentColor">
-        <path d="M190 6C120 30 40 120 18 300c-3 26-6 60-6 94 18-150 70-270 178-336z" />
-      </svg>
-      <svg
-        aria-hidden
-        viewBox="0 0 300 300"
-        className="pointer-events-none absolute -right-40 -top-6 h-[340px] w-[340px] text-gold/[0.09] lg:h-[420px] lg:w-[420px]"
-        fill="none"
-      >
-        <circle cx="150" cy="150" r="138" stroke="currentColor" strokeWidth="10" />
+      {/* Brand graphic style: one angular motif per section, a faint gold diagonal at the top-right corner */}
+      <svg aria-hidden viewBox="0 0 400 300" preserveAspectRatio="none" className="pointer-events-none absolute right-0 top-0 h-[200px] w-[260px] text-gold/[0.07] lg:w-[340px]" fill="currentColor">
+        <polygon points="250,0 400,0 400,300 330,300" />
+        <polygon points="200,0 228,0 300,300 286,300" opacity="0.7" />
       </svg>
 
       <div className="relative mx-auto grid max-w-[1240px] items-center gap-10 px-6 lg:grid-cols-[1.1fr_1fr] lg:items-stretch lg:gap-12">
@@ -38,10 +31,10 @@ export function AboutSection({ buildingImage, teamImage, eyebrow, title, text, p
             the team photo overlaps its bottom-right corner in a white frame, as in mockup 01. */}
         <Reveal variant="mask" className="lg:h-full">
           <div className="relative aspect-[16/10] lg:aspect-auto lg:h-full lg:min-h-[340px]">
-            <div className="absolute inset-y-0 left-0 w-[76%] overflow-hidden rounded-2xl lg:bottom-[9%]">
+            <div data-demo className="absolute inset-y-0 left-0 w-[76%] overflow-hidden rounded-2xl lg:bottom-[9%]">
               <Image src={buildingImage} alt="GMA Consulting" fill sizes="(min-width: 1024px) 440px, 72vw" className="object-cover object-[52%_center]" />
             </div>
-            <div className="absolute bottom-0 right-0 aspect-[3/2] w-[46%] overflow-hidden rounded-2xl border-[6px] border-white bg-white shadow-[0_18px_40px_-18px_rgb(0_0_0/0.45)]">
+            <div data-demo="short" className="absolute bottom-0 right-0 aspect-[3/2] w-[46%] overflow-hidden rounded-2xl border-[6px] border-white bg-white shadow-[0_18px_40px_-18px_rgb(0_0_0/0.45)]">
               <Image src={teamImage} alt="" fill sizes="(min-width: 1024px) 340px, 56vw" className="rounded-[10px] object-cover" />
             </div>
           </div>

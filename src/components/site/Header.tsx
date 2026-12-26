@@ -6,7 +6,7 @@ import { useEffect, useState } from "react";
 import { ArrowRight, ChevronDown, Menu, X } from "lucide-react";
 import type { Dictionary } from "@/app/[lang]/dictionaries";
 import type { Locale } from "@/lib/i18n";
-import { LanguageSwitcher, languages, useChangeLocale } from "./LanguageSwitcher";
+import { LanguageSwitcher, languages } from "./LanguageSwitcher";
 import { Logo } from "./Logo";
 
 type Props = {
@@ -16,10 +16,9 @@ type Props = {
 };
 
 export function Header({ lang, nav, services }: Props) {
-  const pathname = usePathname() ?? "/";
+  const pathname = usePathname() ?? `/${lang}`;
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
-  const { change: changeLocale } = useChangeLocale(lang);
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 40);
@@ -39,9 +38,9 @@ export function Header({ lang, nav, services }: Props) {
     };
   }, [open]);
 
-  const base = "";
+  const base = `/${lang}`;
   const links = [
-    { href: "/", label: nav.home },
+    { href: base, label: nav.home },
     { href: `${base}/about`, label: nav.about },
     { href: `${base}/services`, label: nav.services, dropdown: true },
     { href: `${base}/projects`, label: nav.projects },
@@ -50,17 +49,18 @@ export function Header({ lang, nav, services }: Props) {
     { href: `${base}/news`, label: nav.news },
     { href: `${base}/contact`, label: nav.contact },
   ];
-  const isActive = (href: string) => (href === "/" ? pathname === "/" : pathname.startsWith(href));
+  const isActive = (href: string) => (href === base ? pathname === base : pathname.startsWith(href));
+  const switchTo = (l: Locale) => pathname.replace(/^\/(fr|en)(?=\/|$)/, `/${l}`);
 
   return (
     <>
     <header
-      className={`sticky top-0 z-50 bg-white transition-shadow duration-300 ${scrolled ? "shadow-[0_6px_24px_-12px_rgb(0_0_0/0.25)]" : ""}`}
+      className={`animate-header-in sticky top-0 z-50 bg-white transition-shadow duration-300 ${scrolled ? "shadow-[0_6px_24px_-12px_rgb(0_0_0/0.25)]" : ""}`}
     >
       <div
         className={`mx-auto flex max-w-[1240px] items-center justify-between gap-5 px-6 transition-all duration-300 ${scrolled ? "h-[68px]" : "h-[80px]"}`}
       >
-        <Link href="/" aria-label="GMA Consulting" className="shrink-0">
+        <Link href={base} aria-label="GMA Consulting" className="shrink-0">
           <Logo />
         </Link>
 
@@ -85,7 +85,7 @@ export function Header({ lang, nav, services }: Props) {
                         <li key={s.slug}>
                           <Link
                             href={`${base}/services/${s.slug}`}
-                            className="block rounded-lg px-3 py-2.5 text-[14px] font-medium transition-colors hover:bg-cream hover:text-gold"
+                            className="block rounded-lg px-3 py-2.5 text-[14px] font-medium transition-colors hover:bg-paper hover:text-ink"
                           >
                             {s.title}
                           </Link>
@@ -94,7 +94,7 @@ export function Header({ lang, nav, services }: Props) {
                       <li className="mt-1 border-t border-black/5 pt-1">
                         <Link
                           href={`${base}/services`}
-                          className="group flex items-center justify-between rounded-lg px-3 py-2.5 text-[14px] font-semibold text-gold hover:bg-cream"
+                          className="group flex items-center justify-between rounded-lg px-3 py-2.5 text-[14px] font-semibold text-gold-dark transition-colors hover:bg-gold hover:text-white"
                         >
                           {nav.allServices}
                           <ArrowRight className="arrow-nudge size-4" aria-hidden />
@@ -109,7 +109,7 @@ export function Header({ lang, nav, services }: Props) {
         </nav>
 
         <div className="flex items-center gap-3">
-          <LanguageSwitcher lang={lang} className="hidden sm:block" />
+          <LanguageSwitcher lang={lang} hrefFor={switchTo} className="hidden sm:block" />
           <Link
             href={`${base}/quote`}
             className="btn-gold group hidden items-center gap-2 whitespace-nowrap rounded-md px-5 py-2.5 text-[14px] font-bold sm:inline-flex"
@@ -161,7 +161,7 @@ export function Header({ lang, nav, services }: Props) {
                 href={link.href}
                 tabIndex={open ? 0 : -1}
                 onClick={() => setOpen(false)}
-                className={`block rounded-lg px-3 py-3 text-[16px] font-semibold ${isActive(link.href) ? "bg-cream text-gold" : "hover:bg-neutral-50"}`}
+                className={`block rounded-lg px-3 py-3 text-[16px] font-semibold ${isActive(link.href) ? "bg-paper text-ink" : "hover:bg-neutral-50"}`}
               >
                 {link.label}
               </Link>
@@ -171,22 +171,20 @@ export function Header({ lang, nav, services }: Props) {
         <div className="space-y-3 border-t border-black/5 p-6">
           <div translate="no" className="notranslate grid grid-cols-2 gap-2">
             {languages.map(({ code, label, Flag }) => (
-              <button
-                type="button"
+              <Link
                 key={code}
+                href={switchTo(code)}
+                hrefLang={code}
                 lang={code}
                 tabIndex={open ? 0 : -1}
-                onClick={() => {
-                  setOpen(false);
-                  changeLocale(code);
-                }}
+                onClick={() => setOpen(false)}
                 className={`flex items-center justify-center gap-2 rounded-lg border px-3 py-2.5 text-[14px] font-bold ${
-                  code === lang ? "border-gold/50 bg-cream text-gold-dark" : "border-black/10 hover:bg-neutral-50"
+                  code === lang ? "border-gold/50 bg-paper text-ink" : "border-black/10 hover:bg-neutral-50"
                 }`}
               >
                 <Flag className="h-[14px] w-[21px]" />
                 {label}
-              </button>
+              </Link>
             ))}
           </div>
           <Link

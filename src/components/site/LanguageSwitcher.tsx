@@ -1,8 +1,9 @@
 "use client";
 
+import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { Check, ChevronDown } from "lucide-react";
-import { LOCALE_COOKIE, type Locale } from "@/lib/i18n";
+import type { Locale } from "@/lib/i18n";
 
 /* SVG flags: emoji flags do not render on Windows. */
 export function FlagFR({ className = "" }: { className?: string }) {
@@ -30,34 +31,14 @@ export function FlagGB({ className = "" }: { className?: string }) {
   );
 }
 
-/**
- * Stores the chosen language in the cookie the proxy reads, then reloads the current URL.
- * A full reload (not a client refresh) guarantees no page from the other language is reused.
- */
-export function useChangeLocale(lang: Locale) {
-  const [pending, setPending] = useState(false);
-  const change = (code: Locale) => {
-    if (code === lang) return;
-    document.cookie = `${LOCALE_COOKIE}=${code}; path=/; max-age=31536000; samesite=lax`;
-    setPending(true);
-    window.location.reload();
-  };
-  return { change, pending };
-}
-
 export const languages: { code: Locale; label: string; Flag: typeof FlagFR }[] = [
   { code: "fr", label: "Français", Flag: FlagFR },
   { code: "en", label: "English", Flag: FlagGB },
 ];
 
-/** Dropdown: flag + code + chevron. Choosing a language stores it in a cookie and re-renders the same URL. */
-export function LanguageSwitcher({ lang, className = "" }: { lang: Locale; className?: string }) {
+/** Dropdown: flag + code + chevron. Each option links to the same page in the other language (/fr/... <-> /en/...). */
+export function LanguageSwitcher({ lang, hrefFor, className = "" }: { lang: Locale; hrefFor: (l: Locale) => string; className?: string }) {
   const [open, setOpen] = useState(false);
-  const { change, pending } = useChangeLocale(lang);
-  const choose = (code: Locale) => {
-    setOpen(false);
-    change(code);
-  };
   const ref = useRef<HTMLDivElement>(null);
   const current = languages.find((l) => l.code === lang) ?? languages[0];
 
@@ -84,9 +65,8 @@ export function LanguageSwitcher({ lang, className = "" }: { lang: Locale; class
         aria-haspopup="menu"
         aria-expanded={open}
         aria-label={current.label}
-        aria-busy={pending}
-        className={`flex items-center gap-2 rounded-lg border px-3 py-2 text-[13.5px] font-bold transition-[color,background-color,border-color,opacity] duration-200 ${pending ? "opacity-60" : ""} ${
-          open ? "border-gold/50 bg-cream" : "border-black/10 bg-neutral-50 hover:border-gold/40 hover:bg-cream"
+        className={`flex items-center gap-2 rounded-lg border px-3 py-2 text-[13.5px] font-bold transition-[color,background-color,border-color,opacity] duration-200 ${
+          open ? "border-gold/50 bg-paper" : "border-black/10 bg-neutral-50 hover:border-gold/40 hover:bg-paper"
         }`}
       >
         <current.Flag className="h-[14px] w-[21px] shadow-[0_0_0_1px_rgb(0_0_0/0.08)]" />
@@ -101,21 +81,22 @@ export function LanguageSwitcher({ lang, className = "" }: { lang: Locale; class
         }`}
       >
         {languages.map(({ code, label, Flag }) => (
-          <button
-            type="button"
+          <Link
             key={code}
+            href={hrefFor(code)}
+            hrefLang={code}
             lang={code}
             role="menuitem"
             tabIndex={open ? 0 : -1}
-            onClick={() => choose(code)}
+            onClick={() => setOpen(false)}
             className={`flex w-full items-center gap-3 rounded-lg px-3 py-2.5 text-left text-[14px] font-semibold transition-colors ${
-              code === lang ? "bg-cream text-gold-dark" : "hover:bg-neutral-50"
+              code === lang ? "bg-paper text-ink" : "hover:bg-neutral-50"
             }`}
           >
             <Flag className="h-[14px] w-[21px] shadow-[0_0_0_1px_rgb(0_0_0/0.08)]" />
             <span className="flex-1">{label}</span>
             {code === lang && <Check className="size-4" aria-hidden />}
-          </button>
+          </Link>
         ))}
       </div>
     </div>
