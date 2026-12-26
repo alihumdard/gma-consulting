@@ -38,7 +38,7 @@ export function Testimonials({ eyebrow, title, text, items, labels }: Props) {
 
   return (
     <section
-      className="bg-paper py-12 lg:py-14"
+      className="bg-[#f9f8f3] py-12 lg:py-14"
       onMouseEnter={() => setPaused(true)}
       onMouseLeave={() => setPaused(false)}
     >
@@ -64,10 +64,10 @@ export function Testimonials({ eyebrow, title, text, items, labels }: Props) {
           </>
         )}
 
-        <div className="grid items-center gap-8 lg:grid-cols-[1fr_1.35fr]">
+        <div className="grid items-center gap-8 lg:grid-cols-[auto_minmax(0,1fr)] lg:gap-14">
           <Reveal>
             <Eyebrow>{eyebrow}</Eyebrow>
-            <SectionTitle className="mt-1.5">{title}</SectionTitle>
+            <SectionTitle className="mt-1.5 lg:whitespace-nowrap lg:!text-[36px] lg:!leading-[44px]">{title}</SectionTitle>
             <p className="mt-2 text-[15px] text-grey">{text}</p>
           </Reveal>
 
