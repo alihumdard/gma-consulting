@@ -42,7 +42,7 @@ export function HeroSlider({ slides, eyebrow, quoteLabel, quoteHref, whatsappLab
   return (
     <section
       aria-roledescription="carousel"
-      className="relative overflow-hidden bg-black text-white sm:h-[calc(100svh-92px)] sm:max-h-[820px] sm:min-h-[440px] md:h-[calc(100svh-132px)]"
+      className="relative h-[calc(100svh-72px)] max-h-[760px] min-h-[520px] overflow-hidden bg-black text-white sm:h-[calc(100svh-92px)] sm:max-h-[820px] sm:min-h-[440px] md:h-[calc(100svh-132px)]"
       onTouchStart={(e) => (touchX.current = e.touches[0].clientX)}
       onTouchEnd={(e) => {
         if (touchX.current === null) return;
@@ -51,8 +51,8 @@ export function HeroSlider({ slides, eyebrow, quoteLabel, quoteHref, whatsappLab
         touchX.current = null;
       }}
     >
-      {/* Images. Phones: a 16:10 band on top so the picture is not cropped away; larger screens: full background. */}
-      <div className="relative aspect-[16/10] sm:absolute sm:inset-0 sm:aspect-auto">
+      {/* Background images (crossfade) */}
+      <div className="absolute inset-0">
         {slides.map((slide, i) => {
           const isActive = i === active;
           return (
@@ -72,8 +72,8 @@ export function HeroSlider({ slides, eyebrow, quoteLabel, quoteHref, whatsappLab
                   className="object-cover object-[68%_center] sm:object-right"
                 />
               </div>
-              {/* Readability overlay: phones fade the image into the black text area; larger screens darken the text side */}
-              <div className="absolute inset-0 bg-[linear-gradient(180deg,transparent_55%,#000_100%)] sm:bg-[linear-gradient(90deg,rgb(0_0_0/0.92)_0%,rgb(0_0_0/0.78)_38%,rgb(0_0_0/0.15)_70%,transparent_100%)]" />
+              {/* Readability overlay: phones darken evenly (text spans the width); larger screens darken the text side */}
+              <div className="absolute inset-0 bg-[linear-gradient(180deg,rgb(0_0_0/0.45)_0%,rgb(0_0_0/0.7)_55%,rgb(0_0_0/0.85)_100%)] sm:bg-[linear-gradient(90deg,rgb(0_0_0/0.92)_0%,rgb(0_0_0/0.78)_38%,rgb(0_0_0/0.15)_70%,transparent_100%)]" />
               {i === 0 && (
                 <div
                   aria-hidden
@@ -92,9 +92,9 @@ export function HeroSlider({ slides, eyebrow, quoteLabel, quoteHref, whatsappLab
             role="group"
             aria-roledescription="slide"
             aria-label={`${i + 1} / ${count}`}
-            className="relative z-10 sm:absolute sm:inset-0"
+            className="absolute inset-0 z-10"
           >
-            <div className="mx-auto flex h-full max-w-[1240px] items-center px-6 pb-16 pt-6 sm:px-20 sm:py-0 lg:px-6">
+            <div className="mx-auto flex h-full max-w-[1240px] items-center px-6 pb-10 sm:px-20 sm:pb-0 lg:px-6">
               <div className="max-w-[560px]">
                 <p className="animate-fade-up flex items-center gap-3 text-[13px] font-bold uppercase tracking-[0.1em] text-gold">
                   <span aria-hidden className="animate-progress h-px w-8 origin-left bg-gold [animation-duration:1400ms]" />
