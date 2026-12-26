@@ -133,7 +133,7 @@ body {
 html[lang="fr"] [data-demo]::after { content: "Image de démonstration"; }
 [data-demo="short"]::after { content: "Demo"; left: 6px; bottom: 6px; padding: 3px 6px; font-size: 9px; }
 html[lang="fr"] [data-demo="short"]::after { content: "Démo"; }
-[data-demo="hero"]::after { left: auto; right: 24px; bottom: 24px; }
+[data-demo="hero"]::after { left: auto; right: 24px; top: 20px; bottom: auto; }
 
 /* Gold button with a light sweep on hover */
 .btn-gold {
