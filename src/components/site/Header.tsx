@@ -150,7 +150,7 @@ export function Header({ lang, nav, services }: Props) {
         aria-hidden={!open}
       >
         {/* Brand band */}
-        <div className="relative flex shrink-0 items-center justify-between overflow-hidden bg-ink px-5 py-3">
+        <div className="relative flex shrink-0 items-center justify-between overflow-hidden bg-ink px-5 py-3.5">
           <span aria-hidden className="absolute -right-10 -top-14 size-36 rounded-full bg-gold/25" />
           <span aria-hidden className="absolute -right-4 top-8 size-16 rounded-full border border-gold/40" />
           <Logo light className="relative w-[108px]" />
@@ -165,11 +165,11 @@ export function Header({ lang, nav, services }: Props) {
           </button>
         </div>
 
-        <ul className="min-h-0 flex-1 space-y-0.5 overflow-y-auto overscroll-contain px-3 py-3">
+        <ul className="min-h-0 flex-1 space-y-1.5 overflow-y-auto overscroll-contain px-3 py-4">
           {links.map((link, i) => {
             const active = isActive(link.href);
             const Icon = icons[i];
-            const row = `flex w-full items-center gap-3 rounded-xl px-2 py-1.5 text-[15px] font-bold transition-colors ${active ? "bg-paper text-ink" : "text-ink/85 hover:bg-neutral-50"}`;
+            const row = `flex w-full items-center gap-3.5 rounded-xl px-2.5 py-2 text-[15.5px] font-bold transition-colors ${active ? "bg-paper text-ink" : "text-ink/85 hover:bg-neutral-50"}`;
             const tile = (
               <span className={`grid size-9 shrink-0 place-items-center rounded-lg transition-colors ${active ? "bg-gold text-white" : "bg-gold/10 text-gold-dark"}`}>
                 <Icon className="size-[17px]" aria-hidden />
@@ -227,7 +227,7 @@ export function Header({ lang, nav, services }: Props) {
           })}
         </ul>
 
-        <div className="shrink-0 space-y-3 border-t border-black/5 px-4 py-3.5">
+        <div className="shrink-0 space-y-3 border-t border-black/5 px-4 pb-5 pt-4">
           {/* Language: segmented control */}
           <div translate="no" className="notranslate grid grid-cols-2 gap-1 rounded-xl bg-paper p-1">
             {languages.map(({ code, label, Flag }) => (
