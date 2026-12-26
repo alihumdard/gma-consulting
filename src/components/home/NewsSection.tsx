@@ -14,8 +14,8 @@ type Props = {
 
 export function NewsSection({ eyebrow, title, cta, ctaHref, items }: Props) {
   return (
-    <section className="py-12">
-      <div className="mx-auto grid max-w-[1200px] gap-6 px-6 lg:grid-cols-[230px_1fr] lg:gap-8">
+    <section className="bg-white py-16 lg:py-20">
+      <div className="mx-auto grid max-w-[1240px] gap-6 px-6 lg:grid-cols-[230px_1fr] lg:gap-8">
         <Reveal className="flex items-end justify-between gap-4 lg:block">
           <div>
             <Eyebrow>{eyebrow}</Eyebrow>
@@ -39,7 +39,7 @@ export function NewsSection({ eyebrow, title, cta, ctaHref, items }: Props) {
               <Reveal as="li" key={n.href} delay={i * 110}>
                 <Link
                   href={n.href}
-                  className="group flex h-full overflow-hidden rounded-xl border border-black/[0.07] bg-white shadow-[0_2px_12px_-6px_rgb(0_0_0/0.1)] transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_18px_36px_-18px_rgb(0_0_0/0.3)]"
+                  className="group flex h-full overflow-hidden rounded-xl border border-black/[0.08] bg-white shadow-[0_6px_24px_-12px_rgb(0_0_0/0.2)] transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_18px_36px_-18px_rgb(0_0_0/0.3)]"
                 >
                   <div className="relative w-[38%] shrink-0 overflow-hidden">
                     <Image src={n.image} alt="" fill sizes="140px" className="object-cover transition-transform duration-700 group-hover:scale-110" />

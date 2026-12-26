@@ -28,8 +28,8 @@ export function ProjectsSection({ eyebrow, title, allLabel, cta, ctaHref, empty,
   const tabs = [{ key: "all", label: allLabel }, ...filters];
 
   return (
-    <section className="bg-cream py-12 lg:py-14">
-      <div className="mx-auto max-w-[1200px] px-6">
+    <section className="bg-[#f9f4ec] py-16 lg:py-20">
+      <div className="mx-auto max-w-[1240px] px-6">
         <Reveal className="flex flex-wrap items-end justify-between gap-5">
           <div>
             <Eyebrow>{eyebrow}</Eyebrow>

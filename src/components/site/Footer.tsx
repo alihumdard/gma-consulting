@@ -2,7 +2,6 @@ import Link from "next/link";
 import { cacheLife } from "next/cache";
 import { Mail, MapPin, Phone } from "lucide-react";
 import type { Dictionary } from "@/app/[lang]/dictionaries";
-import type { Locale } from "@/lib/i18n";
 import type { SiteSettings } from "@/lib/settings";
 import { Logo } from "./Logo";
 import { SocialLinks } from "./SocialLinks";
@@ -14,10 +13,10 @@ async function currentYear() {
   return new Date().getFullYear();
 }
 
-export async function Footer({ lang, dict, settings }: { lang: Locale; dict: Dictionary; settings: SiteSettings }) {
-  const base = `/${lang}`;
+export async function Footer({ dict, settings }: { dict: Dictionary; settings: SiteSettings }) {
+  const base = "";
   const quick = [
-    { href: base, label: dict.nav.home },
+    { href: "/", label: dict.nav.home },
     { href: `${base}/about`, label: dict.nav.about },
     { href: `${base}/services`, label: dict.nav.services },
     { href: `${base}/projects`, label: dict.nav.projects },
@@ -37,9 +36,9 @@ export async function Footer({ lang, dict, settings }: { lang: Locale; dict: Dic
 
   return (
     <footer className="bg-ink text-white">
-      <div className="mx-auto grid max-w-[1200px] gap-10 px-6 py-14 sm:grid-cols-2 lg:grid-cols-[1.6fr_1fr_1fr_1.4fr]">
+      <div className="mx-auto grid max-w-[1240px] gap-10 px-6 py-14 sm:grid-cols-2 lg:grid-cols-[1.6fr_1fr_1fr_1.4fr]">
         <div>
-          <Link href={base} aria-label="GMA Consulting">
+          <Link href="/" aria-label="GMA Consulting">
             <Logo light />
           </Link>
           <p className="mt-5 max-w-xs text-[14px] leading-relaxed text-white/80">{settings.footer_text}</p>
@@ -95,7 +94,7 @@ export async function Footer({ lang, dict, settings }: { lang: Locale; dict: Dic
         </div>
       </div>
 
-      <div className="mx-auto max-w-[1200px] px-6">
+      <div className="mx-auto max-w-[1240px] px-6">
         <div className="flex flex-col items-center justify-between gap-3 border-t border-white/20 py-6 text-[13.5px] sm:flex-row">
           <p className="text-white/85">
             © {year} {settings.site_name}. {dict.common.rights}

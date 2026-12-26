@@ -18,14 +18,14 @@ type Props = {
 
 export function AboutSection({ image, eyebrow, title, text, points, cta, href }: Props) {
   return (
-    <section className="relative overflow-hidden py-14 lg:py-16">
+    <section className="relative overflow-hidden bg-white py-16 lg:py-20">
       {/* Faint gold arc in the background, as in the mockup */}
       <svg aria-hidden viewBox="0 0 400 400" className="pointer-events-none absolute -right-24 -top-10 h-[420px] w-[420px] text-gold/10" fill="none">
         <path d="M60 380C80 200 200 60 390 30" stroke="currentColor" strokeWidth="26" strokeLinecap="round" />
       </svg>
 
-      <div className="relative mx-auto grid max-w-[1200px] items-center gap-10 px-6 lg:grid-cols-[1fr_1.02fr] lg:gap-12">
-        <Reveal variant="left">
+      <div className="relative mx-auto grid max-w-[1240px] items-center gap-10 px-6 lg:grid-cols-[1fr_1.02fr] lg:gap-12">
+        <Reveal variant="mask">
           <Image
             src={image}
             alt="GMA Consulting"

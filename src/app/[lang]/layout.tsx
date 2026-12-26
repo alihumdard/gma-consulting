@@ -27,6 +27,7 @@ export default async function SiteLayout({ children }: LayoutProps<"/[lang]">) {
   return (
     <html lang={lang} className={`${manrope.variable} ${heading.variable} antialiased`}>
       <body className="min-h-screen font-sans">
+        <div aria-hidden className="scroll-progress" />
         {/* Without JavaScript, show content that would otherwise wait for the scroll reveal */}
         <noscript>
           <style>{`.reveal{opacity:1!important;transform:none!important}`}</style>
@@ -34,7 +35,7 @@ export default async function SiteLayout({ children }: LayoutProps<"/[lang]">) {
         <TopBar settings={settings} />
         <Header lang={lang} nav={dict.nav} services={services.map((s) => ({ slug: s.slug, title: tr(s.title, lang) }))} />
         <main>{children}</main>
-        <Footer lang={lang} dict={dict} settings={settings} />
+        <Footer dict={dict} settings={settings} />
         <WhatsAppButton number={settings.whatsapp_number} label={dict.common.chatWhatsapp} />
       </body>
     </html>

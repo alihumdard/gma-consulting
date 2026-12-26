@@ -16,7 +16,7 @@ export function CtaBand({ title, text, button, href }: { title: string; text: st
         </svg>
       </div>
 
-      <Reveal className="relative mx-auto flex max-w-[1200px] flex-col items-center gap-6 px-6 py-10 text-center md:flex-row md:justify-center md:gap-16 md:text-left">
+      <Reveal className="relative mx-auto flex max-w-[1240px] flex-col items-center gap-6 px-6 py-10 text-center md:flex-row md:justify-center md:gap-16 md:text-left">
         <div>
           <h2 className="font-serif text-[26px] font-bold leading-tight sm:text-[30px]">{title}</h2>
           <p className="mt-1.5 text-[15px] text-white/85">{text}</p>

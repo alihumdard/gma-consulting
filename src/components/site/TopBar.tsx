@@ -7,7 +7,7 @@ export function TopBar({ settings }: { settings: SiteSettings }) {
   const email = settings.emails[0];
   return (
     <div className="hidden bg-ink text-[13px] text-white md:block">
-      <div className="mx-auto flex h-10 max-w-[1200px] items-center justify-between px-6">
+      <div className="mx-auto flex h-10 max-w-[1240px] items-center justify-between px-6">
         <ul className="flex items-center gap-5">
           <li className="flex items-center gap-2">
             <MapPin className="size-3.5" aria-hidden />

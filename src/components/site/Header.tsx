@@ -6,7 +6,7 @@ import { useEffect, useState } from "react";
 import { ArrowRight, ChevronDown, Menu, X } from "lucide-react";
 import type { Dictionary } from "@/app/[lang]/dictionaries";
 import type { Locale } from "@/lib/i18n";
-import { LanguageSwitcher, languages } from "./LanguageSwitcher";
+import { LanguageSwitcher, languages, useChangeLocale } from "./LanguageSwitcher";
 import { Logo } from "./Logo";
 
 type Props = {
@@ -16,9 +16,10 @@ type Props = {
 };
 
 export function Header({ lang, nav, services }: Props) {
-  const pathname = usePathname() ?? `/${lang}`;
+  const pathname = usePathname() ?? "/";
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
+  const { change: changeLocale } = useChangeLocale(lang);
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 40);
@@ -38,9 +39,9 @@ export function Header({ lang, nav, services }: Props) {
     };
   }, [open]);
 
-  const base = `/${lang}`;
+  const base = "";
   const links = [
-    { href: base, label: nav.home },
+    { href: "/", label: nav.home },
     { href: `${base}/about`, label: nav.about },
     { href: `${base}/services`, label: nav.services, dropdown: true },
     { href: `${base}/projects`, label: nav.projects },
@@ -49,8 +50,7 @@ export function Header({ lang, nav, services }: Props) {
     { href: `${base}/news`, label: nav.news },
     { href: `${base}/contact`, label: nav.contact },
   ];
-  const isActive = (href: string) => (href === base ? pathname === base : pathname.startsWith(href));
-  const switchTo = (l: Locale) => pathname.replace(/^\/(fr|en)(?=\/|$)/, `/${l}`);
+  const isActive = (href: string) => (href === "/" ? pathname === "/" : pathname.startsWith(href));
 
   return (
     <>
@@ -58,9 +58,9 @@ export function Header({ lang, nav, services }: Props) {
       className={`sticky top-0 z-50 bg-white transition-shadow duration-300 ${scrolled ? "shadow-[0_6px_24px_-12px_rgb(0_0_0/0.25)]" : ""}`}
     >
       <div
-        className={`mx-auto flex max-w-[1200px] items-center justify-between gap-5 px-6 transition-all duration-300 ${scrolled ? "h-[68px]" : "h-[80px]"}`}
+        className={`mx-auto flex max-w-[1240px] items-center justify-between gap-5 px-6 transition-all duration-300 ${scrolled ? "h-[68px]" : "h-[80px]"}`}
       >
-        <Link href={base} aria-label="GMA Consulting" className="shrink-0">
+        <Link href="/" aria-label="GMA Consulting" className="shrink-0">
           <Logo />
         </Link>
 
@@ -109,7 +109,7 @@ export function Header({ lang, nav, services }: Props) {
         </nav>
 
         <div className="flex items-center gap-3">
-          <LanguageSwitcher lang={lang} hrefFor={switchTo} className="hidden sm:block" />
+          <LanguageSwitcher lang={lang} className="hidden sm:block" />
           <Link
             href={`${base}/quote`}
             className="btn-gold group hidden items-center gap-2 whitespace-nowrap rounded-md px-5 py-2.5 text-[14px] font-bold sm:inline-flex"
@@ -171,19 +171,22 @@ export function Header({ lang, nav, services }: Props) {
         <div className="space-y-3 border-t border-black/5 p-6">
           <div className="grid grid-cols-2 gap-2">
             {languages.map(({ code, label, Flag }) => (
-              <Link
+              <button
+                type="button"
                 key={code}
-                href={switchTo(code)}
-                hrefLang={code}
+                lang={code}
                 tabIndex={open ? 0 : -1}
-                onClick={() => setOpen(false)}
+                onClick={() => {
+                  setOpen(false);
+                  changeLocale(code);
+                }}
                 className={`flex items-center justify-center gap-2 rounded-lg border px-3 py-2.5 text-[14px] font-bold ${
                   code === lang ? "border-gold/50 bg-cream text-gold-dark" : "border-black/10 hover:bg-neutral-50"
                 }`}
               >
                 <Flag className="h-[14px] w-[21px]" />
                 {label}
-              </Link>
+              </button>
             ))}
           </div>
           <Link

@@ -9,14 +9,14 @@ export function TrustLogos({ title, logos }: { title: string; logos: { name: str
         alt={l.name}
         width={320}
         height={140}
-        className="max-h-14 w-auto max-w-full object-contain opacity-80 grayscale transition-all duration-300 hover:scale-105 hover:opacity-100 hover:grayscale-0"
+        className="max-h-14 w-auto max-w-full object-contain transition-transform duration-300 hover:scale-105"
       />
     </li>
   );
 
   return (
-    <section className="border-t border-black/5 py-8">
-      <div className="mx-auto flex max-w-[1200px] flex-col items-center gap-6 px-6 lg:flex-row lg:gap-10">
+    <section className="border-t border-black/5 bg-white py-10">
+      <div className="mx-auto flex max-w-[1240px] flex-col items-center gap-6 px-6 lg:flex-row lg:gap-10">
         <Reveal as="h2" className="shrink-0 font-serif text-[24px] font-bold">
           {title}
         </Reveal>

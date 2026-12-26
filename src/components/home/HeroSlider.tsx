@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useCallback, useRef, useState, useSyncExternalStore } from "react";
 import { ArrowRight, ChevronLeft, ChevronRight } from "lucide-react";
 import { WhatsappIcon } from "@/components/site/icons";
 
@@ -20,6 +20,14 @@ type Props = {
 
 const INTERVAL = 6500;
 
+const REDUCED = "(prefers-reduced-motion: reduce)";
+const subscribeReducedMotion = (cb: () => void) => {
+  const mq = window.matchMedia(REDUCED);
+  mq.addEventListener("change", cb);
+  return () => mq.removeEventListener("change", cb);
+};
+const getReducedMotion = () => window.matchMedia(REDUCED).matches;
+
 export function HeroSlider({ slides, eyebrow, quoteLabel, quoteHref, whatsappLabel, whatsappHref, labels }: Props) {
   const [active, setActive] = useState(0);
   const [paused, setPaused] = useState(false);
@@ -28,17 +36,15 @@ export function HeroSlider({ slides, eyebrow, quoteLabel, quoteHref, whatsappLab
 
   const go = useCallback((i: number) => setActive(((i % count) + count) % count), [count]);
 
-  useEffect(() => {
-    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    if (paused || reduce || count < 2) return;
-    const t = window.setTimeout(() => go(active + 1), INTERVAL);
-    return () => window.clearTimeout(t);
-  }, [active, paused, count, go]);
+  // Autoplay is driven by the active dot's progress bar: when it fills, the next slide shows.
+  // Pausing (hover/focus) pauses the bar, so timer and bar never drift apart.
+  const reduceMotion = useSyncExternalStore(subscribeReducedMotion, getReducedMotion, () => false);
+  const autoplay = count > 1 && !reduceMotion;
 
   return (
     <section
       aria-roledescription="carousel"
-      className="relative h-[560px] overflow-hidden bg-black text-white sm:h-[540px] lg:h-[560px]"
+      className="relative h-[calc(100svh-80px)] max-h-[820px] min-h-[440px] overflow-hidden bg-black text-white md:h-[calc(100svh-120px)]"
       onMouseEnter={() => setPaused(true)}
       onMouseLeave={() => setPaused(false)}
       onFocusCapture={() => setPaused(true)}
@@ -82,24 +88,32 @@ export function HeroSlider({ slides, eyebrow, quoteLabel, quoteHref, whatsappLab
             )}
 
             {isActive && (
-              <div className="relative mx-auto flex h-full max-w-[1200px] items-center px-6 sm:px-16 lg:px-6">
+              <div className="relative mx-auto flex h-full max-w-[1240px] items-center px-6 sm:px-20 lg:px-6">
                 <div className="max-w-[560px]">
-                  <p className="animate-fade-up text-[13px] font-bold uppercase tracking-[0.1em] text-gold">{eyebrow}</p>
+                  <p className="animate-fade-up flex items-center gap-3 text-[13px] font-bold uppercase tracking-[0.1em] text-gold">
+                    <span aria-hidden className="animate-progress h-px w-8 origin-left bg-gold [animation-duration:900ms]" />
+                    {eyebrow}
+                  </p>
+                  {/* Each title line rises out of its own mask */}
                   <h1 className="mt-3 font-serif">
-                    <span className="animate-fade-up block text-[46px] font-normal leading-none sm:text-[60px] lg:text-[66px]" style={{ animationDelay: "120ms" }}>
-                      {slide.titleTop}
+                    <span className="-mb-[0.14em] block overflow-hidden pb-[0.14em]">
+                      <span className="animate-line-up block text-[46px] font-normal leading-none sm:text-[60px] lg:text-[66px]" style={{ animationDelay: "120ms" }}>
+                        {slide.titleTop}
+                      </span>
                     </span>
-                    <span
-                      className="animate-fade-up mt-1 block text-[52px] font-bold leading-[1.05] text-gold sm:text-[68px] lg:text-[76px]"
-                      style={{ animationDelay: "240ms" }}
-                    >
-                      {slide.titleAccent}
+                    <span className="-mb-[0.14em] mt-1 block overflow-hidden pb-[0.14em]">
+                      <span
+                        className="animate-line-up block text-[52px] font-bold leading-[1.05] text-gold sm:text-[68px] lg:text-[76px]"
+                        style={{ animationDelay: "260ms" }}
+                      >
+                        {slide.titleAccent}
+                      </span>
                     </span>
                   </h1>
-                  <p className="animate-fade-up mt-5 max-w-[460px] text-[15.5px] leading-relaxed text-white/90 sm:text-[17px]" style={{ animationDelay: "380ms" }}>
+                  <p className="animate-fade-up mt-5 max-w-[460px] text-[15.5px] leading-relaxed text-white/90 sm:text-[17px]" style={{ animationDelay: "480ms" }}>
                     {slide.text}
                   </p>
-                  <div className="animate-fade-up mt-8 flex flex-wrap gap-4" style={{ animationDelay: "520ms" }}>
+                  <div className="animate-fade-up mt-8 flex flex-wrap gap-4" style={{ animationDelay: "640ms" }}>
                     <Link href={quoteHref} className="btn-gold group inline-flex items-center gap-2 rounded-md px-6 py-3.5 text-[15px] font-bold">
                       {quoteLabel}
                       <ArrowRight className="arrow-nudge size-4" aria-hidden />
@@ -149,8 +163,20 @@ export function HeroSlider({ slides, eyebrow, quoteLabel, quoteHref, whatsappLab
                 aria-label={`${labels.goToSlide} ${i + 1}`}
                 aria-current={i === active}
                 onClick={() => go(i)}
-                className={`h-2.5 rounded-full transition-all duration-500 ${i === active ? "w-7 bg-gold" : "w-2.5 bg-white/80 hover:bg-white"}`}
-              />
+                className={`relative h-2.5 overflow-hidden rounded-full transition-all duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] ${
+                  i === active ? "w-10 bg-white/25" : "w-2.5 bg-white/70 hover:bg-white"
+                }`}
+              >
+                {i === active && (
+                  <span
+                    key={active}
+                    aria-hidden
+                    onAnimationEnd={autoplay ? () => go(active + 1) : undefined}
+                    className={`absolute inset-0 origin-left rounded-full bg-gold ${autoplay ? "animate-progress" : ""}`}
+                    style={autoplay ? { animationDuration: `${INTERVAL}ms`, animationPlayState: paused ? "paused" : "running" } : undefined}
+                  />
+                )}
+              </button>
             ))}
           </div>
         </>

@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, type ElementType, type ReactNode } from "react";
 
-type Variant = "up" | "left" | "right" | "zoom" | "fade";
+type Variant = "up" | "left" | "right" | "zoom" | "fade" | "mask";
 
 /** Adds `is-visible` when the element scrolls into view, which plays the CSS reveal animation once. */
 export function Reveal({

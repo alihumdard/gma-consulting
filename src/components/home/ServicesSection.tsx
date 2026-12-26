@@ -16,8 +16,8 @@ type Props = {
 
 export function ServicesSection({ eyebrow, title, cta, ctaHref, learnMore, items }: Props) {
   return (
-    <section className="pb-14 pt-2">
-      <div className="mx-auto max-w-[1200px] px-6">
+    <section className="border-y border-black/[0.04] bg-[#f7f5f1] py-16 lg:py-20">
+      <div className="mx-auto max-w-[1240px] px-6">
         <Reveal className="flex flex-wrap items-end justify-between gap-4">
           <div>
             <Eyebrow>{eyebrow}</Eyebrow>
@@ -34,7 +34,7 @@ export function ServicesSection({ eyebrow, title, cta, ctaHref, learnMore, items
             <Reveal key={item.href} delay={i * 110} className="h-full">
               <Link
                 href={item.href}
-                className="group relative flex h-full flex-col overflow-hidden rounded-xl border border-black/[0.07] bg-white p-6 shadow-[0_2px_12px_-6px_rgb(0_0_0/0.08)] transition-all duration-300 hover:-translate-y-1.5 hover:border-gold/40 hover:shadow-[0_20px_40px_-20px_rgb(0_0_0/0.25)]"
+                className="group relative flex h-full flex-col overflow-hidden rounded-xl border border-black/[0.06] bg-white p-6 shadow-[0_6px_24px_-12px_rgb(0_0_0/0.18)] transition-all duration-300 hover:-translate-y-1.5 hover:border-gold/40 hover:shadow-[0_20px_40px_-20px_rgb(0_0_0/0.25)]"
               >
                 <span aria-hidden className="absolute inset-x-0 top-0 h-[3px] origin-left scale-x-0 bg-gold transition-transform duration-500 group-hover:scale-x-100" />
                 <span className="grid size-12 place-items-center rounded-full bg-cream text-gold transition-colors duration-300 group-hover:bg-gold group-hover:text-white">
