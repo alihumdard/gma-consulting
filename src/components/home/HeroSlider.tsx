@@ -42,7 +42,7 @@ export function HeroSlider({ slides, eyebrow, quoteLabel, quoteHref, whatsappLab
   return (
     <section
       aria-roledescription="carousel"
-      className="relative h-[calc(100svh-108px)] max-h-[760px] min-h-[520px] overflow-hidden bg-black text-white sm:h-[calc(100svh-92px)] sm:max-h-[820px] sm:min-h-[440px] md:h-[calc(100svh-132px)]"
+      className="relative h-[500px] overflow-hidden bg-black text-white sm:h-[calc(100svh-92px)] sm:max-h-[820px] sm:min-h-[440px] md:h-[calc(100svh-132px)]"
       onTouchStart={(e) => (touchX.current = e.touches[0].clientX)}
       onTouchEnd={(e) => {
         if (touchX.current === null) return;
@@ -62,16 +62,13 @@ export function HeroSlider({ slides, eyebrow, quoteLabel, quoteHref, whatsappLab
               data-demo="hero"
               className={`absolute inset-0 overflow-hidden transition-opacity duration-[1400ms] ease-in-out ${isActive ? "z-10 opacity-100" : "z-0 opacity-0"}`}
             >
-              {/* Phones: the image is twice the screen width, anchored bottom-right, so its subject (right half) shows
-                  whole below the text; the photos have black backgrounds, so the rest of the hero blends in.
-                  Larger screens: full background. The zoom is anchored on the right so the subject never gets cut. */}
-              <div
-                className={`absolute bottom-0 right-0 aspect-[3/1] w-[200%] origin-bottom-right [mask-image:linear-gradient(180deg,transparent,#000_40%)] sm:inset-0 sm:aspect-auto sm:w-auto sm:origin-right sm:[mask-image:none] ${isActive ? "animate-ken-burns" : ""}`}
-              >
-                <Image src={slide.image} alt="" fill priority={i === 0} sizes="(min-width: 640px) 100vw, 200vw" className="object-cover object-right" />
+              {/* Full background. The subject is on the right, so phones show the image's right-hand part and the
+                  slow zoom grows from the right edge, keeping the subject in frame. */}
+              <div className={`absolute inset-0 origin-right ${isActive ? "animate-ken-burns" : ""}`}>
+                <Image src={slide.image} alt="" fill priority={i === 0} sizes="100vw" className="object-cover object-[82%_center] sm:object-right" />
               </div>
-              {/* Readability overlay: larger screens darken the text side */}
-              <div className="absolute inset-0 bg-[linear-gradient(180deg,transparent_60%,rgb(0_0_0/0.35)_100%)] sm:bg-[linear-gradient(90deg,rgb(0_0_0/0.92)_0%,rgb(0_0_0/0.78)_38%,rgb(0_0_0/0.15)_70%,transparent_100%)]" />
+              {/* Readability overlay: phones darken evenly with a little extra at the bottom; larger screens darken the text side */}
+              <div className="absolute inset-0 bg-[linear-gradient(180deg,rgb(0_0_0/0.5)_0%,rgb(0_0_0/0.62)_60%,rgb(0_0_0/0.8)_100%)] sm:bg-[linear-gradient(90deg,rgb(0_0_0/0.92)_0%,rgb(0_0_0/0.78)_38%,rgb(0_0_0/0.15)_70%,transparent_100%)]" />
               {i === 0 && (
                 <div
                   aria-hidden
@@ -92,7 +89,7 @@ export function HeroSlider({ slides, eyebrow, quoteLabel, quoteHref, whatsappLab
             aria-label={`${i + 1} / ${count}`}
             className="absolute inset-0 z-10"
           >
-            <div className="mx-auto flex h-full max-w-[1240px] items-start px-6 pt-10 sm:items-center sm:px-20 sm:pt-0 lg:px-6">
+            <div className="mx-auto flex h-full max-w-[1240px] items-center px-6 pb-8 sm:px-20 sm:pb-0 lg:px-6">
               <div className="max-w-[560px]">
                 <p className="animate-fade-up flex items-center gap-3 text-[13px] font-bold uppercase tracking-[0.1em] text-gold">
                   <span aria-hidden className="animate-progress h-px w-8 origin-left bg-gold [animation-duration:1400ms]" />
@@ -114,11 +111,11 @@ export function HeroSlider({ slides, eyebrow, quoteLabel, quoteHref, whatsappLab
                     </span>
                   </span>
                 </h1>
-                <p className="animate-fade-up mt-4 max-w-[460px] text-[16px] leading-relaxed text-white/90 sm:mt-5 sm:text-[18px] lg:text-[20px] lg:leading-[30px]" style={{ animationDelay: "750ms" }}>
+                <p className="animate-fade-up mt-4 max-w-[460px] text-[15px] leading-relaxed text-white/90 sm:mt-5 sm:text-[18px] lg:text-[20px] lg:leading-[30px]" style={{ animationDelay: "750ms" }}>
                   {slide.text}
                 </p>
-                <div className="animate-fade-up mt-6 flex max-w-[300px] flex-col gap-3 sm:mt-8 sm:max-w-none sm:flex-row sm:flex-wrap sm:gap-4" style={{ animationDelay: "1000ms" }}>
-                  <Link href={quoteHref} className="btn-gold group inline-flex items-center justify-center gap-2 rounded-md px-6 py-3.5 text-[15px] font-bold">
+                <div className="animate-fade-up mt-6 flex flex-wrap gap-2.5 sm:mt-8 sm:gap-4" style={{ animationDelay: "1000ms" }}>
+                  <Link href={quoteHref} className="btn-gold group inline-flex items-center justify-center gap-2 rounded-md px-4 py-3 text-[14px] font-bold sm:px-6 sm:py-3.5 sm:text-[15px]">
                     {quoteLabel}
                     <ArrowRight className="arrow-nudge size-4" aria-hidden />
                   </Link>
@@ -127,7 +124,7 @@ export function HeroSlider({ slides, eyebrow, quoteLabel, quoteHref, whatsappLab
                     target="_blank"
                     rel="noopener noreferrer"
                     data-track="whatsapp_click"
-                    className="group/wa inline-flex items-center justify-center gap-2.5 rounded-md border border-white/80 px-6 py-3.5 text-[15px] font-bold transition-colors duration-300 hover:border-white hover:bg-white hover:text-ink"
+                    className="group/wa inline-flex items-center justify-center gap-2 rounded-md border border-white/80 px-4 py-3 text-[14px] font-bold sm:gap-2.5 sm:px-6 sm:py-3.5 sm:text-[15px] transition-colors duration-300 hover:border-white hover:bg-white hover:text-ink"
                   >
                     <WhatsappIcon className="size-5 transition-colors duration-300 group-hover/wa:text-[#25D366]" />
                     {whatsappLabel}
