@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 import { Reveal } from "@/components/site/Reveal";
 import { Eyebrow, SectionTitle } from "@/components/site/SectionHeading";
@@ -19,6 +19,7 @@ type Props = {
 export function Testimonials({ eyebrow, title, text, items, labels }: Props) {
   const [i, setI] = useState(0);
   const [paused, setPaused] = useState(false);
+  const touchX = useRef<number | null>(null);
   const n = items.length;
   const go = (step: number) => setI((v) => (v + step + n) % n);
 
@@ -74,7 +75,22 @@ export function Testimonials({ eyebrow, title, text, items, labels }: Props) {
           {/* All quotes share one grid cell: the box is as tall as the longest quote, and stays
               vertically centred against the heading. */}
           <Reveal variant="right" delay={150}>
-            <div className="grid" aria-live="polite">
+            <div
+              className="grid touch-pan-y select-none"
+              aria-live="polite"
+              onTouchStart={(e) => {
+                touchX.current = e.touches[0].clientX;
+                setPaused(true);
+              }}
+              onTouchEnd={(e) => {
+                const start = touchX.current;
+                touchX.current = null;
+                setPaused(false);
+                if (start === null) return;
+                const dx = e.changedTouches[0].clientX - start;
+                if (Math.abs(dx) > 40) go(dx < 0 ? 1 : -1);
+              }}
+            >
               {items.map((t, idx) => (
                 <figure
                   key={t.name}
