@@ -3,7 +3,8 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
-import { ArrowRight, ChevronDown, Menu, X } from "lucide-react";
+import type { ReactNode } from "react";
+import { ArrowRight, BriefcaseBusiness, ChevronDown, FolderKanban, Gift, House, Info, Menu, MessageCircle, Newspaper, Users, X } from "lucide-react";
 import type { Dictionary } from "@/app/[lang]/dictionaries";
 import type { Locale } from "@/lib/i18n";
 import { LanguageSwitcher, languages } from "./LanguageSwitcher";
@@ -13,12 +14,17 @@ type Props = {
   lang: Locale;
   nav: Dictionary["nav"];
   services: { slug: string; title: string }[];
+  /** Contact and social row for the mobile menu (rendered on the server) */
+  contact?: ReactNode;
 };
 
-export function Header({ lang, nav, services }: Props) {
+const icons = [House, Info, BriefcaseBusiness, FolderKanban, Gift, Users, Newspaper, MessageCircle];
+
+export function Header({ lang, nav, services, contact }: Props) {
   const pathname = usePathname() ?? `/${lang}`;
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
+  const [svcOpen, setSvcOpen] = useState(false);
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 40);
@@ -146,32 +152,87 @@ export function Header({ lang, nav, services }: Props) {
         aria-label={nav.menu}
         aria-hidden={!open}
       >
-        <div className="flex shrink-0 items-center justify-between border-b border-black/5 px-5 py-3">
-          <Logo className="w-[120px]" />
-          <button type="button" onClick={() => setOpen(false)} aria-label={nav.close} className="rounded-md p-2 hover:bg-neutral-100">
-            <X className="size-6" />
+        {/* Brand band */}
+        <div className="relative flex shrink-0 items-center justify-between overflow-hidden bg-ink px-5 py-4">
+          <span aria-hidden className="absolute -right-10 -top-14 size-36 rounded-full bg-gold/25" />
+          <span aria-hidden className="absolute -right-4 top-8 size-16 rounded-full border border-gold/40" />
+          <Logo light className="relative w-[118px]" />
+          <button
+            type="button"
+            onClick={() => setOpen(false)}
+            aria-label={nav.close}
+            tabIndex={open ? 0 : -1}
+            className="relative grid size-10 place-items-center rounded-full bg-white/15 text-white transition-colors hover:bg-gold"
+          >
+            <X className="size-5" />
           </button>
         </div>
-        <ul className="min-h-0 flex-1 overflow-y-auto overscroll-contain px-4 py-3">
-          {links.map((link, i) => (
-            <li
-              key={link.href}
-              style={{ transitionDelay: open ? `${80 + i * 40}ms` : "0ms" }}
-              className={`transition-[translate,opacity] duration-500 ease-[cubic-bezier(0.32,0.72,0,1)] ${open ? "translate-x-0 opacity-100" : "translate-x-8 opacity-0"}`}
-            >
-              <Link
-                href={link.href}
-                tabIndex={open ? 0 : -1}
-                onClick={() => setOpen(false)}
-                className={`block rounded-lg px-3 py-2.5 text-[16px] font-semibold ${isActive(link.href) ? "bg-paper text-ink" : "hover:bg-neutral-50"}`}
+
+        <ul className="min-h-0 flex-1 space-y-1 overflow-y-auto overscroll-contain px-4 py-4">
+          {links.map((link, i) => {
+            const active = isActive(link.href);
+            const Icon = icons[i];
+            const row = `flex w-full items-center gap-3.5 rounded-xl px-2.5 py-2 text-[15.5px] font-bold transition-colors ${active ? "bg-paper text-ink" : "text-ink/85 hover:bg-neutral-50"}`;
+            const tile = (
+              <span className={`grid size-10 shrink-0 place-items-center rounded-lg transition-colors ${active ? "bg-gold text-white" : "bg-gold/10 text-gold-dark"}`}>
+                <Icon className="size-[18px]" aria-hidden />
+              </span>
+            );
+            return (
+              <li
+                key={link.href}
+                style={{ transitionDelay: open ? `${80 + i * 40}ms` : "0ms" }}
+                className={`transition-[translate,opacity] duration-500 ease-[cubic-bezier(0.32,0.72,0,1)] ${open ? "translate-x-0 opacity-100" : "translate-x-8 opacity-0"}`}
               >
-                {link.label}
-              </Link>
-            </li>
-          ))}
+                {link.dropdown ? (
+                  <>
+                    <button type="button" onClick={() => setSvcOpen((v) => !v)} aria-expanded={svcOpen} tabIndex={open ? 0 : -1} className={row}>
+                      {tile}
+                      <span className="flex-1 text-left">{link.label}</span>
+                      <ChevronDown className={`mr-1 size-4 text-ink/50 transition-transform duration-300 ${svcOpen ? "rotate-180" : ""}`} aria-hidden />
+                    </button>
+                    <div className={`grid transition-[grid-template-rows] duration-500 ease-[cubic-bezier(0.32,0.72,0,1)] ${svcOpen ? "grid-rows-[1fr]" : "grid-rows-[0fr]"}`}>
+                      <ul className="ml-[30px] overflow-hidden border-l-2 border-gold/30 pl-4">
+                        {services.map((sv) => (
+                          <li key={sv.slug}>
+                            <Link
+                              href={`${base}/services/${sv.slug}`}
+                              tabIndex={open && svcOpen ? 0 : -1}
+                              onClick={() => setOpen(false)}
+                              className="block py-2 text-[14px] font-medium text-ink/75 transition-colors hover:text-gold-dark"
+                            >
+                              {sv.title}
+                            </Link>
+                          </li>
+                        ))}
+                        <li>
+                          <Link
+                            href={link.href}
+                            tabIndex={open && svcOpen ? 0 : -1}
+                            onClick={() => setOpen(false)}
+                            className="flex items-center gap-1.5 py-2 text-[14px] font-bold text-gold-dark"
+                          >
+                            {nav.allServices}
+                            <ArrowRight className="size-3.5" aria-hidden />
+                          </Link>
+                        </li>
+                      </ul>
+                    </div>
+                  </>
+                ) : (
+                  <Link href={link.href} tabIndex={open ? 0 : -1} onClick={() => setOpen(false)} aria-current={active ? "page" : undefined} className={row}>
+                    {tile}
+                    {link.label}
+                  </Link>
+                )}
+              </li>
+            );
+          })}
         </ul>
-        <div className="shrink-0 space-y-3 border-t border-black/5 p-5">
-          <div translate="no" className="notranslate grid grid-cols-2 gap-2">
+
+        <div className="shrink-0 space-y-3.5 border-t border-black/5 px-5 pb-5 pt-4">
+          {/* Language: segmented control */}
+          <div translate="no" className="notranslate grid grid-cols-2 gap-1 rounded-xl bg-paper p-1">
             {languages.map(({ code, label, Flag }) => (
               <Link
                 key={code}
@@ -180,8 +241,8 @@ export function Header({ lang, nav, services }: Props) {
                 lang={code}
                 tabIndex={open ? 0 : -1}
                 onClick={() => setOpen(false)}
-                className={`flex items-center justify-center gap-2 rounded-lg border px-3 py-2.5 text-[14px] font-bold ${
-                  code === lang ? "border-gold/50 bg-paper text-ink" : "border-black/10 hover:bg-neutral-50"
+                className={`flex items-center justify-center gap-2 rounded-lg px-3 py-2.5 text-[14px] font-bold transition-all ${
+                  code === lang ? "bg-white text-ink shadow-sm" : "text-ink/60 hover:text-ink"
                 }`}
               >
                 <Flag className="h-[14px] w-[21px]" />
@@ -189,11 +250,12 @@ export function Header({ lang, nav, services }: Props) {
               </Link>
             ))}
           </div>
+          {contact}
           <Link
             href={`${base}/quote`}
             tabIndex={open ? 0 : -1}
-                onClick={() => setOpen(false)}
-            className="btn-gold flex items-center justify-center gap-2 rounded-md px-5 py-3 font-bold"
+            onClick={() => setOpen(false)}
+            className="btn-gold flex items-center justify-center gap-2 rounded-lg px-5 py-3 font-bold"
           >
             {nav.quote}
             <ArrowRight className="size-4" aria-hidden />
