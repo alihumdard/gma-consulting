@@ -15,25 +15,19 @@ type Props = {
 export function NewsSection({ eyebrow, title, cta, ctaHref, items }: Props) {
   return (
     <section className="bg-white py-12 lg:py-14">
-      <div className="mx-auto grid max-w-[1240px] gap-6 px-6 lg:grid-cols-[190px_1fr] lg:gap-8">
+      <div className="mx-auto grid max-w-[1240px] items-center gap-6 px-6 lg:grid-cols-[200px_1fr] lg:gap-8">
         <Reveal className="flex items-end justify-between gap-4 lg:block">
           <div>
             <Eyebrow>{eyebrow}</Eyebrow>
             <SectionTitle className="mt-1.5 !text-[26px] sm:!text-[28px]">{title}</SectionTitle>
           </div>
-          <Link href={ctaHref} className="group inline-flex items-center gap-1.5 text-[14px] font-bold text-gold-dark hover:text-gold lg:hidden">
+          <Link href={ctaHref} className="group inline-flex items-center gap-1.5 whitespace-nowrap text-[14px] font-bold text-gold-dark hover:text-gold lg:mt-4">
             {cta}
             <ArrowRight className="arrow-nudge size-4" aria-hidden />
           </Link>
         </Reveal>
 
         <div>
-          <div className="mb-3 hidden justify-end lg:flex">
-            <Link href={ctaHref} className="group inline-flex items-center gap-1.5 text-[13.5px] font-bold text-gold-dark hover:text-gold">
-              {cta}
-              <ArrowRight className="arrow-nudge size-4" aria-hidden />
-            </Link>
-          </div>
           <ul className="grid gap-4 md:grid-cols-3">
             {items.map((n, i) => (
               <Reveal as="li" key={n.href} delay={i * 110}>
