@@ -140,7 +140,7 @@ export function Header({ lang, nav, services }: Props) {
         aria-hidden
       />
       <aside
-        className={`fixed right-0 top-0 z-[61] flex h-dvh w-[86%] max-w-sm flex-col overflow-hidden overscroll-contain bg-white shadow-2xl transition-[translate,visibility] duration-500 ease-[cubic-bezier(0.32,0.72,0,1)] xl:hidden ${open ? "visible translate-x-0" : "invisible translate-x-full"}`}
+        className={`fixed right-0 top-0 z-[61] flex h-dvh w-[min(86vw,24rem)] flex-col overflow-hidden overscroll-contain bg-white shadow-2xl transition-[translate,visibility] duration-500 ease-[cubic-bezier(0.32,0.72,0,1)] xl:hidden ${open ? "visible translate-x-0" : "invisible translate-x-full"}`}
         role="dialog"
         aria-modal="true"
         aria-label={nav.menu}
