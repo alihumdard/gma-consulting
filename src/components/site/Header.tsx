@@ -165,11 +165,11 @@ export function Header({ lang, nav, services }: Props) {
           </button>
         </div>
 
-        <ul className="min-h-0 flex-1 space-y-1.5 overflow-y-auto overscroll-contain px-3 py-4">
+        <ul className="min-h-0 flex-1 space-y-[clamp(2px,0.7dvh,6px)] overflow-y-auto overscroll-contain px-3 py-[clamp(8px,2dvh,16px)]">
           {links.map((link, i) => {
             const active = isActive(link.href);
             const Icon = icons[i];
-            const row = `flex w-full items-center gap-3.5 rounded-xl px-2.5 py-2 text-[15.5px] font-bold transition-colors ${active ? "bg-paper text-ink" : "text-ink/85 hover:bg-neutral-50"}`;
+            const row = `flex w-full items-center gap-3.5 rounded-xl px-2.5 py-[clamp(3px,1.1dvh,9px)] text-[15.5px] font-bold transition-colors ${active ? "bg-paper text-ink" : "text-ink/85 hover:bg-neutral-50"}`;
             const tile = (
               <span className={`grid size-9 shrink-0 place-items-center rounded-lg transition-colors ${active ? "bg-gold text-white" : "bg-gold/10 text-gold-dark"}`}>
                 <Icon className="size-[17px]" aria-hidden />
