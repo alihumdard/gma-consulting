@@ -114,7 +114,7 @@ export function HeroSlider({ slides, eyebrow, quoteLabel, quoteHref, whatsappLab
                 <p className="animate-fade-up mt-4 max-w-[460px] text-[15px] leading-relaxed text-white/90 sm:mt-5 sm:text-[18px] lg:text-[20px] lg:leading-[30px]" style={{ animationDelay: "750ms" }}>
                   {slide.text}
                 </p>
-                <div className="animate-fade-up mt-6 inline-grid max-w-full grid-cols-2 gap-2.5 sm:mt-8 sm:gap-4" style={{ animationDelay: "1000ms" }}>
+                <div className="animate-fade-up mt-6 inline-grid max-w-full grid-cols-2 gap-2.5 sm:mt-8 sm:flex sm:flex-wrap sm:gap-4" style={{ animationDelay: "1000ms" }}>
                   <Link href={quoteHref} className="btn-gold group flex items-center justify-center gap-1.5 rounded-md px-3 py-3 text-[13.5px] font-bold sm:gap-2 sm:px-6 sm:py-3.5 sm:text-[15px]">
                     {quoteLabel}
                     <ArrowRight className="arrow-nudge size-4" aria-hidden />
