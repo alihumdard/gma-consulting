@@ -31,7 +31,7 @@ export function ServicesSection({ eyebrow, title, cta, ctaHref, learnMore, items
 
         <div className="mt-7 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
           {items.map((item, i) => (
-            <Reveal key={item.href} delay={i * 110} className="h-full">
+            <Reveal key={item.title} delay={i * 110} className="h-full">
               <Link
                 href={item.href}
                 className="group relative flex h-full flex-col overflow-hidden rounded-xl border border-black/[0.06] bg-white p-6 shadow-[0_6px_24px_-12px_rgb(0_0_0/0.18)] transition-all duration-300 hover:-translate-y-1.5 hover:border-gold/40 hover:shadow-[0_20px_40px_-20px_rgb(0_0_0/0.25)]"

@@ -60,7 +60,7 @@ export function ProjectsSection({ eyebrow, title, allLabel, cta, ctaHref, empty,
         <div key={filter} className="mt-7 grid gap-6 md:grid-cols-3">
           {shown.length === 0 && <p className="animate-fade-up col-span-full py-10 text-center text-grey">{empty}</p>}
           {shown.map((p, i) => (
-            <Reveal key={p.href} delay={i * 140} className="h-full">
+            <Reveal key={p.title} delay={i * 140} className="h-full">
             <Link
               href={p.href}
               className="group block h-full overflow-hidden rounded-xl bg-white shadow-[0_4px_18px_-10px_rgb(0_0_0/0.2)] transition-all duration-300 hover:-translate-y-1.5 hover:shadow-[0_22px_40px_-20px_rgb(0_0_0/0.35)]"

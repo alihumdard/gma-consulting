@@ -27,6 +27,7 @@ import {
 import { defaultLocale, hasLocale } from "@/lib/i18n";
 import { getSettings } from "@/lib/settings";
 import { getDictionary } from "./dictionaries";
+import { pageHref } from "@/lib/links";
 
 export const metadata: Metadata = {
   title: { absolute: "GMA Consulting — Créons l’étincelle" },
@@ -53,7 +54,7 @@ export default async function HomePage() {
         }))}
         eyebrow={settings.site_name}
         quoteLabel={dict.nav.quote}
-        quoteHref={`${base}/quote`}
+        quoteHref={pageHref(base, "quote")}
         whatsappLabel={dict.common.whatsapp}
         whatsappHref={`https://wa.me/${settings.whatsapp_number.replace(/\D/g, "")}`}
         labels={{ previous: dict.common.previous, next: dict.common.next, goToSlide: dict.common.goToSlide }}
@@ -69,17 +70,17 @@ export default async function HomePage() {
         text={tr(about.text, lang)}
         points={about.points.map((p) => ({ icon: p.icon, title: tr(p.title, lang), text: tr(p.text, lang) }))}
         cta={h.aboutCta}
-        href={`${base}/about`}
+        href={pageHref(base, "about")}
       />
 
       <ServicesSection
         eyebrow={h.servicesEyebrow}
         title={h.servicesTitle}
         cta={h.servicesCta}
-        ctaHref={`${base}/services`}
+        ctaHref={pageHref(base, "services")}
         learnMore={dict.common.learnMore}
         items={services.map((s) => ({
-          href: `${base}/services/${s.slug}`,
+          href: pageHref(base, `services/${s.slug}`),
           icon: s.icon,
           title: tr(s.title, lang),
           text: tr(s.text, lang),
@@ -91,11 +92,11 @@ export default async function HomePage() {
         title={h.projectsTitle}
         allLabel={h.projectsAll}
         cta={h.projectsCta}
-        ctaHref={`${base}/projects`}
+        ctaHref={pageHref(base, "projects")}
         empty={h.projectsEmpty}
         filters={projectCategories.map((c) => ({ key: c.key, label: tr(c.label, lang) }))}
         projects={projects.map((p) => ({
-          href: `${base}/projects/${p.slug}`,
+          href: pageHref(base, `projects/${p.slug}`),
           category: p.category,
           categoryLabel: tr(categoryLabels[p.category], lang),
           image: p.image,
@@ -108,7 +109,7 @@ export default async function HomePage() {
         title={h.productsTitle}
         text={h.productsText}
         cta={h.productsCta}
-        href={`${base}/products`}
+        href={pageHref(base, "products")}
         items={products.map((p) => ({ image: p.image, name: tr(p.name, lang) }))}
       />
 
@@ -116,9 +117,9 @@ export default async function HomePage() {
         eyebrow={h.newsEyebrow}
         title={h.newsTitle}
         cta={h.newsCta}
-        ctaHref={`${base}/news`}
+        ctaHref={pageHref(base, "news")}
         items={news.map((n) => ({
-          href: `${base}/news/${n.slug}`,
+          href: pageHref(base, `news/${n.slug}`),
           image: n.image,
           dateTime: n.date,
           date: dateFmt.format(new Date(`${n.date}T12:00:00Z`)),
@@ -136,7 +137,7 @@ export default async function HomePage() {
 
       <TrustLogos title={h.trustTitle} logos={clientLogos} />
 
-      <CtaBand title={h.ctaTitle} text={h.ctaText} button={h.ctaButton} href={`${base}/quote`} />
+      <CtaBand title={h.ctaTitle} text={h.ctaText} button={h.ctaButton} href={pageHref(base, "quote")} />
     </>
   );
 }

@@ -7,6 +7,7 @@ import type { SiteSettings } from "@/lib/settings";
 import { Logo } from "./Logo";
 import { Reveal } from "./Reveal";
 import { SocialLinks } from "./SocialLinks";
+import { pageHref } from "@/lib/links";
 
 /** Current year, cached for a day (Cache Components does not allow a bare `new Date()` while prerendering). */
 async function currentYear() {
@@ -19,15 +20,15 @@ export async function Footer({ lang, dict, settings }: { lang: Locale; dict: Dic
   const base = `/${lang}`;
   const quick = [
     { href: base, label: dict.nav.home },
-    { href: `${base}/about`, label: dict.nav.about },
-    { href: `${base}/services`, label: dict.nav.services },
-    { href: `${base}/projects`, label: dict.nav.projects },
+    { href: pageHref(base, "about"), label: dict.nav.about },
+    { href: pageHref(base, "services"), label: dict.nav.services },
+    { href: pageHref(base, "projects"), label: dict.nav.projects },
   ];
   const more = [
-    { href: `${base}/products`, label: dict.nav.products },
-    { href: `${base}/team`, label: dict.nav.team },
-    { href: `${base}/news`, label: dict.nav.news },
-    { href: `${base}/quote`, label: dict.nav.quote },
+    { href: pageHref(base, "products"), label: dict.nav.products },
+    { href: pageHref(base, "team"), label: dict.nav.team },
+    { href: pageHref(base, "news"), label: dict.nav.news },
+    { href: pageHref(base, "quote"), label: dict.nav.quote },
   ];
   const email = settings.emails[0];
   const year = await currentYear();
@@ -49,7 +50,7 @@ export async function Footer({ lang, dict, settings }: { lang: Locale; dict: Dic
           <h3 className={headCls}>{dict.footer.quickLinks}</h3>
           <ul className="space-y-2.5">
             {quick.map((l) => (
-              <li key={l.href}>
+              <li key={l.label}>
                 <Link href={l.href} className={linkCls}>
                   {l.label}
                 </Link>
@@ -62,7 +63,7 @@ export async function Footer({ lang, dict, settings }: { lang: Locale; dict: Dic
           <h3 className={headCls}>{dict.footer.more}</h3>
           <ul className="space-y-2.5">
             {more.map((l) => (
-              <li key={l.href}>
+              <li key={l.label}>
                 <Link href={l.href} className={linkCls}>
                   {l.label}
                 </Link>

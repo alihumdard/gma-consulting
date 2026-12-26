@@ -8,6 +8,7 @@ import type { Dictionary } from "@/app/[lang]/dictionaries";
 import type { Locale } from "@/lib/i18n";
 import { LanguageSwitcher, languages } from "./LanguageSwitcher";
 import { Logo } from "./Logo";
+import { pageHref } from "@/lib/links";
 
 type Props = {
   lang: Locale;
@@ -46,15 +47,15 @@ export function Header({ lang, nav, services }: Props) {
   const base = `/${lang}`;
   const links = [
     { href: base, label: nav.home },
-    { href: `${base}/about`, label: nav.about },
-    { href: `${base}/services`, label: nav.services, dropdown: true },
-    { href: `${base}/projects`, label: nav.projects },
-    { href: `${base}/products`, label: nav.products },
-    { href: `${base}/team`, label: nav.team },
-    { href: `${base}/news`, label: nav.news },
-    { href: `${base}/contact`, label: nav.contact },
+    { href: pageHref(base, "about"), label: nav.about },
+    { href: pageHref(base, "services"), label: nav.services, dropdown: true },
+    { href: pageHref(base, "projects"), label: nav.projects },
+    { href: pageHref(base, "products"), label: nav.products },
+    { href: pageHref(base, "team"), label: nav.team },
+    { href: pageHref(base, "news"), label: nav.news },
+    { href: pageHref(base, "contact"), label: nav.contact },
   ];
-  const isActive = (href: string) => (href === base ? pathname === base : pathname.startsWith(href));
+  const isActive = (href: string) => href !== "#" && (href === base ? pathname === base : pathname.startsWith(href));
   const switchTo = (l: Locale) => pathname.replace(/^\/(fr|en)(?=\/|$)/, `/${l}`);
 
   return (
@@ -72,7 +73,7 @@ export function Header({ lang, nav, services }: Props) {
         <nav aria-label="Main" className="hidden xl:block">
           <ul className="flex items-center gap-5 whitespace-nowrap text-[14.5px] font-bold">
             {links.map((link) => (
-              <li key={link.href} className={link.dropdown ? "group/dd relative" : ""}>
+              <li key={link.label} className={link.dropdown ? "group/dd relative" : ""}>
                 <Link
                   href={link.href}
                   aria-current={isActive(link.href) ? "page" : undefined}
@@ -89,7 +90,7 @@ export function Header({ lang, nav, services }: Props) {
                       {services.map((s) => (
                         <li key={s.slug}>
                           <Link
-                            href={`${base}/services/${s.slug}`}
+                            href={pageHref(base, `services/${s.slug}`)}
                             className="block rounded-lg px-3 py-2.5 text-[14px] font-medium transition-colors hover:bg-paper hover:text-ink"
                           >
                             {s.title}
@@ -98,7 +99,7 @@ export function Header({ lang, nav, services }: Props) {
                       ))}
                       <li className="mt-1 border-t border-black/5 pt-1">
                         <Link
-                          href={`${base}/services`}
+                          href={pageHref(base, "services")}
                           className="group flex items-center justify-between rounded-lg px-3 py-2.5 text-[14px] font-semibold text-gold-dark transition-colors hover:bg-gold hover:text-white"
                         >
                           {nav.allServices}
@@ -116,7 +117,7 @@ export function Header({ lang, nav, services }: Props) {
         <div className="flex items-center gap-3">
           <LanguageSwitcher lang={lang} hrefFor={switchTo} className="hidden sm:block" />
           <Link
-            href={`${base}/quote`}
+            href={pageHref(base, "quote")}
             className="btn-gold group hidden items-center gap-2 whitespace-nowrap rounded-md px-5 py-2.5 text-[14px] font-bold sm:inline-flex"
           >
             {nav.quote}
@@ -177,7 +178,7 @@ export function Header({ lang, nav, services }: Props) {
             );
             return (
               <li
-                key={link.href}
+                key={link.label}
                 style={{ transitionDelay: open ? `${80 + i * 40}ms` : "0ms" }}
                 className={`transition-[translate,opacity] duration-500 ease-[cubic-bezier(0.32,0.72,0,1)] ${open ? "translate-x-0 opacity-100" : "translate-x-8 opacity-0"}`}
               >
@@ -193,7 +194,7 @@ export function Header({ lang, nav, services }: Props) {
                         {services.map((sv) => (
                           <li key={sv.slug}>
                             <Link
-                              href={`${base}/services/${sv.slug}`}
+                              href={pageHref(base, `services/${sv.slug}`)}
                               tabIndex={open && svcOpen ? 0 : -1}
                               onClick={() => setOpen(false)}
                               className="block py-1.5 text-[14px] font-medium text-ink/75 transition-colors hover:text-gold-dark"
@@ -248,7 +249,7 @@ export function Header({ lang, nav, services }: Props) {
             ))}
           </div>
           <Link
-            href={`${base}/quote`}
+            href={pageHref(base, "quote")}
             tabIndex={open ? 0 : -1}
             onClick={() => setOpen(false)}
             className="btn-gold flex items-center justify-center gap-2 rounded-lg px-5 py-2.5 font-bold"

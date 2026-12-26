@@ -37,7 +37,7 @@ export function NewsSection({ eyebrow, title, cta, ctaHref, items }: Props) {
           </Reveal>
           <ul className="grid gap-3.5 md:grid-cols-3">
             {items.map((n, i) => (
-              <Reveal as="li" key={n.href} delay={i * 110} className="h-full">
+              <Reveal as="li" key={n.title} delay={i * 110} className="h-full">
                 <Link
                   href={n.href}
                   className="group flex h-full items-center gap-3 rounded-xl border border-black/[0.07] bg-white p-2.5 shadow-[0_6px_24px_-14px_rgb(0_0_0/0.25)] transition-all duration-300 hover:-translate-y-1 hover:border-gold/30 hover:shadow-[0_18px_36px_-18px_rgb(0_0_0/0.3)]"
