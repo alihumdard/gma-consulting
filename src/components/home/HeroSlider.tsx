@@ -18,7 +18,7 @@ type Props = {
   labels: { previous: string; next: string; goToSlide: string };
 };
 
-const INTERVAL = 5000;
+const INTERVAL = 7000;
 
 const REDUCED = "(prefers-reduced-motion: reduce)";
 const subscribeReducedMotion = (cb: () => void) => {
@@ -60,7 +60,7 @@ export function HeroSlider({ slides, eyebrow, quoteLabel, quoteHref, whatsappLab
             aria-roledescription="slide"
             aria-label={`${i + 1} / ${count}`}
             aria-hidden={!isActive}
-            className={`absolute inset-0 transition-opacity duration-[900ms] ease-out ${isActive ? "z-10 opacity-100" : "z-0 opacity-0"}`}
+            className={`absolute inset-0 transition-opacity duration-[1400ms] ease-in-out ${isActive ? "z-10 opacity-100" : "z-0 opacity-0"}`}
           >
             <div className={`absolute inset-0 ${isActive ? "animate-ken-burns" : ""}`}>
               <Image
