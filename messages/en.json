@@ -15,6 +15,7 @@
   },
   "common": {
     "learnMore": "Learn More",
+    "readMore": "Read more",
     "whatsapp": "WhatsApp",
     "rights": "All rights reserved.",
     "conception": "Conception : GMA CONSULTING",
@@ -46,7 +47,7 @@
     "testimonialsTitle": "What Our Clients Say",
     "testimonialsText": "The trust of our clients is our greatest achievement.",
     "trustTitle": "They Trust Us",
-    "ctaTitle": "Have a project in mind?",
+    "ctaTitle": "Have a *project* in mind?",
     "ctaText": "Tell us about it and get a tailored quote.",
     "ctaButton": "Request a Quote"
   },
