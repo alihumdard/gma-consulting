@@ -117,7 +117,6 @@ export default async function HomePage() {
         title={h.newsTitle}
         cta={h.newsCta}
         ctaHref={`${base}/news`}
-        readMore={dict.common.readMore}
         items={news.map((n) => ({
           href: `${base}/news/${n.slug}`,
           image: n.image,

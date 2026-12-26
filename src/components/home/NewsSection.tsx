@@ -1,6 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowRight, CalendarDays } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 import { Reveal } from "@/components/site/Reveal";
 import { Eyebrow, SectionTitle } from "@/components/site/SectionHeading";
 
@@ -9,60 +9,63 @@ type Props = {
   title: string;
   cta: string;
   ctaHref: string;
-  readMore: string;
   items: { href: string; image: string; date: string; dateTime: string; title: string }[];
 };
 
-export function NewsSection({ eyebrow, title, cta, ctaHref, readMore, items }: Props) {
+/** Mockup layout: heading on the left, three compact horizontal cards, "view all" above them on the right. */
+export function NewsSection({ eyebrow, title, cta, ctaHref, items }: Props) {
   return (
     <section className="bg-white py-12 lg:py-14">
-      <div className="mx-auto max-w-[1240px] px-6">
-        <Reveal className="flex flex-wrap items-end justify-between gap-4">
+      <div className="mx-auto grid max-w-[1240px] grid-cols-[minmax(0,1fr)] gap-6 px-6 lg:grid-cols-[210px_minmax(0,1fr)] lg:items-center lg:gap-8">
+        <Reveal className="flex items-end justify-between gap-4 lg:block">
           <div>
-            <Eyebrow>{eyebrow}</Eyebrow>
-            <SectionTitle className="mt-1.5">{title}</SectionTitle>
+            <Eyebrow className="whitespace-nowrap">{eyebrow}</Eyebrow>
+            <SectionTitle className="mt-2 lg:!text-[32px] lg:!leading-[38px]">{title}</SectionTitle>
           </div>
-          <Link href={ctaHref} className="group inline-flex items-center gap-1.5 whitespace-nowrap text-[14px] font-bold text-ink hover:text-gold-dark">
+          <Link href={ctaHref} className="group inline-flex items-center gap-1.5 whitespace-nowrap text-[14px] font-bold text-ink hover:text-gold-dark lg:hidden">
             {cta}
             <ArrowRight className="arrow-nudge size-4 text-gold" aria-hidden />
           </Link>
         </Reveal>
 
-        <ul className="mt-7 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-          {items.map((n, i) => (
-            <Reveal as="li" key={n.href} delay={i * 130} className="h-full">
-              <Link
-                href={n.href}
-                className="group flex h-full flex-col overflow-hidden rounded-2xl border border-black/[0.07] bg-white shadow-[0_8px_28px_-16px_rgb(0_0_0/0.25)] transition-all duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] hover:-translate-y-1.5 hover:shadow-[0_24px_44px_-22px_rgb(0_0_0/0.35)]"
-              >
-                {/* 3:2 matches the photos, so nothing is cropped */}
-                <div data-demo="short" className="relative aspect-[3/2] overflow-hidden">
-                  <Image
-                    src={n.image}
-                    alt=""
-                    fill
-                    sizes="(min-width: 1024px) 390px, (min-width: 640px) 50vw, 100vw"
-                    className="object-cover transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.06]"
-                  />
-                  <time
-                    dateTime={n.dateTime}
-                    className="absolute left-4 top-4 inline-flex items-center gap-1.5 rounded-md bg-white/95 px-2.5 py-1 text-[12px] font-bold text-ink shadow-sm"
-                  >
-                    <CalendarDays className="size-3.5 text-gold" aria-hidden />
-                    {n.date}
-                  </time>
-                </div>
-                <div className="flex flex-1 flex-col p-5">
-                  <h3 className="text-[16.5px] font-bold leading-snug transition-colors group-hover:text-gold-dark">{n.title}</h3>
-                  <span className="mt-auto inline-flex items-center gap-1.5 pt-4 text-[13.5px] font-bold text-gold-dark">
-                    {readMore}
-                    <ArrowRight className="arrow-nudge size-4" aria-hidden />
-                  </span>
-                </div>
-              </Link>
-            </Reveal>
-          ))}
-        </ul>
+        <div>
+          <Reveal variant="fade" className="mb-3 hidden justify-end lg:flex">
+            <Link href={ctaHref} className="group inline-flex items-center gap-1.5 text-[14px] font-bold text-ink hover:text-gold-dark">
+              {cta}
+              <ArrowRight className="arrow-nudge size-4 text-gold" aria-hidden />
+            </Link>
+          </Reveal>
+          <ul className="grid gap-4 md:grid-cols-3">
+            {items.map((n, i) => (
+              <Reveal as="li" key={n.href} delay={i * 110} className="h-full">
+                <Link
+                  href={n.href}
+                  className="group flex h-full items-center gap-3.5 rounded-xl border border-black/[0.07] bg-white p-2.5 shadow-[0_6px_24px_-14px_rgb(0_0_0/0.25)] transition-all duration-300 hover:-translate-y-1 hover:border-gold/30 hover:shadow-[0_18px_36px_-18px_rgb(0_0_0/0.3)]"
+                >
+                  {/* 3:2 thumbnail, the photos' own shape, so nothing is cropped */}
+                  <div data-demo="short" className="relative aspect-[3/2] w-[42%] shrink-0 overflow-hidden rounded-lg">
+                    <Image
+                      src={n.image}
+                      alt=""
+                      fill
+                      sizes="(min-width: 768px) 140px, 40vw"
+                      className="object-cover transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-110"
+                    />
+                  </div>
+                  <div className="min-w-0 flex-1 py-0.5 pr-1">
+                    <time dateTime={n.dateTime} className="text-[12px] font-bold text-gold-dark">
+                      {n.date}
+                    </time>
+                    <div className="mt-1 flex items-end gap-2">
+                      <h3 className="flex-1 text-[13.5px] font-bold leading-snug transition-colors group-hover:text-gold-dark">{n.title}</h3>
+                      <ArrowRight className="arrow-nudge mb-0.5 size-4 shrink-0 text-gold" aria-hidden />
+                    </div>
+                  </div>
+                </Link>
+              </Reveal>
+            ))}
+          </ul>
+        </div>
       </div>
     </section>
   );
