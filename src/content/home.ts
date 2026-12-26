@@ -1,0 +1,245 @@
+/**
+ * Sample Home page content (Phase 1). It has the same shape the Laravel API
+ * will return (GET /api/v1/home), so the page can switch to the API later
+ * without changing its components. Text is stored in both languages.
+ */
+import type { Locale } from "@/lib/i18n";
+
+export type L = { fr: string; en: string };
+export const tr = (value: L, lang: Locale) => value[lang] ?? value.fr;
+
+const IMG = "/images/home";
+
+export type IconName =
+  | "handshake"
+  | "target"
+  | "users"
+  | "gift"
+  | "eye"
+  | "flag"
+  | "gem"
+  | "chart"
+  | "layers"
+  | "megaphone";
+
+export const heroSlides = [
+  {
+    image: `${IMG}/hero-1.jpg`,
+    // Brand tagline: kept in French in both languages, as in the mockup.
+    titleTop: { fr: "Créons", en: "Créons" },
+    titleAccent: { fr: "l’étincelle", en: "l’étincelle" },
+    text: {
+      fr: "Un partenaire de conseil qui transforme les idées en projets concrets, crée de l’impact et accompagne votre croissance au Niger et dans la région.",
+      en: "A consulting partner that turns ideas into concrete projects, creates impact and supports your growth in Niger and across the region.",
+    },
+  },
+  {
+    image: `${IMG}/hero-2.jpg`,
+    titleTop: { fr: "Des événements", en: "Events that" },
+    titleAccent: { fr: "qui marquent", en: "leave a mark" },
+    text: {
+      fr: "Séminaires, conférences et cérémonies institutionnelles : nous concevons et coordonnons chaque détail, de la logistique à la communication.",
+      en: "Seminars, conferences and institutional ceremonies: we design and coordinate every detail, from logistics to communication.",
+    },
+  },
+  {
+    image: `${IMG}/hero-3.jpg`,
+    titleTop: { fr: "Votre marque,", en: "Your brand," },
+    titleAccent: { fr: "mise en valeur", en: "brought to life" },
+    text: {
+      fr: "Des produits promotionnels personnalisés et de qualité pour renforcer votre visibilité auprès de vos partenaires et de vos équipes.",
+      en: "Quality custom promotional products that strengthen your visibility with your partners and your teams.",
+    },
+  },
+];
+
+export const features: { icon: IconName; title: L; text: L }[] = [
+  {
+    icon: "handshake",
+    title: { fr: "Expertise & Conseils", en: "Expertise & Advice" },
+    text: { fr: "Des solutions pratiques et adaptées", en: "Practical and tailored solutions" },
+  },
+  {
+    icon: "target",
+    title: { fr: "Gestion de Projets", en: "Project Management" },
+    text: { fr: "De la planification à la réussite", en: "From planning to successful delivery" },
+  },
+  {
+    icon: "users",
+    title: { fr: "Communication & Événements", en: "Communication & Events" },
+    text: { fr: "Des événements percutants et bien orchestrés", en: "Impactful and well-orchestrated events" },
+  },
+  {
+    icon: "gift",
+    title: { fr: "Produits Promotionnels", en: "Promotional Products" },
+    text: { fr: "Des produits personnalisés pour votre marque", en: "Custom products for your brand" },
+  },
+];
+
+export const about = {
+  image: `${IMG}/about.jpg`,
+  text: {
+    fr: "GMA Consulting est un cabinet de conseil basé au Niger, qui accompagne les organisations en expertise, gestion de projets, communication et solutions promotionnelles.",
+    en: "GMA Consulting is a consulting firm based in Niger, supporting organizations with expertise, project management, communication and promotional solutions.",
+  },
+  points: [
+    {
+      icon: "eye" as IconName,
+      title: { fr: "Notre vision", en: "Our Vision" },
+      text: { fr: "Créer une valeur durable pour nos clients et les communautés.", en: "Create lasting value for our clients and communities." },
+    },
+    {
+      icon: "flag" as IconName,
+      title: { fr: "Notre mission", en: "Our Mission" },
+      text: { fr: "Transformer les idées en projets concrets et à fort impact.", en: "Turn ideas into concrete and high-impact projects." },
+    },
+    {
+      icon: "gem" as IconName,
+      title: { fr: "Notre valeur ajoutée", en: "Our Added Value" },
+      text: { fr: "Un partenaire local avec une vision régionale.", en: "A local partner with a regional perspective." },
+    },
+  ],
+};
+
+export const services: { slug: string; icon: IconName; title: L; text: L }[] = [
+  {
+    slug: "consulting-strategy",
+    icon: "chart",
+    title: { fr: "Conseil & Stratégie", en: "Consulting & Strategy" },
+    text: { fr: "Un accompagnement pour définir, structurer et atteindre vos objectifs.", en: "Support in defining, structuring and achieving your objectives." },
+  },
+  {
+    slug: "project-management",
+    icon: "layers",
+    title: { fr: "Gestion de Projets", en: "Project Management" },
+    text: { fr: "Un suivi de bout en bout de vos projets, de la conception à la livraison.", en: "End-to-end support for your projects, from design to delivery." },
+  },
+  {
+    slug: "communication-events",
+    icon: "megaphone",
+    title: { fr: "Communication & Événements", en: "Communication & Events" },
+    text: { fr: "Des solutions créatives et professionnelles pour vos événements institutionnels et d’entreprise.", en: "Creative and professional solutions for your institutional and corporate events." },
+  },
+  {
+    slug: "promotional-products",
+    icon: "gift",
+    title: { fr: "Produits Promotionnels", en: "Promotional Products" },
+    text: { fr: "Un large choix de produits personnalisables pour valoriser votre marque.", en: "A wide range of customizable products to enhance your brand." },
+  },
+];
+
+export type ProjectCategory = "events" | "training" | "communication" | "products";
+
+export const projectCategories: { key: ProjectCategory; label: L }[] = [
+  { key: "events", label: { fr: "Événements", en: "Events" } },
+  { key: "training", label: { fr: "Formation", en: "Training" } },
+  { key: "communication", label: { fr: "Communication", en: "Communication" } },
+];
+
+export const categoryLabels: Record<ProjectCategory, L> = {
+  events: { fr: "Événements", en: "Events" },
+  training: { fr: "Formation", en: "Training" },
+  communication: { fr: "Communication", en: "Communication" },
+  products: { fr: "Produits promotionnels", en: "Promotional Products" },
+};
+
+export const projects: { slug: string; category: ProjectCategory; image: string; title: L }[] = [
+  {
+    slug: "institutional-event-support",
+    category: "events",
+    image: `${IMG}/project-1.jpg`,
+    title: { fr: "Appui à un événement institutionnel", en: "Institutional Event Support" },
+  },
+  {
+    slug: "capacity-building-program",
+    category: "training",
+    image: `${IMG}/project-2.jpg`,
+    title: { fr: "Programme de renforcement des capacités", en: "Capacity Building Program" },
+  },
+  {
+    slug: "corporate-branding-kit",
+    category: "products",
+    image: `${IMG}/project-3.jpg`,
+    title: { fr: "Kit d’identité d’entreprise", en: "Corporate Branding Kit" },
+  },
+  {
+    slug: "institutional-communication-plan",
+    category: "communication",
+    image: `${IMG}/project-4.jpg`,
+    title: { fr: "Plan de communication institutionnelle", en: "Institutional Communication Plan" },
+  },
+];
+
+export const products: { image: string; name: L }[] = [
+  { image: `${IMG}/product-cap.jpg`, name: { fr: "Casquettes", en: "Caps" } },
+  { image: `${IMG}/product-mug.jpg`, name: { fr: "Mugs", en: "Mugs" } },
+  { image: `${IMG}/product-notebook.jpg`, name: { fr: "Carnets & stylos", en: "Notebooks & pens" } },
+  { image: `${IMG}/product-polo.jpg`, name: { fr: "Polos", en: "Polo shirts" } },
+  { image: `${IMG}/product-tote.jpg`, name: { fr: "Sacs", en: "Tote bags" } },
+];
+
+export const news: { slug: string; date: string; image: string; title: L }[] = [
+  {
+    slug: "regional-capacity-building-seminar",
+    date: "2026-12-15",
+    image: `${IMG}/news-1.jpg`,
+    title: {
+      fr: "GMA Consulting organise un séminaire régional de renforcement des capacités",
+      en: "GMA Consulting Hosts a Regional Capacity Building Seminar",
+    },
+  },
+  {
+    slug: "new-partnership-institutional-communication",
+    date: "2026-12-08",
+    image: `${IMG}/news-2.jpg`,
+    title: {
+      fr: "Nouveau partenariat pour renforcer la communication institutionnelle",
+      en: "New Partnership to Boost Institutional Communication",
+    },
+  },
+  {
+    slug: "innovation-and-impact",
+    date: "2026-11-28",
+    image: `${IMG}/news-3.jpg`,
+    title: {
+      fr: "Innovation et impact : notre approche de la conduite de projets",
+      en: "Innovation and Impact: Our Approach to Project Delivery",
+    },
+  },
+];
+
+export const testimonials: { quote: L; name: string; role: L; photo: string }[] = [
+  {
+    quote: {
+      fr: "GMA Consulting a fait preuve d’un grand professionnalisme et d’une compréhension claire de nos besoins. Un partenaire fiable et engagé.",
+      en: "GMA Consulting demonstrated a high level of professionalism and a clear understanding of our needs. A reliable and committed partner.",
+    },
+    name: "Mr. Issoufou Mahamadou",
+    role: { fr: "Coordinateur de projet", en: "Project Coordinator" },
+    photo: `${IMG}/avatar-1.jpg`,
+  },
+  {
+    quote: {
+      fr: "Une organisation impeccable de notre séminaire, du premier échange jusqu’au bilan final. Nous recommandons vivement.",
+      en: "Flawless organization of our seminar, from the first meeting to the final report. We highly recommend them.",
+    },
+    name: "Mme Aïchatou Garba",
+    role: { fr: "Responsable communication", en: "Communication Manager" },
+    photo: `${IMG}/avatar-2.jpg`,
+  },
+  {
+    quote: {
+      fr: "Des produits promotionnels de grande qualité, livrés dans les délais. Notre image de marque en sort renforcée.",
+      en: "High-quality promotional products, delivered on time. Our brand image is stronger for it.",
+    },
+    name: "M. Ibrahim Diallo",
+    role: { fr: "Directeur administratif", en: "Administrative Director" },
+    photo: `${IMG}/avatar-3.jpg`,
+  },
+];
+
+// Placeholder logos until the client sends the partner logo files.
+export const clientLogos = Array.from({ length: 6 }, (_, i) => ({
+  name: `Client ${i + 1}`,
+  logo: `${IMG}/logo-${i + 1}.png`,
+}));

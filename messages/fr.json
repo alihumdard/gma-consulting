@@ -8,13 +8,51 @@
     "team": "Équipe",
     "news": "Actualités",
     "contact": "Contact",
-    "quote": "Demander un devis"
+    "quote": "Demander un devis",
+    "allServices": "Tous les services",
+    "menu": "Menu",
+    "close": "Fermer"
   },
   "common": {
     "learnMore": "En savoir plus",
-    "viewAll": "Voir tout",
     "whatsapp": "WhatsApp",
     "rights": "Tous droits réservés.",
-    "conception": "Conception : GMA CONSULTING"
+    "conception": "Conception : GMA CONSULTING",
+    "previous": "Précédent",
+    "next": "Suivant",
+    "goToSlide": "Aller à la diapositive",
+    "chatWhatsapp": "Discuter sur WhatsApp"
+  },
+  "home": {
+    "aboutEyebrow": "À propos",
+    "aboutTitle": "Un partenaire de confiance pour un impact durable",
+    "aboutCta": "En savoir plus sur nous",
+    "servicesEyebrow": "Nos services",
+    "servicesTitle": "Nos domaines d’expertise",
+    "servicesCta": "Voir tous les services",
+    "projectsEyebrow": "Nos projets",
+    "projectsTitle": "Projets récents",
+    "projectsAll": "Tous les projets",
+    "projectsCta": "Voir tous les projets",
+    "projectsEmpty": "Aucun projet dans cette catégorie pour le moment.",
+    "productsEyebrow": "Produits promotionnels",
+    "productsTitle": "Découvrez nos produits personnalisés",
+    "productsText": "Une sélection de produits personnalisables pour renforcer votre visibilité et votre image de marque.",
+    "productsCta": "Voir les produits",
+    "newsEyebrow": "Dernières actualités",
+    "newsTitle": "Actualités & analyses",
+    "newsCta": "Toutes les actualités",
+    "testimonialsEyebrow": "Témoignages",
+    "testimonialsTitle": "Ce que disent nos clients",
+    "testimonialsText": "La confiance de nos clients est notre plus belle réussite.",
+    "trustTitle": "Ils nous font confiance",
+    "ctaTitle": "Vous avez un projet en tête ?",
+    "ctaText": "Parlez-nous-en et recevez un devis sur mesure.",
+    "ctaButton": "Demander un devis"
+  },
+  "footer": {
+    "quickLinks": "Liens rapides",
+    "more": "Plus",
+    "contact": "Contactez-nous"
   }
 }

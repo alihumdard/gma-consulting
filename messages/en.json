@@ -8,13 +8,51 @@
     "team": "Team",
     "news": "News",
     "contact": "Contact",
-    "quote": "Get a Quote"
+    "quote": "Get a Quote",
+    "allServices": "All services",
+    "menu": "Menu",
+    "close": "Close"
   },
   "common": {
     "learnMore": "Learn More",
-    "viewAll": "View All",
     "whatsapp": "WhatsApp",
     "rights": "All rights reserved.",
-    "conception": "Conception : GMA CONSULTING"
+    "conception": "Conception : GMA CONSULTING",
+    "previous": "Previous",
+    "next": "Next",
+    "goToSlide": "Go to slide",
+    "chatWhatsapp": "Chat on WhatsApp"
+  },
+  "home": {
+    "aboutEyebrow": "About us",
+    "aboutTitle": "A Trusted Partner for Sustainable Impact",
+    "aboutCta": "Learn More About Us",
+    "servicesEyebrow": "Our services",
+    "servicesTitle": "Our Areas of Expertise",
+    "servicesCta": "View All Services",
+    "projectsEyebrow": "Our projects",
+    "projectsTitle": "Recent Projects",
+    "projectsAll": "All Projects",
+    "projectsCta": "View All Projects",
+    "projectsEmpty": "No projects in this category yet.",
+    "productsEyebrow": "Promotional products",
+    "productsTitle": "Discover Our Branded Products",
+    "productsText": "A selection of customizable products to boost your visibility and brand image.",
+    "productsCta": "Explore Products",
+    "newsEyebrow": "Latest news",
+    "newsTitle": "News & Insights",
+    "newsCta": "View All News",
+    "testimonialsEyebrow": "Testimonials",
+    "testimonialsTitle": "What Our Clients Say",
+    "testimonialsText": "The trust of our clients is our greatest achievement.",
+    "trustTitle": "They Trust Us",
+    "ctaTitle": "Have a project in mind?",
+    "ctaText": "Tell us about it and get a tailored quote.",
+    "ctaButton": "Request a Quote"
+  },
+  "footer": {
+    "quickLinks": "Quick Links",
+    "more": "More",
+    "contact": "Contact Us"
   }
 }
