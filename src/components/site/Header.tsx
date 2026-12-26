@@ -58,7 +58,7 @@ export function Header({ lang, nav, services }: Props) {
       className={`animate-header-in sticky top-0 z-50 bg-white transition-shadow duration-300 ${scrolled ? "shadow-[0_6px_24px_-12px_rgb(0_0_0/0.25)]" : ""}`}
     >
       <div
-        className={`mx-auto flex max-w-[1240px] items-center justify-between gap-5 px-6 transition-all duration-300 ${scrolled ? "h-[68px]" : "h-[80px]"}`}
+        className={`mx-auto flex max-w-[1240px] items-center justify-between gap-5 px-6 transition-all duration-300 ${scrolled ? "h-[84px]" : "h-[92px]"}`}
       >
         <Link href={base} aria-label="GMA Consulting" className="shrink-0">
           <Logo />

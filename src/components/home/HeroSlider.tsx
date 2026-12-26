@@ -42,7 +42,7 @@ export function HeroSlider({ slides, eyebrow, quoteLabel, quoteHref, whatsappLab
   return (
     <section
       aria-roledescription="carousel"
-      className="relative h-[calc(100svh-80px)] max-h-[820px] min-h-[440px] overflow-hidden bg-black text-white md:h-[calc(100svh-120px)]"
+      className="relative h-[calc(100svh-92px)] max-h-[820px] min-h-[440px] overflow-hidden bg-black text-white md:h-[calc(100svh-132px)]"
       onTouchStart={(e) => (touchX.current = e.touches[0].clientX)}
       onTouchEnd={(e) => {
         if (touchX.current === null) return;
