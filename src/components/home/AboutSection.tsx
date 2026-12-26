@@ -31,10 +31,10 @@ export function AboutSection({ buildingImage, teamImage, eyebrow, title, text, p
             the team photo overlaps its bottom-right corner in a white frame, as in mockup 01. */}
         <Reveal variant="mask" className="lg:h-full">
           <div className="relative aspect-[16/10] lg:aspect-auto lg:h-full lg:min-h-[340px]">
-            <div data-demo className="absolute inset-y-0 left-0 w-[76%] overflow-hidden rounded-2xl lg:bottom-[9%]">
+            <div data-demo className="absolute bottom-[14%] left-0 top-0 w-[86%] overflow-hidden rounded-2xl lg:bottom-[9%] lg:w-[76%]">
               <Image src={buildingImage} alt="GMA Consulting" fill sizes="(min-width: 1024px) 440px, 72vw" className="object-cover object-[52%_center]" />
             </div>
-            <div data-demo="short" className="absolute bottom-0 right-0 aspect-[3/2] w-[46%] overflow-hidden rounded-2xl border-[6px] border-white bg-white shadow-[0_18px_40px_-18px_rgb(0_0_0/0.45)]">
+            <div data-demo="short" className="absolute bottom-0 right-0 aspect-[3/2] w-[42%] overflow-hidden rounded-xl border-4 sm:rounded-2xl sm:border-[6px] lg:w-[46%] border-white bg-white shadow-[0_18px_40px_-18px_rgb(0_0_0/0.45)]">
               <Image src={teamImage} alt="" fill sizes="(min-width: 1024px) 340px, 56vw" className="rounded-[10px] object-cover" />
             </div>
           </div>
