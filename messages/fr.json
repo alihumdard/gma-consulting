@@ -1,0 +1,20 @@
+{
+  "nav": {
+    "home": "Accueil",
+    "about": "À propos",
+    "services": "Services",
+    "projects": "Projets",
+    "products": "Produits promotionnels",
+    "team": "Équipe",
+    "news": "Actualités",
+    "contact": "Contact",
+    "quote": "Demander un devis"
+  },
+  "common": {
+    "learnMore": "En savoir plus",
+    "viewAll": "Voir tout",
+    "whatsapp": "WhatsApp",
+    "rights": "Tous droits réservés.",
+    "conception": "Conception : GMA CONSULTING"
+  }
+}
