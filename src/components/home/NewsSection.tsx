@@ -15,8 +15,8 @@ type Props = {
 export function NewsSection({ eyebrow, title, cta, ctaHref, items }: Props) {
   return (
     <section className="bg-white py-12 lg:py-14">
-      <div className="mx-auto grid max-w-[1240px] items-center gap-6 px-6 lg:grid-cols-[230px_1fr] lg:gap-8">
-        <Reveal className="flex items-end justify-between gap-4 lg:block">
+      <div className="mx-auto grid max-w-[1240px] grid-cols-[minmax(0,1fr)] items-center gap-6 px-6 lg:grid-cols-[230px_minmax(0,1fr)] lg:gap-8">
+        <Reveal className="flex flex-col items-start gap-3 sm:flex-row sm:items-end sm:justify-between sm:gap-4 lg:block">
           <div>
             <Eyebrow className="whitespace-nowrap">{eyebrow}</Eyebrow>
             <SectionTitle className="mt-2 lg:!text-[32px] lg:!leading-[38px]">{title}</SectionTitle>

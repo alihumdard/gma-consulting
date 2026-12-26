@@ -117,7 +117,7 @@ export function Testimonials({ eyebrow, title, text, items, labels }: Props) {
               ))}
             </div>
             {n > 1 && (
-              <div className="mt-5 flex gap-2 pl-12">
+              <div className="mt-6 flex justify-center gap-2 sm:justify-start sm:pl-12">
                 {items.map((t, idx) => (
                   <button
                     key={t.name}

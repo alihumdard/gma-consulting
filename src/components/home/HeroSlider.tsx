@@ -42,7 +42,7 @@ export function HeroSlider({ slides, eyebrow, quoteLabel, quoteHref, whatsappLab
   return (
     <section
       aria-roledescription="carousel"
-      className="relative h-[calc(100svh-72px)] max-h-[760px] min-h-[520px] overflow-hidden bg-black text-white sm:h-[calc(100svh-92px)] sm:max-h-[820px] sm:min-h-[440px] md:h-[calc(100svh-132px)]"
+      className="relative h-[calc(100svh-108px)] max-h-[760px] min-h-[520px] overflow-hidden bg-black text-white sm:h-[calc(100svh-92px)] sm:max-h-[820px] sm:min-h-[440px] md:h-[calc(100svh-132px)]"
       onTouchStart={(e) => (touchX.current = e.touches[0].clientX)}
       onTouchEnd={(e) => {
         if (touchX.current === null) return;
@@ -119,8 +119,8 @@ export function HeroSlider({ slides, eyebrow, quoteLabel, quoteHref, whatsappLab
                 <p className="animate-fade-up mt-4 max-w-[460px] text-[16px] leading-relaxed text-white/90 sm:mt-5 sm:text-[18px] lg:text-[20px] lg:leading-[30px]" style={{ animationDelay: "750ms" }}>
                   {slide.text}
                 </p>
-                <div className="animate-fade-up mt-6 flex flex-wrap gap-3 sm:mt-8 sm:gap-4" style={{ animationDelay: "1000ms" }}>
-                  <Link href={quoteHref} className="btn-gold group inline-flex items-center gap-2 rounded-md px-6 py-3.5 text-[15px] font-bold">
+                <div className="animate-fade-up mt-6 flex max-w-[300px] flex-col gap-3 sm:mt-8 sm:max-w-none sm:flex-row sm:flex-wrap sm:gap-4" style={{ animationDelay: "1000ms" }}>
+                  <Link href={quoteHref} className="btn-gold group inline-flex items-center justify-center gap-2 rounded-md px-6 py-3.5 text-[15px] font-bold">
                     {quoteLabel}
                     <ArrowRight className="arrow-nudge size-4" aria-hidden />
                   </Link>
@@ -129,7 +129,7 @@ export function HeroSlider({ slides, eyebrow, quoteLabel, quoteHref, whatsappLab
                     target="_blank"
                     rel="noopener noreferrer"
                     data-track="whatsapp_click"
-                    className="inline-flex items-center gap-2.5 rounded-md border border-white/80 px-6 py-3.5 text-[15px] font-bold transition-colors duration-300 hover:border-[#25D366] hover:bg-[#25D366]"
+                    className="inline-flex items-center justify-center gap-2.5 rounded-md border border-white/80 px-6 py-3.5 text-[15px] font-bold transition-colors duration-300 hover:border-[#25D366] hover:bg-[#25D366]"
                   >
                     <WhatsappIcon className="size-5" />
                     {whatsappLabel}
