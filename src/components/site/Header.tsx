@@ -3,7 +3,6 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
-import type { ReactNode } from "react";
 import { ArrowRight, BriefcaseBusiness, ChevronDown, FolderKanban, Gift, House, Info, Menu, MessageCircle, Newspaper, Users, X } from "lucide-react";
 import type { Dictionary } from "@/app/[lang]/dictionaries";
 import type { Locale } from "@/lib/i18n";
@@ -14,13 +13,11 @@ type Props = {
   lang: Locale;
   nav: Dictionary["nav"];
   services: { slug: string; title: string }[];
-  /** Contact and social row for the mobile menu (rendered on the server) */
-  contact?: ReactNode;
 };
 
 const icons = [House, Info, BriefcaseBusiness, FolderKanban, Gift, Users, Newspaper, MessageCircle];
 
-export function Header({ lang, nav, services, contact }: Props) {
+export function Header({ lang, nav, services }: Props) {
   const pathname = usePathname() ?? `/${lang}`;
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
@@ -230,7 +227,7 @@ export function Header({ lang, nav, services, contact }: Props) {
           })}
         </ul>
 
-        <div className="shrink-0 space-y-3.5 border-t border-black/5 px-5 pb-5 pt-4">
+        <div className="shrink-0 space-y-3 border-t border-black/5 px-4 py-3.5">
           {/* Language: segmented control */}
           <div translate="no" className="notranslate grid grid-cols-2 gap-1 rounded-xl bg-paper p-1">
             {languages.map(({ code, label, Flag }) => (
@@ -250,7 +247,6 @@ export function Header({ lang, nav, services, contact }: Props) {
               </Link>
             ))}
           </div>
-          {contact}
           <Link
             href={`${base}/quote`}
             tabIndex={open ? 0 : -1}

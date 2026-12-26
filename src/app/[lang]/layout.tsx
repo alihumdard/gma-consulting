@@ -1,9 +1,7 @@
 import type { Metadata } from "next";
 import { lang as langParam } from "next/root-params";
 import { Footer } from "@/components/site/Footer";
-import { Mail, Phone } from "lucide-react";
 import { Header } from "@/components/site/Header";
-import { SocialLinks } from "@/components/site/SocialLinks";
 import { TopBar } from "@/components/site/TopBar";
 import { WhatsAppButton } from "@/components/site/WhatsAppButton";
 import { services, tr } from "@/content/home";
@@ -39,26 +37,6 @@ export default async function SiteLayout({ children }: LayoutProps<"/[lang]">) {
           lang={lang}
           nav={dict.nav}
           services={services.map((s) => ({ slug: s.slug, title: tr(s.title, lang) }))}
-          contact={
-            <div className="flex items-center gap-2.5">
-              <a
-                href={`tel:${settings.phones[0].replace(/\s/g, "")}`}
-                aria-label={settings.phones[0]}
-                className="grid size-11 place-items-center rounded-full bg-gold/10 text-gold-dark transition-colors hover:bg-gold hover:text-white"
-              >
-                <Phone className="size-[18px]" aria-hidden />
-              </a>
-              <a
-                href={`mailto:${settings.emails[0]}`}
-                aria-label={settings.emails[0]}
-                className="grid size-11 place-items-center rounded-full bg-gold/10 text-gold-dark transition-colors hover:bg-gold hover:text-white"
-              >
-                <Mail className="size-[18px]" aria-hidden />
-              </a>
-              <span aria-hidden className="mx-1.5 h-7 w-px bg-black/10" />
-              <SocialLinks links={settings.social_links} className="gap-4 text-ink" iconClass="size-[19px]" />
-            </div>
-          }
         />
         <main>{children}</main>
         <Footer lang={lang} dict={dict} settings={settings} />

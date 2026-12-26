@@ -100,7 +100,7 @@ export async function Footer({ lang, dict, settings }: { lang: Locale; dict: Dic
       </div>
 
       <div className="mx-auto max-w-[1240px] px-6">
-        <div className="flex flex-col items-center justify-between gap-3 border-t border-white/20 py-6 text-[13.5px] sm:flex-row">
+        <div className="flex flex-col items-center justify-between gap-1 border-t border-white/15 py-4 text-center text-[12.5px] sm:flex-row sm:gap-3 sm:py-5 sm:text-[13.5px]">
           <p className="text-white/85">
             © {year} {settings.site_name}. {dict.common.rights}
           </p>
