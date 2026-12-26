@@ -37,7 +37,7 @@
     to { transform: scaleX(1); }
   }
   @keyframes ken-burns {
-    from { transform: scale(1.14); }
+    from { transform: scale(1.08); }
     to { transform: scale(1); }
   }
   @keyframes glow {
