@@ -169,7 +169,7 @@ export function Header({ lang, nav, services }: Props) {
           ))}
         </ul>
         <div className="space-y-3 border-t border-black/5 p-6">
-          <div className="grid grid-cols-2 gap-2">
+          <div translate="no" className="notranslate grid grid-cols-2 gap-2">
             {languages.map(({ code, label, Flag }) => (
               <button
                 type="button"

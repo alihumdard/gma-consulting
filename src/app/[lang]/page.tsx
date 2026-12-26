@@ -62,7 +62,8 @@ export default async function HomePage() {
       <FeatureStrip items={features.map((f) => ({ icon: f.icon, title: tr(f.title, lang), text: tr(f.text, lang) }))} />
 
       <AboutSection
-        image={about.image}
+        buildingImage={about.buildingImage}
+        teamImage={about.teamImage}
         eyebrow={h.aboutEyebrow}
         title={h.aboutTitle}
         text={tr(about.text, lang)}

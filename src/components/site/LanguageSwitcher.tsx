@@ -76,7 +76,8 @@ export function LanguageSwitcher({ lang, className = "" }: { lang: Locale; class
   }, [open]);
 
   return (
-    <div ref={ref} className={`relative ${className}`}>
+    // translate="no": browser auto-translate must not turn "EN" into "IN" or rename the languages.
+    <div ref={ref} translate="no" className={`relative notranslate ${className}`}>
       <button
         type="button"
         onClick={() => setOpen((v) => !v)}

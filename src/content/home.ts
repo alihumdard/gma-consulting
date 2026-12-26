@@ -77,7 +77,8 @@ export const features: { icon: IconName; title: L; text: L }[] = [
 ];
 
 export const about = {
-  image: `${IMG}/about.jpg`,
+  buildingImage: `${IMG}/about-building.jpg`,
+  teamImage: `${IMG}/about-team.jpg`,
   text: {
     fr: "GMA Consulting est un cabinet de conseil basé au Niger, qui accompagne les organisations en expertise, gestion de projets, communication et solutions promotionnelles.",
     en: "GMA Consulting is a consulting firm based in Niger, supporting organizations with expertise, project management, communication and promotional solutions.",
