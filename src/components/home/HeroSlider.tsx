@@ -127,9 +127,9 @@ export function HeroSlider({ slides, eyebrow, quoteLabel, quoteHref, whatsappLab
                     target="_blank"
                     rel="noopener noreferrer"
                     data-track="whatsapp_click"
-                    className="inline-flex items-center justify-center gap-2.5 rounded-md border border-white/80 px-6 py-3.5 text-[15px] font-bold transition-colors duration-300 hover:border-[#25D366] hover:bg-[#25D366]"
+                    className="group/wa inline-flex items-center justify-center gap-2.5 rounded-md border border-white/80 px-6 py-3.5 text-[15px] font-bold transition-colors duration-300 hover:border-white hover:bg-white hover:text-ink"
                   >
-                    <WhatsappIcon className="size-5" />
+                    <WhatsappIcon className="size-5 transition-colors duration-300 group-hover/wa:text-[#25D366]" />
                     {whatsappLabel}
                   </a>
                 </div>
