@@ -28,6 +28,7 @@ export default async function AboutPage() {
         titleAccent={about.titleAccent}
         text={about.text}
         image={hero.image}
+        breadcrumb={{ home: dict.nav.home, href: base, items: [about.breadcrumb] }}
       />
       <WhoWeAre
         image={whoWeAre.image}
