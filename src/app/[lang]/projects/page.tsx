@@ -53,6 +53,7 @@ export default async function ProjectsPage() {
           title: tr(p.title, lang),
           text: tr(p.text, lang),
         }))}
+        labels={{ previous: dict.common.previous, next: dict.common.next, page: dict.common.page }}
       />
       <ProjectStats stats={stats.map((s) => ({ icon: s.icon, value: s.value, label: tr(s.label, lang) }))} />
       <CtaBand title={h.ctaTitle} text={h.ctaText} button={h.ctaButton} href={pageHref(base, "quote")} />

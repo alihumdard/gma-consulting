@@ -2,8 +2,8 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { useState } from "react";
-import { ArrowRight } from "lucide-react";
+import { useRef, useState } from "react";
+import { ArrowRight, ChevronLeft, ChevronRight } from "lucide-react";
 import { Icon } from "@/components/site/icons";
 import { Reveal } from "@/components/site/Reveal";
 import { SectionTitle } from "@/components/site/SectionHeading";
@@ -21,12 +21,31 @@ type Props = {
   viewProject: string;
   filters: { key: string; label: string; icon: IconName }[];
   projects: Project[];
+  labels: { previous: string; next: string; page: string };
 };
 
-/** "Our portfolio": centred heading, filter tabs with icons, and every project as a card (photo, category, title, summary). */
-export function ProjectsGrid({ eyebrow, title, titleAccent, text, allLabel, empty, viewProject, filters, projects }: Props) {
+/** Cards per page: two rows of three on desktop. */
+const PER_PAGE = 6;
+
+/**
+ * "Our portfolio": centred heading, filter tabs with icons, and the projects as cards (photo, category, title, summary),
+ * six per page. The page numbers only appear once there is more than one page; changing the filter goes back to page 1.
+ */
+export function ProjectsGrid({ eyebrow, title, titleAccent, text, allLabel, empty, viewProject, filters, projects, labels }: Props) {
   const [filter, setFilter] = useState("all");
-  const shown = filter === "all" ? projects : projects.filter((p) => p.category === filter);
+  const [page, setPage] = useState(1);
+  const gridRef = useRef<HTMLDivElement>(null);
+  const filtered = filter === "all" ? projects : projects.filter((p) => p.category === filter);
+  const pages = Math.max(1, Math.ceil(filtered.length / PER_PAGE));
+  const current = Math.min(page, pages);
+  const shown = filtered.slice((current - 1) * PER_PAGE, current * PER_PAGE);
+
+  const goTo = (n: number) => {
+    setPage(Math.min(Math.max(1, n), pages));
+    // Bring the top of the grid back into view so the new cards are seen from the first one
+    const top = gridRef.current?.getBoundingClientRect().top ?? 0;
+    if (top < 0) window.scrollBy({ top: top - 160, behavior: "smooth" });
+  };
   const tabs: { key: string; label: string; icon?: IconName }[] = [{ key: "all", label: allLabel }, ...filters];
 
   return (
@@ -54,7 +73,10 @@ export function ProjectsGrid({ eyebrow, title, titleAccent, text, allLabel, empt
                   type="button"
                   role="tab"
                   aria-selected={on}
-                  onClick={() => setFilter(t.key)}
+                  onClick={() => {
+                    setFilter(t.key);
+                    setPage(1);
+                  }}
                   className={`flex cursor-pointer items-center justify-center gap-2 rounded-lg border px-4 py-2.5 text-[14px] font-semibold transition-all duration-300 sm:px-5 ${
                     on
                       ? "border-gold bg-gold text-white shadow-[0_10px_22px_-12px_rgb(194_141_44/0.8)]"
@@ -69,7 +91,7 @@ export function ProjectsGrid({ eyebrow, title, titleAccent, text, allLabel, empt
           </div>
         </Reveal>
 
-        <div key={filter} className="mt-9 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+        <div ref={gridRef} key={`${filter}-${current}`} className="mt-9 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
           {shown.length === 0 && <p className="animate-fade-up col-span-full py-10 text-center text-grey">{empty}</p>}
           {shown.map((p, i) => (
             <Reveal key={p.title} delay={(i % 3) * 130} className="h-full">
@@ -102,6 +124,45 @@ export function ProjectsGrid({ eyebrow, title, titleAccent, text, allLabel, empt
             </Reveal>
           ))}
         </div>
+
+        {pages > 1 && (
+          <nav aria-label={labels.page} className="mt-10 flex items-center justify-center gap-2">
+            <button
+              type="button"
+              onClick={() => goTo(current - 1)}
+              disabled={current === 1}
+              aria-label={labels.previous}
+              className="grid size-10 cursor-pointer place-items-center rounded-lg border border-black/10 bg-white text-ink transition-colors hover:border-gold hover:text-gold-dark disabled:cursor-default disabled:opacity-40 disabled:hover:border-black/10 disabled:hover:text-ink"
+            >
+              <ChevronLeft className="size-4" aria-hidden />
+            </button>
+            {Array.from({ length: pages }, (_, i) => i + 1).map((n) => (
+              <button
+                key={n}
+                type="button"
+                onClick={() => goTo(n)}
+                aria-current={n === current ? "page" : undefined}
+                aria-label={`${labels.page} ${n}`}
+                className={`grid size-10 cursor-pointer place-items-center rounded-lg border text-[14px] font-bold transition-colors ${
+                  n === current
+                    ? "border-gold bg-gold text-white shadow-[0_10px_22px_-12px_rgb(194_141_44/0.8)]"
+                    : "border-black/10 bg-white text-ink hover:border-gold hover:text-gold-dark"
+                }`}
+              >
+                {n}
+              </button>
+            ))}
+            <button
+              type="button"
+              onClick={() => goTo(current + 1)}
+              disabled={current === pages}
+              aria-label={labels.next}
+              className="grid size-10 cursor-pointer place-items-center rounded-lg border border-black/10 bg-white text-ink transition-colors hover:border-gold hover:text-gold-dark disabled:cursor-default disabled:opacity-40 disabled:hover:border-black/10 disabled:hover:text-ink"
+            >
+              <ChevronRight className="size-4" aria-hidden />
+            </button>
+          </nav>
+        )}
       </div>
     </section>
   );
