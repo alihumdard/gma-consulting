@@ -13,10 +13,10 @@ type Props = {
 export function ImpactStats({ image, eyebrowTop, eyebrowAccent, stats }: Props) {
   return (
     <section className="relative isolate overflow-hidden bg-ink py-10 sm:py-0">
-      <Image src={image} alt="" fill sizes="100vw" className="object-cover" />
+      <Image src={image} alt="" fill sizes="100vw" className="object-cover object-[62%_center]" />
       <div className="relative mx-auto grid max-w-[1240px] gap-8 px-6 py-6 text-center sm:py-10 md:grid-cols-[1.6fr_1fr_1fr_1fr_1fr] md:items-center md:text-left">
         <Reveal variant="left" className="min-w-0 shrink-0">
-          <h2 className="text-[20px] font-bold leading-tight text-white sm:text-[24px]">
+          <h2 className="text-[22px] font-bold leading-tight text-white sm:text-[26px]">
             {eyebrowTop} <span className="text-gold">{eyebrowAccent}</span>
           </h2>
         </Reveal>
