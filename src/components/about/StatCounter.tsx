@@ -16,11 +16,12 @@ export function StatCounter({ value }: { value: string }) {
       ([entry]) => {
         if (!entry.isIntersecting) return;
         io.disconnect();
-        const duration = 1200;
+        const duration = 1800;
         const start = performance.now();
         const tick = (now: number) => {
           const p = Math.min((now - start) / duration, 1);
-          setN(Math.round(target * p));
+          // Ease-out: counts fast at first, then slows into the final number
+          setN(Math.round(target * (1 - Math.pow(1 - p, 3))));
           if (p < 1) requestAnimationFrame(tick);
         };
         requestAnimationFrame(tick);
