@@ -17,24 +17,21 @@ type Props = {
  */
 export function PageHero({ eyebrow, title, titleAccent, text, image, breadcrumb }: Props) {
   return (
-    <section className="relative isolate flex flex-col overflow-hidden bg-ink pt-12 sm:block sm:py-28">
-      {/* Desktop: the photo fills the banner behind the text.
-          Phones: text first, then the subject end of the 3:1 photo (building, chess piece) shown whole below it, fading up into the dark. */}
-      <div aria-hidden className="relative order-last aspect-[3/2] w-full overflow-hidden sm:absolute sm:inset-0 sm:aspect-auto">
-        <div className="animate-page-zoom absolute inset-0">
-          <Image src={image} alt="" fill priority sizes="100vw" className="object-cover object-[92%_center] sm:object-center" />
-        </div>
-        <div className="absolute inset-x-0 top-0 h-2/5 bg-gradient-to-b from-ink to-transparent sm:hidden" />
+    <section className="relative isolate overflow-hidden bg-ink py-16 sm:py-28">
+      {/* The photo sits behind the text. Hero photos are 3:1 with the subject on the right,
+          so phones anchor that end: the building / chess piece stays whole behind the text. */}
+      <div aria-hidden className="animate-page-zoom absolute inset-0">
+        <Image src={image} alt="" fill priority sizes="100vw" className="object-cover object-[92%_center] sm:object-center" />
       </div>
-      <div aria-hidden className="absolute inset-0 hidden bg-gradient-to-r from-ink via-ink/85 to-ink/40 sm:block" />
-      <div aria-hidden className="absolute inset-0 hidden bg-gradient-to-t from-ink via-transparent to-transparent sm:block" />
+      <div aria-hidden className="absolute inset-0 bg-black/55 sm:bg-transparent sm:bg-gradient-to-r sm:from-ink sm:via-ink/85 sm:to-ink/40" />
+      <div aria-hidden className="absolute inset-0 bg-gradient-to-t from-ink/80 via-transparent to-transparent sm:from-ink" />
       <div
         aria-hidden
         className="animate-glow-sweep absolute inset-0 bg-[linear-gradient(115deg,transparent_38%,rgb(194_141_44/0.4)_50%,transparent_62%)]"
         style={{ animationDelay: "200ms" }}
       />
 
-      <div className="relative mx-auto w-full max-w-[1240px] px-6 pb-4 sm:pb-0">
+      <div className="relative mx-auto max-w-[1240px] px-6">
         {breadcrumb && (
           <nav aria-label="Breadcrumb" style={{ animationDelay: "150ms" }} className="animate-fade-up mb-5 flex items-center gap-2 text-[13px] font-medium text-white/60">
             <Link href={breadcrumb.href} className="flex items-center gap-1.5 transition-colors hover:text-gold">
