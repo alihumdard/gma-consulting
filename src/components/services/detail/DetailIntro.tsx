@@ -22,7 +22,7 @@ export function DetailIntro({ image, eyebrow, title, text, highlights }: Props) 
             <Image src={image} alt="" fill sizes="(min-width: 1240px) 580px, (min-width: 1024px) 46vw, 92vw" className="object-cover" />
           </div>
           {/* Mockup accent: a gold panel leaning out behind the right edge of the photo */}
-          <span aria-hidden className="absolute -bottom-3 -right-4 top-[7%] -z-10 w-[40%] origin-bottom -skew-x-[9deg] rounded-[26px] bg-gradient-to-b from-[#f1c75e] via-gold to-[#b07e22] sm:-right-6" />
+          <span aria-hidden className="absolute -bottom-2.5 -right-4 top-[5%] -z-10 w-[28%] origin-bottom -skew-x-[7deg] rounded-[26px] bg-gradient-to-b from-[#ffdc78] via-[#f3bf45] to-[#e2a833] shadow-[0_18px_40px_-18px_rgb(226_168_51/0.7)] sm:-right-6" />
         </Reveal>
 
         <Reveal variant="right">
