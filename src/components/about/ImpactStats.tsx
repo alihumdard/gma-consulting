@@ -14,16 +14,16 @@ export function ImpactStats({ image, eyebrowTop, eyebrowAccent, stats }: Props) 
   return (
     <section className="relative isolate overflow-hidden bg-ink py-10 sm:py-0">
       <Image src={image} alt="" fill sizes="100vw" className="object-cover" />
-      <div className="relative mx-auto flex max-w-[1240px] flex-col items-center gap-8 px-6 py-6 text-center sm:py-10 md:flex-row md:items-center md:gap-12 md:text-left">
+      <div className="relative mx-auto grid max-w-[1240px] gap-8 px-6 py-6 text-center sm:py-10 md:grid-cols-[1.3fr_1fr_1fr_1fr_1fr] md:items-center md:text-left">
         <Reveal variant="left" className="shrink-0">
           <h2 className="whitespace-nowrap text-[22px] font-bold leading-tight text-white sm:text-[26px]">
             {eyebrowTop} <span className="text-gold">{eyebrowAccent}</span>
           </h2>
         </Reveal>
 
-        <div className="grid grid-cols-2 gap-x-6 gap-y-7 sm:flex sm:flex-wrap sm:justify-center sm:gap-x-16 md:flex-1 md:flex-nowrap md:justify-between md:pl-6">
+        <div className="grid grid-cols-2 gap-x-6 gap-y-7 sm:flex sm:flex-wrap sm:justify-center sm:gap-x-16 md:contents">
           {stats.map((s, i) => (
-            <Reveal key={s.label} delay={i * 120} className="flex flex-col items-center gap-1.5 whitespace-nowrap text-center">
+            <Reveal key={s.label} delay={i * 120} className="flex flex-col items-center gap-1.5 whitespace-nowrap text-center md:mx-auto">
               <Icon name={s.icon} strokeWidth={1.8} className="size-6 shrink-0 text-gold" />
               <div className="leading-tight">
                 {s.value && <div className="text-[22px] font-bold text-white sm:text-[26px]">{s.value}</div>}
