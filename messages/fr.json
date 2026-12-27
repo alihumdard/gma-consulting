@@ -55,5 +55,14 @@
     "quickLinks": "Liens rapides",
     "more": "Plus",
     "contact": "Contactez-nous"
+  },
+  "pages": {
+    "about": {
+      "breadcrumb": "À propos de nous",
+      "eyebrow": "À propos de GMA Consulting",
+      "title": "À propos de",
+      "titleAccent": "Nous",
+      "text": "Un partenaire de conseil de confiance, engagé à transformer les idées en solutions concrètes, durables et à fort impact."
+    }
   }
 }

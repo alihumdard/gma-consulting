@@ -55,5 +55,14 @@
     "quickLinks": "Quick Links",
     "more": "More",
     "contact": "Contact Us"
+  },
+  "pages": {
+    "about": {
+      "breadcrumb": "About Us",
+      "eyebrow": "About GMA Consulting",
+      "title": "About",
+      "titleAccent": "Us",
+      "text": "A trusted consulting partner, committed to turning ideas into concrete, sustainable, and high-impact solutions."
+    }
   }
 }

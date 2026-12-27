@@ -18,6 +18,8 @@
   --animate-ken-burns: ken-burns 12s cubic-bezier(0.25, 0.1, 0.25, 1) both;
   --animate-glow: glow 3.5s ease-in-out infinite;
   --animate-pulse-ring: pulse-ring 2.2s ease-out infinite;
+  --animate-pulse-ring-delay: pulse-ring 2.2s ease-out 1.1s infinite;
+  --animate-bounce-slow: bounce-slow 2.4s ease-in-out infinite;
   --animate-marquee: marquee 45s linear infinite;
 
   @keyframes fade-up {
@@ -47,6 +49,10 @@
   @keyframes pulse-ring {
     0% { transform: scale(1); opacity: 0.55; }
     100% { transform: scale(1.75); opacity: 0; }
+  }
+  @keyframes bounce-slow {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-8px); }
   }
   @keyframes marquee {
     from { transform: translateX(0); }

@@ -1,4 +1,7 @@
 import {
+  Award,
+  Briefcase,
+  Calendar,
   ChartNoAxesColumnIncreasing,
   Eye,
   Flag,
@@ -6,6 +9,7 @@ import {
   Gift,
   Handshake,
   Layers,
+  MapPin,
   Megaphone,
   Target,
   Users,
@@ -24,6 +28,10 @@ const map = {
   chart: ChartNoAxesColumnIncreasing,
   layers: Layers,
   megaphone: Megaphone,
+  award: Award,
+  briefcase: Briefcase,
+  calendar: Calendar,
+  mapPin: MapPin,
 } satisfies Record<IconName, unknown>;
 
 export function Icon({ name, ...props }: { name: IconName } & LucideProps) {

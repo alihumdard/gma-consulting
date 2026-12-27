@@ -18,6 +18,10 @@ export type IconName =
   | "eye"
   | "flag"
   | "gem"
+  | "award"
+  | "briefcase"
+  | "calendar"
+  | "mapPin"
   | "chart"
   | "layers"
   | "megaphone";

@@ -65,7 +65,7 @@ export function LanguageSwitcher({ lang, hrefFor, className = "" }: { lang: Loca
         aria-haspopup="menu"
         aria-expanded={open}
         aria-label={current.label}
-        className={`flex items-center gap-2 rounded-lg border px-3 py-2 text-[13.5px] font-bold transition-[color,background-color,border-color,opacity] duration-200 ${
+        className={`flex cursor-pointer items-center gap-2 rounded-lg border px-3 py-2 text-[13.5px] font-bold transition-[color,background-color,border-color,opacity] duration-200 ${
           open ? "border-gold/50 bg-paper" : "border-black/10 bg-neutral-50 hover:border-gold/40 hover:bg-paper"
         }`}
       >

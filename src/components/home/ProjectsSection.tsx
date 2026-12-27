@@ -43,7 +43,7 @@ export function ProjectsSection({ eyebrow, title, allLabel, cta, ctaHref, empty,
                 role="tab"
                 aria-selected={filter === t.key}
                 onClick={() => setFilter(t.key)}
-                className={`rounded-md px-4 py-2.5 text-center text-[13.5px] sm:px-5 sm:py-2 font-semibold shadow-sm transition-all duration-300 ${
+                className={`cursor-pointer rounded-md px-4 py-2.5 text-center text-[13.5px] sm:px-5 sm:py-2 font-semibold shadow-sm transition-all duration-300 ${
                   filter === t.key ? "bg-gold text-white shadow-gold/30" : "bg-white text-ink hover:-translate-y-0.5 hover:text-gold"
                 }`}
               >
