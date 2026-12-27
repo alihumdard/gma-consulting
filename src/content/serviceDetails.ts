@@ -21,7 +21,6 @@ export type ServiceDetail = {
   highlights: Item[];
   coverTitle: L;
   coverText: L;
-  coverIcon: IconName;
   coverItems: Point[];
   processTitle: L;
   steps: Step[];
@@ -59,7 +58,6 @@ export const serviceDetails: Record<string, ServiceDetail> = {
       fr: "Un ensemble complet de services adaptés aux besoins et aux objectifs de votre projet.",
       en: "A complete set of services tailored to your project needs and objectives.",
     },
-    coverIcon: "target",
     coverItems: [
       {
         title: { fr: "Planification de projet", en: "Project Planning" },
@@ -123,7 +121,6 @@ export const serviceDetails: Record<string, ServiceDetail> = {
       fr: "Des solutions pratiques pour renforcer votre organisation et guider vos choix.",
       en: "Practical solutions to strengthen your organization and guide your choices.",
     },
-    coverIcon: "compass",
     coverItems: [
       {
         title: { fr: "Diagnostic organisationnel", en: "Organizational Diagnosis" },
@@ -187,7 +184,6 @@ export const serviceDetails: Record<string, ServiceDetail> = {
       fr: "Tout ce qu’il faut pour communiquer clairement et réussir vos événements.",
       en: "Everything you need to communicate clearly and run successful events.",
     },
-    coverIcon: "megaphone",
     coverItems: [
       {
         title: { fr: "Plans de communication", en: "Communication Plans" },
@@ -251,7 +247,6 @@ export const serviceDetails: Record<string, ServiceDetail> = {
       fr: "Des produits pensés pour votre image et adaptés à votre budget.",
       en: "Products designed for your image and suited to your budget.",
     },
-    coverIcon: "gift",
     coverItems: [
       {
         title: { fr: "Textiles personnalisés", en: "Custom Apparel" },

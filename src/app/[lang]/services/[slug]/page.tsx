@@ -65,7 +65,6 @@ export default async function ServiceDetailPage({ params }: PageProps<"/[lang]/s
         eyebrow={page.coverEyebrow}
         title={t(detail.coverTitle)}
         text={t(detail.coverText)}
-        icon={detail.coverIcon}
         items={detail.coverItems.map((c) => ({ title: t(c.title), text: t(c.text) }))}
       />
       <ProcessSteps
