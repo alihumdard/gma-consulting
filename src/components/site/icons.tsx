@@ -10,6 +10,7 @@ import {
   Flag,
   Gem,
   Gift,
+  GraduationCap,
   Handshake,
   Layers,
   Lightbulb,
@@ -52,6 +53,7 @@ const map = {
   mic: Mic,
   palette: Palette,
   compass: Compass,
+  graduationCap: GraduationCap,
 } satisfies Record<IconName, unknown>;
 
 export function Icon({ name, ...props }: { name: IconName } & LucideProps) {

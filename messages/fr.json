@@ -77,6 +77,13 @@
       "processEyebrow": "Notre processus",
       "resultsEyebrow": "Les résultats",
       "resultsTitle": "La valeur que vous obtenez"
+    },
+    "projects": {
+      "breadcrumb": "Nos projets",
+      "eyebrow": "Nos réalisations",
+      "title": "Nos",
+      "titleAccent": "Projets",
+      "text": "Découvrez une sélection de projets qui reflètent notre expertise, notre impact et notre engagement à livrer des résultats concrets."
     }
   }
 }

@@ -32,6 +32,7 @@ export type IconName =
   | "mic"
   | "palette"
   | "compass"
+  | "graduationCap"
   | "chart"
   | "layers"
   | "megaphone";
@@ -143,45 +144,83 @@ export const services: { slug: string; icon: IconName; title: L; text: L }[] = [
   },
 ];
 
-export type ProjectCategory = "events" | "training" | "communication" | "products";
+export type ProjectCategory = "consulting" | "events" | "training" | "products";
 
-export const projectCategories: { key: ProjectCategory; label: L }[] = [
-  { key: "events", label: { fr: "Événements", en: "Events" } },
-  { key: "training", label: { fr: "Formation", en: "Training" } },
-  { key: "communication", label: { fr: "Communication", en: "Communication" } },
+/** Filter tabs, in mockup order (home section and Projects page). */
+export const projectCategories: { key: ProjectCategory; label: L; icon: IconName }[] = [
+  { key: "consulting", label: { fr: "Conseil", en: "Consulting" }, icon: "layers" },
+  { key: "events", label: { fr: "Événements", en: "Events" }, icon: "calendar" },
+  { key: "training", label: { fr: "Formation", en: "Training" }, icon: "graduationCap" },
+  { key: "products", label: { fr: "Produits promotionnels", en: "Promotional Products" }, icon: "gift" },
 ];
 
 export const categoryLabels: Record<ProjectCategory, L> = {
+  consulting: { fr: "Conseil", en: "Consulting" },
   events: { fr: "Événements", en: "Events" },
   training: { fr: "Formation", en: "Training" },
-  communication: { fr: "Communication", en: "Communication" },
   products: { fr: "Produits promotionnels", en: "Promotional Products" },
 };
 
-export const projects: { slug: string; category: ProjectCategory; image: string; title: L }[] = [
+export const projects: { slug: string; category: ProjectCategory; image: string; title: L; text: L }[] = [
   {
     slug: "institutional-event-support",
     category: "events",
     image: `${IMG}/project-1.jpg`,
     title: { fr: "Appui à un événement institutionnel", en: "Institutional Event Support" },
+    text: {
+      fr: "Organisation et coordination de bout en bout d’un événement institutionnel de haut niveau : logistique, communication et expérience des participants.",
+      en: "End-to-end organization and coordination of a high-level institutional event, ensuring seamless logistics, communication, and participant experience.",
+    },
   },
   {
     slug: "capacity-building-program",
     category: "training",
     image: `${IMG}/project-2.jpg`,
     title: { fr: "Programme de renforcement des capacités", en: "Capacity Building Program" },
+    text: {
+      fr: "Conception et animation d’un programme de formation sur mesure pour renforcer les compétences et la performance des équipes.",
+      en: "Design and delivery of a tailored training program to strengthen the skills and performance of organizational teams.",
+    },
   },
   {
     slug: "corporate-branding-kit",
     category: "products",
     image: `${IMG}/project-3.jpg`,
     title: { fr: "Kit d’identité d’entreprise", en: "Corporate Branding Kit" },
+    text: {
+      fr: "Conception et production d’un kit complet d’identité d’entreprise, avec objets et supports promotionnels personnalisés.",
+      en: "Design and production of a complete corporate branding package, including branded merchandise and promotional materials.",
+    },
   },
   {
-    slug: "institutional-communication-plan",
-    category: "communication",
-    image: `${IMG}/project-4.jpg`,
-    title: { fr: "Plan de communication institutionnelle", en: "Institutional Communication Plan" },
+    slug: "digital-transformation-initiative",
+    category: "consulting",
+    image: "/images/about/consulting&strategy.png",
+    title: { fr: "Initiative de transformation digitale", en: "Digital Transformation Initiative" },
+    text: {
+      fr: "Accompagnement de la modernisation digitale d’une organisation : analyse des processus, conception de solutions et appui à la mise en œuvre.",
+      en: "Supported the digital modernization of an organization through process analysis, solution design, and implementation guidance.",
+    },
+  },
+  {
+    slug: "strategic-partnership-development",
+    category: "consulting",
+    image: `${IMG}/news-2.jpg`,
+    title: { fr: "Développement de partenariats stratégiques", en: "Strategic Partnership Development" },
+    text: {
+      fr: "Développement de partenariats stratégiques pour renforcer l’impact institutionnel et la mobilisation des ressources.",
+      en: "Facilitated the development of strategic partnerships to enhance institutional impact and resource mobilization.",
+    },
+  },
+  {
+    slug: "project-management-training",
+    category: "training",
+    image: "/images/about/projectmanagement.png",
+    title: { fr: "Formation en gestion de projets", en: "Project Management Training" },
+    text: {
+      fr: "Une formation pratique aux outils et méthodes modernes de gestion de projets pour les équipes opérationnelles.",
+      en: "A practical training program on modern project management tools and methodologies for operational teams.",
+    },
   },
 ];
 
