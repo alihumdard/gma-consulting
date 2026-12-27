@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { useCallback, useRef, useState, useSyncExternalStore } from "react";
+import { useCallback, useRef, useState } from "react";
 import { ArrowRight, ChevronLeft, ChevronRight } from "lucide-react";
 import { WhatsappIcon } from "@/components/site/icons";
 
@@ -20,14 +20,6 @@ type Props = {
 
 const INTERVAL = 8000;
 
-const REDUCED = "(prefers-reduced-motion: reduce)";
-const subscribeReducedMotion = (cb: () => void) => {
-  const mq = window.matchMedia(REDUCED);
-  mq.addEventListener("change", cb);
-  return () => mq.removeEventListener("change", cb);
-};
-const getReducedMotion = () => window.matchMedia(REDUCED).matches;
-
 export function HeroSlider({ slides, eyebrow, quoteLabel, quoteHref, whatsappLabel, whatsappHref, labels }: Props) {
   const [active, setActive] = useState(0);
   const touchX = useRef<number | null>(null);
@@ -36,8 +28,8 @@ export function HeroSlider({ slides, eyebrow, quoteLabel, quoteHref, whatsappLab
   const go = useCallback((i: number) => setActive(((i % count) + count) % count), [count]);
 
   // Autoplay is driven by the active dot's progress bar: when it fills, the next slide shows.
-  const reduceMotion = useSyncExternalStore(subscribeReducedMotion, getReducedMotion, () => false);
-  const autoplay = count > 1 && !reduceMotion;
+  // It also runs with "reduce motion" on: slides only cross-fade there (see globals.css).
+  const autoplay = count > 1;
 
   return (
     <section

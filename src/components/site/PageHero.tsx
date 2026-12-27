@@ -21,8 +21,8 @@ export function PageHero({ eyebrow, title, titleAccent, text, image, breadcrumb 
     <section className="relative isolate overflow-hidden bg-ink py-16 sm:py-28">
       {/* The photo sits behind the text. Hero photos are 3:1 with the subject on the right,
           so phones anchor that end: the building / chess piece stays whole behind the text. */}
-      <div aria-hidden className="animate-page-zoom absolute inset-0">
-        <Image src={image} alt="" fill priority sizes="100vw" className="object-cover object-[92%_center] sm:object-center" />
+      <div aria-hidden className="animate-page-zoom absolute inset-0 origin-right sm:origin-center">
+        <Image src={image} alt="" fill priority sizes="100vw" className="object-cover object-right sm:object-center" />
       </div>
       <div aria-hidden className="absolute inset-0 bg-black/55 sm:bg-transparent sm:bg-gradient-to-r sm:from-ink sm:via-ink/85 sm:to-ink/40" />
       <div aria-hidden className="absolute inset-0 bg-gradient-to-t from-ink/80 via-transparent to-transparent sm:from-ink" />
