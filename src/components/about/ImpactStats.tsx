@@ -14,7 +14,8 @@ type Props = {
 export function ImpactStats({ image, eyebrowTop, eyebrowAccent, stats }: Props) {
   return (
     <section className="relative isolate overflow-hidden bg-ink py-12">
-      <Image src={image} alt="" fill sizes="100vw" className="object-cover object-[78%_center] md:object-[62%_center]" />
+      <Image src={image} alt="" fill sizes="100vw" className="object-cover" />
+      <div aria-hidden className="absolute inset-y-0 left-0 w-[70%] bg-gradient-to-r from-ink via-ink/70 to-transparent md:hidden" />
       <div className="relative mx-auto grid max-w-[1240px] gap-8 px-6 text-center md:grid-cols-[1.6fr_1fr_1fr_1fr_1fr] md:items-center md:text-left">
         <Reveal variant="left" className="min-w-0 shrink-0">
           <h2 className="text-[22px] font-bold leading-tight text-white sm:text-[26px]">
