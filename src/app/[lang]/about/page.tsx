@@ -46,7 +46,6 @@ export default async function AboutPage() {
         points={strengths.points.map((p) => ({ icon: p.icon, title: tr(p.title, lang), text: tr(p.text, lang) }))}
       />
       <ImpactStats
-        image={impact.image}
         eyebrowTop={tr(impact.eyebrowTop, lang)}
         eyebrowAccent={tr(impact.eyebrowAccent, lang)}
         stats={impact.stats.map((s) => ({ icon: s.icon, value: s.value, label: tr(s.label, lang) }))}
