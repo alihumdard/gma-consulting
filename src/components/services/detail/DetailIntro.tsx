@@ -12,7 +12,7 @@ type Props = {
   highlights: { icon: IconName; title: string }[];
 };
 
-/** Photo with a gold accent card behind it, then the service pitch and four highlight icons. */
+/** Photo with a slanted gold panel behind it, then the service pitch and four highlight icons. */
 export function DetailIntro({ image, eyebrow, title, text, highlights }: Props) {
   return (
     <section className="bg-white pb-6 pt-12 lg:pb-8 lg:pt-16">
@@ -21,7 +21,8 @@ export function DetailIntro({ image, eyebrow, title, text, highlights }: Props) 
           <div className="relative aspect-[3/2] overflow-hidden rounded-2xl shadow-[0_24px_50px_-28px_rgb(0_0_0/0.45)]">
             <Image src={image} alt="" fill sizes="(min-width: 1240px) 580px, (min-width: 1024px) 46vw, 92vw" className="object-cover" />
           </div>
-          <span aria-hidden className="absolute -bottom-3 -right-3 -z-10 h-[78%] w-[42%] rounded-2xl bg-gradient-to-br from-gold/80 to-gold sm:-bottom-4 sm:-right-5" />
+          {/* Mockup accent: a gold panel leaning out behind the right edge of the photo */}
+          <span aria-hidden className="absolute -bottom-3 -right-4 top-[7%] -z-10 w-[40%] origin-bottom -skew-x-[9deg] rounded-[26px] bg-gradient-to-b from-[#f1c75e] via-gold to-[#b07e22] sm:-right-6" />
         </Reveal>
 
         <Reveal variant="right">
