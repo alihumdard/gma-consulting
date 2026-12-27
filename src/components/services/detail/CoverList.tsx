@@ -12,16 +12,18 @@ type Props = {
   items: { title: string; text: string }[];
 };
 
-/** "What we cover": a paper card with the heading on the left, a checked list of what the service includes on the right. */
+/** "What we cover": a light cream card (as in the mockup) with the heading on the left, a checked list of what the service includes on the right. */
 export function CoverList({ eyebrow, title, text, icon, items }: Props) {
   return (
     <section className="bg-white py-8 lg:py-10">
       <div className="mx-auto grid max-w-[1240px] items-center gap-8 px-6 lg:grid-cols-[1fr_1.05fr] lg:gap-14">
-        <Reveal variant="left" className="relative overflow-hidden rounded-2xl bg-paper p-7 sm:p-9">
+        <Reveal variant="left" className="relative overflow-hidden rounded-2xl border border-[#efe3cf] bg-[#fcf8f1] p-7 shadow-[0_14px_34px_-24px_rgb(194_141_44/0.45)] sm:p-9 sm:pr-36">
           <Eyebrow>{eyebrow}</Eyebrow>
           <SectionTitle className="relative mt-2 max-w-[400px] !text-[26px] !leading-[1.2] sm:!text-[32px]">{title}</SectionTitle>
-          <p className="relative mt-3 max-w-[340px] text-[15px] leading-relaxed text-ink/75">{text}</p>
-          <Icon name={icon} strokeWidth={1.4} className="absolute -bottom-4 right-4 size-32 text-gold/15 sm:right-8 sm:size-36" />
+          <p className="relative mt-3 max-w-[340px] pr-20 text-[15px] sm:pr-0 leading-relaxed text-ink/75">{text}</p>
+          <span aria-hidden className="absolute bottom-5 right-5 grid size-20 place-items-center rounded-full bg-gold/10 text-gold/45 sm:bottom-auto sm:right-9 sm:top-1/2 sm:size-24 sm:-translate-y-1/2">
+            <Icon name={icon} strokeWidth={1.5} className="size-11 sm:size-14" />
+          </span>
         </Reveal>
 
         <ul className="divide-y divide-black/[0.08]">

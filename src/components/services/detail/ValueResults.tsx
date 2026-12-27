@@ -8,11 +8,11 @@ type Props = {
   items: { icon: IconName; title: string }[];
 };
 
-/** "The value you get": a rounded paper band, heading on the left and the three outcomes with gold icons. */
+/** "The value you get": a rounded light cream band (matching the "what we cover" card), heading on the left and the three outcomes with gold icons. */
 export function ValueResults({ eyebrow, title, items }: Props) {
   return (
     <section className="bg-white px-6 pb-12 pt-4 lg:pb-14">
-      <Reveal className="mx-auto grid max-w-[1240px] items-center gap-6 rounded-2xl bg-paper p-7 sm:p-8 md:grid-cols-[220px_1fr] md:gap-8">
+      <Reveal className="mx-auto grid max-w-[1240px] items-center gap-6 rounded-2xl border border-[#efe3cf] bg-[#fcf8f1] p-7 shadow-[0_14px_34px_-24px_rgb(194_141_44/0.45)] sm:p-8 md:grid-cols-[220px_1fr] md:gap-8">
         <div className="md:border-r md:border-gold/60 md:pr-8">
           <p className="text-[12.5px] font-semibold uppercase tracking-[0.14em] text-ink/75">{eyebrow}</p>
           <h2 className="mt-1.5 text-[26px] font-bold leading-[1.15] tracking-[-0.02em]">{title}</h2>
