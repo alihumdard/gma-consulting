@@ -8,7 +8,8 @@ type Props = {
   titleAccent: string;
   text: string;
   image: string;
-  breadcrumb?: { home: string; href: string; items: string[] };
+  /** Trail after "home": a plain string for the current page, or { label, href } for a parent page. */
+  breadcrumb?: { home: string; href: string; items: (string | { label: string; href: string })[] };
 };
 
 /**
@@ -38,12 +39,20 @@ export function PageHero({ eyebrow, title, titleAccent, text, image, breadcrumb 
               <House className="size-3.5" aria-hidden />
               {breadcrumb.home}
             </Link>
-            {breadcrumb.items.map((item, i) => (
-              <span key={item} className="flex items-center gap-2">
-                <ChevronRight className="size-3.5 text-white/30" aria-hidden />
-                <span className={i === breadcrumb.items.length - 1 ? "font-semibold text-white" : ""}>{item}</span>
-              </span>
-            ))}
+            {breadcrumb.items.map((item, i) => {
+              const label = typeof item === "string" ? item : item.label;
+              const last = i === breadcrumb.items.length - 1;
+              return (
+                <span key={label} className="flex items-center gap-2">
+                  <ChevronRight className="size-3.5 text-white/30" aria-hidden />
+                  {typeof item === "string" ? (
+                    <span className={last ? "font-semibold text-white" : ""} aria-current={last ? "page" : undefined}>{label}</span>
+                  ) : (
+                    <Link href={item.href} className="transition-colors hover:text-gold">{label}</Link>
+                  )}
+                </span>
+              );
+            })}
           </nav>
         )}
         <p style={{ animationDelay: "350ms" }} className="animate-fade-up flex items-center gap-2.5 text-[12.5px] font-semibold uppercase tracking-[0.14em] text-gold">

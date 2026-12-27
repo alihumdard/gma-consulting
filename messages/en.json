@@ -70,6 +70,13 @@
       "title": "Our",
       "titleAccent": "Services",
       "text": "Tailored consulting and support solutions to help organizations achieve their goals and create lasting impact."
+    },
+    "serviceDetail": {
+      "eyebrow": "Our services",
+      "coverEyebrow": "What we cover",
+      "processEyebrow": "Our process",
+      "resultsEyebrow": "The results",
+      "resultsTitle": "The Value You Get"
     }
   }
 }

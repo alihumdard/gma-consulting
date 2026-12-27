@@ -70,6 +70,13 @@
       "title": "Nos",
       "titleAccent": "Services",
       "text": "Des solutions de conseil et d’accompagnement sur mesure pour aider les organisations à atteindre leurs objectifs et à créer un impact durable."
+    },
+    "serviceDetail": {
+      "eyebrow": "Nos services",
+      "coverEyebrow": "Ce que nous couvrons",
+      "processEyebrow": "Notre processus",
+      "resultsEyebrow": "Les résultats",
+      "resultsTitle": "La valeur que vous obtenez"
     }
   }
 }

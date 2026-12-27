@@ -25,6 +25,13 @@ export type IconName =
   | "clipboard"
   | "lightbulb"
   | "settings"
+  | "search"
+  | "badgeCheck"
+  | "trendingUp"
+  | "package"
+  | "mic"
+  | "palette"
+  | "compass"
   | "chart"
   | "layers"
   | "megaphone";

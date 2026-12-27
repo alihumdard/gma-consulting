@@ -1,7 +1,9 @@
 import {
   Award,
+  BadgeCheck,
   Briefcase,
   Calendar,
+  Compass,
   ChartNoAxesColumnIncreasing,
   ClipboardList,
   Eye,
@@ -13,8 +15,13 @@ import {
   Lightbulb,
   MapPin,
   Megaphone,
+  Mic,
+  Package,
+  Palette,
+  Search,
   Settings,
   Target,
+  TrendingUp,
   Users,
   type LucideProps,
 } from "lucide-react";
@@ -38,6 +45,13 @@ const map = {
   clipboard: ClipboardList,
   lightbulb: Lightbulb,
   settings: Settings,
+  search: Search,
+  badgeCheck: BadgeCheck,
+  trendingUp: TrendingUp,
+  package: Package,
+  mic: Mic,
+  palette: Palette,
+  compass: Compass,
 } satisfies Record<IconName, unknown>;
 
 export function Icon({ name, ...props }: { name: IconName } & LucideProps) {

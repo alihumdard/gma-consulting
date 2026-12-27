@@ -8,8 +8,9 @@ import type { IconName } from "@/content/home";
 type Props = {
   eyebrow: string;
   title: string;
-  cta: string;
-  href: string;
+  /** Optional outline button beside the heading. */
+  cta?: string;
+  href?: string;
   steps: { icon: IconName; title: string; text: string }[];
 };
 
@@ -23,15 +24,17 @@ export function ProcessSteps({ eyebrow, title, cta, href, steps }: Props) {
             <Eyebrow>{eyebrow}</Eyebrow>
             <SectionTitle className="mt-2 max-w-[560px] lg:!text-[36px] lg:!leading-[44px]">{title}</SectionTitle>
           </Reveal>
-          <Reveal variant="right" className="shrink-0">
-            <Link
-              href={href}
-              className="group inline-flex items-center gap-2 rounded-lg border-2 border-gold px-5 py-2.5 text-[14px] font-bold text-ink transition-colors duration-300 hover:bg-gold hover:text-white"
-            >
-              {cta}
-              <ArrowRight className="arrow-nudge size-4" aria-hidden />
-            </Link>
-          </Reveal>
+          {cta && href && (
+            <Reveal variant="right" className="shrink-0">
+              <Link
+                href={href}
+                className="group inline-flex items-center gap-2 rounded-lg border-2 border-gold px-5 py-2.5 text-[14px] font-bold text-ink transition-colors duration-300 hover:bg-gold hover:text-white"
+              >
+                {cta}
+                <ArrowRight className="arrow-nudge size-4" aria-hidden />
+              </Link>
+            </Reveal>
+          )}
         </div>
 
         <ol className="mt-10 grid grid-cols-2 gap-x-5 gap-y-9 lg:grid-cols-4 lg:gap-x-8">
