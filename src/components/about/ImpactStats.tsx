@@ -16,7 +16,7 @@ export function ImpactStats({ eyebrowTop, eyebrowAccent, stats }: Props) {
         <polygon points="250,0 400,0 400,300 330,300" />
         <polygon points="200,0 228,0 300,300 286,300" opacity="0.7" />
       </svg>
-      <div className="relative mx-auto grid max-w-[1240px] gap-8 px-6 text-center md:grid-cols-[1.6fr_1fr_1fr_1fr_1fr] md:items-center md:text-left">
+      <div className="relative mx-auto grid max-w-[1240px] gap-8 px-6 text-center md:grid-cols-[1.4fr_1fr_1fr_1fr_1fr] md:items-center md:gap-10 md:text-left">
         <Reveal variant="left" className="min-w-0 shrink-0 md:border-r md:border-white/15 md:pr-10">
           <h2 className="text-[22px] font-bold leading-tight text-white sm:text-[26px]">
             {eyebrowTop} <span className="text-gold">{eyebrowAccent}</span>
@@ -28,7 +28,7 @@ export function ImpactStats({ eyebrowTop, eyebrowAccent, stats }: Props) {
             <Reveal
               key={s.label}
               delay={i * 120}
-              className="flex flex-col items-center gap-2 whitespace-nowrap text-center md:mx-auto md:border-l md:border-white/15 md:pl-8 md:first:border-0 md:first:pl-0"
+              className="flex flex-col items-center gap-2 whitespace-nowrap text-center md:mx-auto md:border-l md:border-white/15 md:pl-10 md:first:border-0 md:first:pl-0"
             >
               <Icon name={s.icon} strokeWidth={1.8} className="size-8 shrink-0 text-gold" />
               <div className="leading-tight">
