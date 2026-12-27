@@ -63,6 +63,13 @@
       "title": "About",
       "titleAccent": "Us",
       "text": "A trusted consulting partner, committed to turning ideas into concrete, sustainable, and high-impact solutions."
+    },
+    "services": {
+      "breadcrumb": "Services",
+      "eyebrow": "Our services",
+      "title": "Our",
+      "titleAccent": "Services",
+      "text": "Tailored consulting and support solutions to help organizations achieve their goals and create lasting impact."
     }
   }
 }

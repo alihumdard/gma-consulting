@@ -3,14 +3,17 @@ import {
   Briefcase,
   Calendar,
   ChartNoAxesColumnIncreasing,
+  ClipboardList,
   Eye,
   Flag,
   Gem,
   Gift,
   Handshake,
   Layers,
+  Lightbulb,
   MapPin,
   Megaphone,
+  Settings,
   Target,
   Users,
   type LucideProps,
@@ -32,6 +35,9 @@ const map = {
   briefcase: Briefcase,
   calendar: Calendar,
   mapPin: MapPin,
+  clipboard: ClipboardList,
+  lightbulb: Lightbulb,
+  settings: Settings,
 } satisfies Record<IconName, unknown>;
 
 export function Icon({ name, ...props }: { name: IconName } & LucideProps) {

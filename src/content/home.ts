@@ -22,6 +22,9 @@ export type IconName =
   | "briefcase"
   | "calendar"
   | "mapPin"
+  | "clipboard"
+  | "lightbulb"
+  | "settings"
   | "chart"
   | "layers"
   | "megaphone";
