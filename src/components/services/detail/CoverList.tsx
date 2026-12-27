@@ -27,7 +27,7 @@ export function CoverList({ eyebrow, title, text, items }: Props) {
             alt=""
             width={349}
             height={360}
-            className="pointer-events-none absolute bottom-5 right-5 w-[72px] sm:bottom-auto sm:right-10 sm:top-1/2 sm:w-[96px] sm:-translate-y-1/2"
+            className="pointer-events-none absolute bottom-5 right-5 w-[68px] opacity-40 sm:bottom-8 sm:right-10 sm:w-[84px]"
           />
         </Reveal>
 
