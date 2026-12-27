@@ -53,7 +53,7 @@ export const process = {
 };
 
 export const cta = {
-  image: `${IMG}/needatailoredsolutionbg.png`,
+  image: "/images/services/cta-tailored.jpg",
   title: { fr: "Besoin d’une solution", en: "Need a" } satisfies L,
   titleAccent: { fr: "sur mesure ?", en: "Tailored Solution?" } satisfies L,
   text: {
