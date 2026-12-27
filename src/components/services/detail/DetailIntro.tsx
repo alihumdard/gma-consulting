@@ -17,7 +17,7 @@ export function DetailIntro({ image, eyebrow, title, text, highlights }: Props) 
   return (
     <section className="bg-white pb-6 pt-12 lg:pb-8 lg:pt-16">
       <div className="mx-auto grid max-w-[1240px] items-center gap-10 px-6 lg:grid-cols-[1fr_1.05fr] lg:gap-14">
-        <Reveal variant="mask" className="relative mr-3 sm:mr-5">
+        <Reveal variant="mask" className="relative isolate mr-3 sm:mr-5">
           <div className="relative aspect-[3/2] overflow-hidden rounded-2xl shadow-[0_24px_50px_-28px_rgb(0_0_0/0.45)]">
             <Image src={image} alt="" fill sizes="(min-width: 1240px) 580px, (min-width: 1024px) 46vw, 92vw" className="object-cover" />
           </div>
