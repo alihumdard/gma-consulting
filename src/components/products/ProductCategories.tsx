@@ -1,7 +1,11 @@
+"use client";
+
 import Image from "next/image";
 import Link from "next/link";
+import { useRef, useState } from "react";
 import { ArrowRight } from "lucide-react";
 import { Icon } from "@/components/site/icons";
+import { Pagination } from "@/components/site/Pagination";
 import { Reveal } from "@/components/site/Reveal";
 import { Eyebrow, SectionTitle } from "@/components/site/SectionHeading";
 import type { IconName } from "@/content/home";
@@ -13,10 +17,30 @@ type Props = {
   more: string;
   href: string;
   items: { icon: IconName; image: string; title: string; text: string }[];
+  labels: { previous: string; next: string; page: string };
 };
 
-/** "A wide range of branded items": heading with a side note, then product-family cards (cut-out photo on beige, text right). */
-export function ProductCategories({ eyebrow, title, text, more, href, items }: Props) {
+/** Cards per page: two rows of three on desktop. */
+const PER_PAGE = 6;
+
+/**
+ * "A wide range of branded items": heading with a side note, then product-family cards (cut-out photo on beige, text right),
+ * six per page; page numbers only appear once there are more.
+ */
+export function ProductCategories({ eyebrow, title, text, more, href, items, labels }: Props) {
+  const [page, setPage] = useState(1);
+  const gridRef = useRef<HTMLDivElement>(null);
+  const pages = Math.max(1, Math.ceil(items.length / PER_PAGE));
+  const current = Math.min(page, pages);
+  const shown = items.slice((current - 1) * PER_PAGE, current * PER_PAGE);
+
+  const goTo = (n: number) => {
+    setPage(Math.min(Math.max(1, n), pages));
+    // Bring the top of the grid back into view so the new cards are seen from the first one
+    const top = gridRef.current?.getBoundingClientRect().top ?? 0;
+    if (top < 0) window.scrollBy({ top: top - 160, behavior: "smooth" });
+  };
+
   return (
     <section className="bg-white py-12 lg:py-16">
       <div className="mx-auto max-w-[1240px] px-6">
@@ -30,8 +54,8 @@ export function ProductCategories({ eyebrow, title, text, more, href, items }: P
           </Reveal>
         </div>
 
-        <div className="mt-9 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-          {items.map((p, i) => (
+        <div ref={gridRef} key={current} className="mt-9 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+          {shown.map((p, i) => (
             <Reveal key={p.title} delay={(i % 3) * 130} className="h-full">
               <Link
                 href={href}
@@ -61,6 +85,8 @@ export function ProductCategories({ eyebrow, title, text, more, href, items }: P
             </Reveal>
           ))}
         </div>
+
+        <Pagination pages={pages} current={current} onChange={goTo} labels={labels} />
       </div>
     </section>
   );

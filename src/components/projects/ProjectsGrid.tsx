@@ -3,8 +3,9 @@
 import Image from "next/image";
 import Link from "next/link";
 import { useRef, useState } from "react";
-import { ArrowRight, ChevronLeft, ChevronRight } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 import { Icon } from "@/components/site/icons";
+import { Pagination } from "@/components/site/Pagination";
 import { Reveal } from "@/components/site/Reveal";
 import { SectionTitle } from "@/components/site/SectionHeading";
 import type { IconName } from "@/content/home";
@@ -125,44 +126,7 @@ export function ProjectsGrid({ eyebrow, title, titleAccent, text, allLabel, empt
           ))}
         </div>
 
-        {pages > 1 && (
-          <nav aria-label={labels.page} className="mt-10 flex items-center justify-center gap-2">
-            <button
-              type="button"
-              onClick={() => goTo(current - 1)}
-              disabled={current === 1}
-              aria-label={labels.previous}
-              className="grid size-10 cursor-pointer place-items-center rounded-lg border border-black/10 bg-white text-ink transition-colors hover:border-gold hover:text-gold-dark disabled:cursor-default disabled:opacity-40 disabled:hover:border-black/10 disabled:hover:text-ink"
-            >
-              <ChevronLeft className="size-4" aria-hidden />
-            </button>
-            {Array.from({ length: pages }, (_, i) => i + 1).map((n) => (
-              <button
-                key={n}
-                type="button"
-                onClick={() => goTo(n)}
-                aria-current={n === current ? "page" : undefined}
-                aria-label={`${labels.page} ${n}`}
-                className={`grid size-10 cursor-pointer place-items-center rounded-lg border text-[14px] font-bold transition-colors ${
-                  n === current
-                    ? "border-gold bg-gold text-white shadow-[0_10px_22px_-12px_rgb(194_141_44/0.8)]"
-                    : "border-black/10 bg-white text-ink hover:border-gold hover:text-gold-dark"
-                }`}
-              >
-                {n}
-              </button>
-            ))}
-            <button
-              type="button"
-              onClick={() => goTo(current + 1)}
-              disabled={current === pages}
-              aria-label={labels.next}
-              className="grid size-10 cursor-pointer place-items-center rounded-lg border border-black/10 bg-white text-ink transition-colors hover:border-gold hover:text-gold-dark disabled:cursor-default disabled:opacity-40 disabled:hover:border-black/10 disabled:hover:text-ink"
-            >
-              <ChevronRight className="size-4" aria-hidden />
-            </button>
-          </nav>
-        )}
+        <Pagination pages={pages} current={current} onChange={goTo} labels={labels} />
       </div>
     </section>
   );

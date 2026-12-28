@@ -45,6 +45,7 @@ export default async function ProductsPage() {
         more={page.more}
         href={quote}
         items={categories.map((c) => ({ icon: c.icon, image: c.image, title: t(c.title), text: t(c.text) }))}
+        labels={{ previous: dict.common.previous, next: dict.common.next, page: dict.common.page }}
       />
       <WhyChoose title={t(why.title)} items={why.items.map((w) => ({ icon: w.icon, title: t(w.title) }))} />
       <BrandingSolution
