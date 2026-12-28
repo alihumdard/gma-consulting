@@ -66,7 +66,7 @@ export default async function ProjectDetailPage({ params }: PageProps<"/[lang]/p
       />
 
       <section className="bg-white py-12 lg:py-16">
-        <div className="mx-auto grid max-w-[1240px] items-start gap-8 px-6 lg:grid-cols-[1.65fr_1fr] lg:gap-10">
+        <div className="mx-auto grid max-w-[1240px] gap-8 px-6 lg:grid-cols-[1.65fr_1fr] lg:gap-10">
           <Reveal variant="left">
             <ProjectGallery
               images={detail.gallery}
@@ -74,7 +74,7 @@ export default async function ProjectDetailPage({ params }: PageProps<"/[lang]/p
               labels={{ previous: dict.common.previous, next: dict.common.next, goTo: page.photo }}
             />
           </Reveal>
-          <Reveal variant="right" delay={150}>
+          <Reveal variant="right" delay={150} className="h-full">
             <ProjectInfo
               title={page.infoTitle}
               rows={[
@@ -91,9 +91,9 @@ export default async function ProjectDetailPage({ params }: PageProps<"/[lang]/p
 
       <CaseStudy
         rows={[
-          { icon: "target", title: page.challenge, text: t(detail.challenge) },
-          { icon: "lightbulb", title: page.solution, text: t(detail.solution) },
-          { icon: "chart", title: page.results, points: detail.results.map(t) },
+          { kind: "challenge", title: page.challenge, text: t(detail.challenge) },
+          { kind: "solution", title: page.solution, text: t(detail.solution) },
+          { kind: "results", title: page.results, points: detail.results.map(t) },
         ]}
         testimonial={{
           quote: t(detail.testimonial.quote),
