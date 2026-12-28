@@ -34,7 +34,7 @@ export default async function ProductsPage() {
         titleAccent={page.titleAccent}
         text={page.text}
         image={hero.image}
-        focus="threeQuarters"
+        focus="wideRight"
         breadcrumb={{ home: dict.nav.home, href: base, items: [page.breadcrumb] }}
       />
       <ProductCategories

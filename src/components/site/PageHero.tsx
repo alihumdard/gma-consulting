@@ -10,13 +10,27 @@ type Props = {
   image: string;
   /** Trail after "home": a plain string for the current page, or { label, href } for a parent page. */
   breadcrumb?: { home: string; href: string; items: (string | { label: string; href: string })[] };
-  /** Where the photo's subject sits, so phones (which show only a slice) keep it in view. Default: right edge. */
+  /** How the photo is framed: where its subject sits (phones show only a slice) and how dark the wash over it is. */
   focus?: keyof typeof FOCUS;
 };
 
+const DARK = {
+  side: "bg-black/55 sm:bg-transparent sm:bg-gradient-to-r sm:from-ink sm:via-ink/85 sm:to-ink/40",
+  bottom: "from-ink/80 sm:from-ink",
+  title: "",
+};
+
 const FOCUS = {
-  right: { zoom: "origin-right", img: "object-right" },
-  threeQuarters: { zoom: "origin-[70%_50%]", img: "object-[70%_50%]" },
+  right: { zoom: "origin-right sm:origin-center", img: "object-right sm:object-center", ...DARK },
+  threeQuarters: { zoom: "origin-[70%_50%] sm:origin-center", img: "object-[70%_50%] sm:object-center", ...DARK },
+  /** Wide photo that is already dark on its left (products banner): keep its right end whole and the wash light. */
+  wideRight: {
+    zoom: "origin-[66%_50%] sm:origin-right",
+    img: "object-[66%_50%] sm:object-right",
+    side: "bg-black/40 sm:bg-transparent sm:bg-gradient-to-r sm:from-ink sm:via-ink/40 sm:to-transparent",
+    bottom: "from-ink/70 sm:from-ink/50",
+    title: "sm:max-w-[600px]",
+  },
 };
 
 /**
@@ -28,11 +42,11 @@ export function PageHero({ eyebrow, title, titleAccent, text, image, breadcrumb,
     <section className="relative isolate overflow-hidden bg-ink py-16 sm:py-28">
       {/* The photo sits behind the text. Hero photos are 3:1 with the subject on the right,
           so phones anchor that end: the building / chess piece stays whole behind the text. */}
-      <div aria-hidden className={`animate-page-zoom absolute inset-0 ${FOCUS[focus].zoom} sm:origin-center`}>
-        <Image src={image} alt="" fill priority sizes="100vw" className={`object-cover ${FOCUS[focus].img} sm:object-center`} />
+      <div aria-hidden className={`animate-page-zoom absolute inset-0 ${FOCUS[focus].zoom}`}>
+        <Image src={image} alt="" fill priority sizes="100vw" className={`object-cover ${FOCUS[focus].img}`} />
       </div>
-      <div aria-hidden className="absolute inset-0 bg-black/55 sm:bg-transparent sm:bg-gradient-to-r sm:from-ink sm:via-ink/85 sm:to-ink/40" />
-      <div aria-hidden className="absolute inset-0 bg-gradient-to-t from-ink/80 via-transparent to-transparent sm:from-ink" />
+      <div aria-hidden className={`absolute inset-0 ${FOCUS[focus].side}`} />
+      <div aria-hidden className={`absolute inset-0 bg-gradient-to-t via-transparent to-transparent ${FOCUS[focus].bottom}`} />
       <div
         aria-hidden
         className="animate-glow-sweep absolute inset-0 bg-[linear-gradient(115deg,transparent_38%,rgb(194_141_44/0.4)_50%,transparent_62%)]"
@@ -66,7 +80,7 @@ export function PageHero({ eyebrow, title, titleAccent, text, image, breadcrumb,
           <span aria-hidden style={{ animationDelay: "650ms" }} className="animate-draw-x h-[2px] w-6 shrink-0 origin-left bg-gold" />
           {eyebrow}
         </p>
-        <h1 style={{ animationDelay: "550ms" }} className="animate-fade-up mt-3 text-[32px] font-bold leading-[1.15] tracking-[-0.02em] text-white sm:text-[44px] lg:text-[56px] lg:leading-[1.1]">
+        <h1 style={{ animationDelay: "550ms" }} className={`animate-fade-up mt-3 ${FOCUS[focus].title} text-[32px] font-bold leading-[1.15] tracking-[-0.02em] text-white sm:text-[44px] lg:text-[56px] lg:leading-[1.1]`}>
           {title} <span className="text-gold">{titleAccent}</span>
         </h1>
         <p style={{ animationDelay: "800ms" }} className="animate-fade-up mt-4 max-w-[560px] text-[15px] leading-relaxed text-white/75">
