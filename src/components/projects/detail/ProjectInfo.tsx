@@ -9,7 +9,7 @@ export function ProjectInfo({ title, rows }: { title: string; rows: { icon: Icon
       <dl className="mt-4 flex flex-1 flex-col justify-between divide-y divide-black/[0.07]">
         {rows.map((r) => (
           <div key={r.label} className="grid grid-cols-[auto_minmax(0,1fr)] items-center gap-x-3 gap-y-0.5 py-3.5 sm:grid-cols-[auto_120px_minmax(0,1fr)]">
-            <Icon name={r.icon} strokeWidth={1.7} className="row-span-2 size-7 text-gold sm:row-span-1" />
+            <Icon name={r.icon} strokeWidth={1.7} className="row-span-2 size-7 fill-[#f8e7c2] text-gold sm:row-span-1" />
             <dt className="text-[15px] font-bold">{r.label}</dt>
             <dd className="text-[15px] text-ink/75">{r.value}</dd>
           </div>

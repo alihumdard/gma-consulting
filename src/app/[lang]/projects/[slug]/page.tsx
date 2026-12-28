@@ -66,26 +66,26 @@ export default async function ProjectDetailPage({ params }: PageProps<"/[lang]/p
       />
 
       <section className="bg-white py-12 lg:py-16">
-        <div className="mx-auto grid max-w-[1240px] gap-8 px-6 lg:grid-cols-[1.65fr_1fr] lg:gap-10">
-          <Reveal variant="left">
-            <ProjectGallery
-              images={detail.gallery}
-              title={title}
-              labels={{ previous: dict.common.previous, next: dict.common.next, goTo: page.photo }}
-            />
-          </Reveal>
-          <Reveal variant="right" delay={150} className="h-full">
-            <ProjectInfo
-              title={page.infoTitle}
-              rows={[
-                { icon: category(project.category).icon, label: page.category, value: t(category(project.category).label) },
-                { icon: "briefcase", label: page.client, value: t(detail.client) },
-                { icon: "calendar", label: page.duration, value: t(detail.duration) },
-                { icon: "mapPin", label: page.location, value: t(detail.location) },
-                { icon: "users", label: page.stakeholders, value: t(detail.stakeholders) },
-              ]}
-            />
-          </Reveal>
+        <div className="mx-auto max-w-[1240px] px-6">
+          <ProjectGallery
+            images={detail.gallery}
+            title={title}
+            labels={{ previous: dict.common.previous, next: dict.common.next, goTo: page.photo }}
+            aside={
+              <Reveal variant="right" delay={150} className="h-full">
+                <ProjectInfo
+                  title={page.infoTitle}
+                  rows={[
+                    { icon: category(project.category).icon, label: page.category, value: t(category(project.category).label) },
+                    { icon: "briefcase", label: page.client, value: t(detail.client) },
+                    { icon: "calendar", label: page.duration, value: t(detail.duration) },
+                    { icon: "mapPin", label: page.location, value: t(detail.location) },
+                    { icon: "users", label: page.stakeholders, value: t(detail.stakeholders) },
+                  ]}
+                />
+              </Reveal>
+            }
+          />
         </div>
       </section>
 

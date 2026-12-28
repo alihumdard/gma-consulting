@@ -4,19 +4,25 @@ import Image from "next/image";
 import { useRef, useState } from "react";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 
-type Props = { images: string[]; title: string; labels: { previous: string; next: string; goTo: string } };
+type Props = {
+  images: string[];
+  title: string;
+  labels: { previous: string; next: string; goTo: string };
+  /** Card shown beside the large photo on desktop, exactly as tall as it; on phones it follows the thumbnails. */
+  aside?: React.ReactNode;
+};
 
 /** Large photo with previous/next arrows (and swipe on phones), plus a row of thumbnails; photos cross-fade. */
-export function ProjectGallery({ images, title, labels }: Props) {
+export function ProjectGallery({ images, title, labels, aside }: Props) {
   const [active, setActive] = useState(0);
   const touchX = useRef<number | null>(null);
   const count = images.length;
   const go = (i: number) => setActive(((i % count) + count) % count);
 
   return (
-    <div>
+    <div className="grid gap-y-3 lg:grid-cols-[1.65fr_1fr] lg:gap-x-10">
       <div
-        className="relative aspect-[16/10] touch-pan-y select-none overflow-hidden rounded-2xl bg-ink shadow-[0_24px_50px_-30px_rgb(0_0_0/0.5)]"
+        className="relative aspect-[16/10] touch-pan-y lg:col-start-1 lg:row-start-1 lg:aspect-auto lg:h-full lg:min-h-[420px] select-none overflow-hidden rounded-2xl bg-ink shadow-[0_24px_50px_-30px_rgb(0_0_0/0.5)]"
         onTouchStart={(e) => (touchX.current = e.touches[0].clientX)}
         onTouchEnd={(e) => {
           if (touchX.current === null) return;
@@ -54,7 +60,7 @@ export function ProjectGallery({ images, title, labels }: Props) {
       </div>
 
       {count > 1 && (
-        <div className="mt-3 grid grid-cols-4 gap-2.5 sm:gap-3">
+        <div className="grid grid-cols-4 gap-2.5 sm:gap-3 lg:col-start-1 lg:row-start-2">
           {images.map((src, i) => (
             <button
               key={src}
@@ -71,6 +77,7 @@ export function ProjectGallery({ images, title, labels }: Props) {
           ))}
         </div>
       )}
+      {aside && <div className="order-last mt-5 lg:order-none lg:col-start-2 lg:row-start-1 lg:mt-0">{aside}</div>}
     </div>
   );
 }

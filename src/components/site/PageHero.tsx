@@ -16,7 +16,7 @@ type Props = {
 
 const FOCUS = {
   right: { zoom: "origin-right", img: "object-right" },
-  threeQuarters: { zoom: "origin-[78%_50%]", img: "object-[78%_50%]" },
+  threeQuarters: { zoom: "origin-[70%_50%]", img: "object-[70%_50%]" },
 };
 
 /**
