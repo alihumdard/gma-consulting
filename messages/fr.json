@@ -85,6 +85,26 @@
       "title": "Nos",
       "titleAccent": "Projets",
       "text": "Découvrez une sélection de projets qui reflètent notre expertise, notre impact et notre engagement à livrer des résultats concrets."
+    },
+    "projectDetail": {
+      "breadcrumb": "Détails du projet",
+      "eyebrow": "Détails du projet",
+      "infoTitle": "Informations du projet",
+      "category": "Catégorie",
+      "client": "Client",
+      "duration": "Durée",
+      "location": "Lieu",
+      "stakeholders": "Parties prenantes",
+      "challenge": "Le défi",
+      "solution": "Notre solution",
+      "results": "Résultats",
+      "photo": "Photo",
+      "relatedEyebrow": "Projets similaires",
+      "relatedTitle": "Découvrez d’autres projets",
+      "viewAll": "Voir tous les projets",
+      "ctaTitle": "Vous avez un",
+      "ctaAccent": "projet similaire en tête ?",
+      "ctaText": "Parlons de vos objectifs et construisons ensemble une solution adaptée à vos besoins."
     }
   }
 }

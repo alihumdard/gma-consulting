@@ -85,6 +85,26 @@
       "title": "Our",
       "titleAccent": "Projects",
       "text": "Discover a selection of projects that reflect our expertise, impact, and commitment to delivering tangible results."
+    },
+    "projectDetail": {
+      "breadcrumb": "Project Details",
+      "eyebrow": "Project Details",
+      "infoTitle": "Project Information",
+      "category": "Category",
+      "client": "Client",
+      "duration": "Duration",
+      "location": "Location",
+      "stakeholders": "Stakeholders",
+      "challenge": "The Challenge",
+      "solution": "Our Solution",
+      "results": "Results",
+      "photo": "Photo",
+      "relatedEyebrow": "Related projects",
+      "relatedTitle": "Explore More Projects",
+      "viewAll": "View All Projects",
+      "ctaTitle": "Have a",
+      "ctaAccent": "Similar Project in Mind?",
+      "ctaText": "Let’s discuss your goals and build a solution tailored to your needs together."
     }
   }
 }
