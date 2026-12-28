@@ -113,6 +113,13 @@
       "titleAccent": "personnalisés",
       "text": "Des articles promotionnels de qualité et personnalisables pour renforcer la visibilité et l’impact de votre marque.",
       "more": "Demander un devis"
+    },
+    "team": {
+      "breadcrumb": "Équipe",
+      "eyebrow": "Notre équipe",
+      "title": "Rencontrez notre",
+      "titleAccent": "équipe",
+      "text": "Une équipe passionnée et compétente, déterminée à transformer vos idées en impact durable."
     }
   }
 }

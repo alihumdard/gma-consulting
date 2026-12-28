@@ -113,6 +113,13 @@
       "titleAccent": "Products",
       "text": "High-quality, customizable promotional items to enhance your brand visibility and impact.",
       "more": "Request a quote"
+    },
+    "team": {
+      "breadcrumb": "Team",
+      "eyebrow": "Our team",
+      "title": "Meet Our",
+      "titleAccent": "Team",
+      "text": "A passionate and skilled team dedicated to turn your ideas into lasting impact."
     }
   }
 }

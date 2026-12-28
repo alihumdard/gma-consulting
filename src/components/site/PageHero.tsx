@@ -12,7 +12,7 @@ type Props = {
   breadcrumb?: { home: string; href: string; items: (string | { label: string; href: string })[] };
   /** How the photo is framed: where its subject sits (phones show only a slice) and how dark the wash over it is. */
   focus?: keyof typeof FOCUS;
-  /** Phones only: a crop of the subject shown whole under the text, in place of the background photo. */
+  /** Phones only: a tighter crop on the subject used as the background, so it fills the narrow screen. */
   mobileImage?: string;
 };
 
@@ -33,7 +33,7 @@ const FOCUS = {
   wideRight: {
     zoom: "origin-[66%_50%] sm:origin-right",
     img: "object-[66%_50%] sm:object-right",
-    side: "bg-black/40 sm:bg-transparent sm:bg-gradient-to-r sm:from-ink/60 sm:via-transparent sm:to-transparent",
+    side: "bg-black/50 sm:bg-transparent sm:bg-gradient-to-r sm:from-ink/60 sm:via-transparent sm:to-transparent",
     bottom: "from-ink/70 sm:from-transparent",
     title: "sm:max-w-[600px]",
     section: "sm:flex sm:min-h-[calc(100vw*459/2170)] sm:items-center sm:py-8",
@@ -46,12 +46,17 @@ const FOCUS = {
  */
 export function PageHero({ eyebrow, title, titleAccent, text, image, breadcrumb, focus = "right", mobileImage }: Props) {
   return (
-    <section className={`relative isolate overflow-hidden bg-ink ${FOCUS[focus].section} ${mobileImage ? "pb-0 pt-14" : "py-16"}`}>
+    <section className={`relative isolate overflow-hidden bg-ink ${FOCUS[focus].section} py-16`}>
       {/* The photo sits behind the text. Hero photos are 3:1 with the subject on the right,
           so phones anchor that end: the building / chess piece stays whole behind the text. */}
       <div aria-hidden className={`animate-page-zoom absolute inset-0 ${FOCUS[focus].zoom} ${mobileImage ? "hidden sm:block" : ""}`}>
         <Image src={image} alt="" fill priority sizes="100vw" className={`object-cover ${FOCUS[focus].img}`} />
       </div>
+      {mobileImage && (
+        <div aria-hidden className="animate-page-zoom absolute inset-0 origin-center sm:hidden">
+          <Image src={mobileImage} alt="" fill priority sizes="100vw" className="object-cover object-[40%_50%]" />
+        </div>
+      )}
       <div aria-hidden className={`absolute inset-0 ${FOCUS[focus].side}`} />
       <div aria-hidden className={`absolute inset-0 bg-gradient-to-t via-transparent to-transparent ${FOCUS[focus].bottom}`} />
       <div
@@ -94,18 +99,6 @@ export function PageHero({ eyebrow, title, titleAccent, text, image, breadcrumb,
           {text}
         </p>
       </div>
-      {mobileImage && (
-        <div
-          aria-hidden
-          style={{ animationDelay: "950ms" }}
-          className="animate-fade-up relative mt-8 aspect-[1110/459] overflow-hidden sm:hidden"
-        >
-          <div className="animate-page-zoom absolute inset-0 origin-center">
-            <Image src={mobileImage} alt="" fill priority sizes="100vw" className="object-cover" />
-          </div>
-          <div className="absolute inset-x-0 top-0 h-1/4 bg-gradient-to-b from-ink to-transparent" />
-        </div>
-      )}
     </section>
   );
 }

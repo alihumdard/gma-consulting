@@ -31,6 +31,8 @@ import {
   FileText,
   SlidersHorizontal,
   Truck,
+  ShieldCheck,
+  Trophy,
   type LucideProps,
 } from "lucide-react";
 import type { IconName } from "@/content/home";
@@ -68,6 +70,8 @@ const map = {
   fileText: FileText,
   sliders: SlidersHorizontal,
   truck: Truck,
+  shieldCheck: ShieldCheck,
+  trophy: Trophy,
 } satisfies Record<IconName, unknown>;
 
 export function Icon({ name, ...props }: { name: IconName } & LucideProps) {

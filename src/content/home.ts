@@ -42,7 +42,9 @@ export type IconName =
   | "usb"
   | "fileText"
   | "sliders"
-  | "truck";
+  | "truck"
+  | "shieldCheck"
+  | "trophy";
 
 export const heroSlides = [
   {
