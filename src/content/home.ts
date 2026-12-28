@@ -35,7 +35,14 @@ export type IconName =
   | "graduationCap"
   | "chart"
   | "layers"
-  | "megaphone";
+  | "megaphone"
+  | "shirt"
+  | "coffee"
+  | "shoppingBag"
+  | "usb"
+  | "fileText"
+  | "sliders"
+  | "truck";
 
 export const heroSlides = [
   {

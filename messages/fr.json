@@ -105,6 +105,14 @@
       "ctaTitle": "Vous avez un",
       "ctaAccent": "projet similaire en tête ?",
       "ctaText": "Parlons de vos objectifs et construisons ensemble une solution adaptée à vos besoins."
+    },
+    "products": {
+      "breadcrumb": "Produits promotionnels",
+      "eyebrow": "Produits promotionnels",
+      "title": "Produits promotionnels",
+      "titleAccent": "personnalisés",
+      "text": "Des articles promotionnels de qualité et personnalisables pour renforcer la visibilité et l’impact de votre marque.",
+      "more": "Demander un devis"
     }
   }
 }

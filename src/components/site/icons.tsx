@@ -24,6 +24,13 @@ import {
   Target,
   TrendingUp,
   Users,
+  Shirt,
+  Coffee,
+  ShoppingBag,
+  Usb,
+  FileText,
+  SlidersHorizontal,
+  Truck,
   type LucideProps,
 } from "lucide-react";
 import type { IconName } from "@/content/home";
@@ -54,6 +61,13 @@ const map = {
   palette: Palette,
   compass: Compass,
   graduationCap: GraduationCap,
+  shirt: Shirt,
+  coffee: Coffee,
+  shoppingBag: ShoppingBag,
+  usb: Usb,
+  fileText: FileText,
+  sliders: SlidersHorizontal,
+  truck: Truck,
 } satisfies Record<IconName, unknown>;
 
 export function Icon({ name, ...props }: { name: IconName } & LucideProps) {

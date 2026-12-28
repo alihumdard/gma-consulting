@@ -105,6 +105,14 @@
       "ctaTitle": "Have a",
       "ctaAccent": "Similar Project in Mind?",
       "ctaText": "Let’s discuss your goals and build a solution tailored to your needs together."
+    },
+    "products": {
+      "breadcrumb": "Promotional Products",
+      "eyebrow": "Promotional products",
+      "title": "Custom Promotional",
+      "titleAccent": "Products",
+      "text": "High-quality, customizable promotional items to enhance your brand visibility and impact.",
+      "more": "Request a quote"
     }
   }
 }
