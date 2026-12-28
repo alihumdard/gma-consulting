@@ -12,24 +12,31 @@ type Props = {
   breadcrumb?: { home: string; href: string; items: (string | { label: string; href: string })[] };
   /** How the photo is framed: where its subject sits (phones show only a slice) and how dark the wash over it is. */
   focus?: keyof typeof FOCUS;
+  /** Phones only: a crop of the subject shown whole under the text, in place of the background photo. */
+  mobileImage?: string;
 };
 
 const DARK = {
   side: "bg-black/55 sm:bg-transparent sm:bg-gradient-to-r sm:from-ink sm:via-ink/85 sm:to-ink/40",
   bottom: "from-ink/80 sm:from-ink",
   title: "",
+  section: "sm:py-28",
 };
 
 const FOCUS = {
   right: { zoom: "origin-right sm:origin-center", img: "object-right sm:object-center", ...DARK },
   threeQuarters: { zoom: "origin-[70%_50%] sm:origin-center", img: "object-[70%_50%] sm:object-center", ...DARK },
-  /** Wide photo that is already dark on its left (products banner): keep its right end whole and the wash light. */
+  /**
+   * Banner photo already dark on its left (products, 2170×459): from tablets up the hero takes the photo's own
+   * proportions so it shows whole, with only a light wash behind the text.
+   */
   wideRight: {
     zoom: "origin-[66%_50%] sm:origin-right",
     img: "object-[66%_50%] sm:object-right",
-    side: "bg-black/40 sm:bg-transparent sm:bg-gradient-to-r sm:from-ink sm:via-ink/40 sm:to-transparent",
-    bottom: "from-ink/70 sm:from-ink/50",
+    side: "bg-black/40 sm:bg-transparent sm:bg-gradient-to-r sm:from-ink/60 sm:via-transparent sm:to-transparent",
+    bottom: "from-ink/70 sm:from-transparent",
     title: "sm:max-w-[600px]",
+    section: "sm:flex sm:min-h-[calc(100vw*459/2170)] sm:items-center sm:py-8",
   },
 };
 
@@ -37,12 +44,12 @@ const FOCUS = {
  * Dark banner used at the top of inner pages: photo background, gold diagonal glow, eyebrow + title + text.
  * Plays once on load: slow photo zoom, the glow glides in, then breadcrumb, eyebrow, title and text rise one after another.
  */
-export function PageHero({ eyebrow, title, titleAccent, text, image, breadcrumb, focus = "right" }: Props) {
+export function PageHero({ eyebrow, title, titleAccent, text, image, breadcrumb, focus = "right", mobileImage }: Props) {
   return (
-    <section className="relative isolate overflow-hidden bg-ink py-16 sm:py-28">
+    <section className={`relative isolate overflow-hidden bg-ink ${FOCUS[focus].section} ${mobileImage ? "pb-0 pt-14" : "py-16"}`}>
       {/* The photo sits behind the text. Hero photos are 3:1 with the subject on the right,
           so phones anchor that end: the building / chess piece stays whole behind the text. */}
-      <div aria-hidden className={`animate-page-zoom absolute inset-0 ${FOCUS[focus].zoom}`}>
+      <div aria-hidden className={`animate-page-zoom absolute inset-0 ${FOCUS[focus].zoom} ${mobileImage ? "hidden sm:block" : ""}`}>
         <Image src={image} alt="" fill priority sizes="100vw" className={`object-cover ${FOCUS[focus].img}`} />
       </div>
       <div aria-hidden className={`absolute inset-0 ${FOCUS[focus].side}`} />
@@ -53,7 +60,7 @@ export function PageHero({ eyebrow, title, titleAccent, text, image, breadcrumb,
         style={{ animationDelay: "200ms" }}
       />
 
-      <div className="relative mx-auto max-w-[1240px] px-6">
+      <div className="relative mx-auto w-full max-w-[1240px] px-6">
         {breadcrumb && (
           <nav aria-label="Breadcrumb" style={{ animationDelay: "150ms" }} className="animate-fade-up mb-5 flex flex-wrap items-center gap-x-2 gap-y-1 text-[13px] font-medium text-white/60">
             <Link href={breadcrumb.href} className="flex items-center whitespace-nowrap gap-1.5 transition-colors hover:text-gold">
@@ -87,6 +94,18 @@ export function PageHero({ eyebrow, title, titleAccent, text, image, breadcrumb,
           {text}
         </p>
       </div>
+      {mobileImage && (
+        <div
+          aria-hidden
+          style={{ animationDelay: "950ms" }}
+          className="animate-fade-up relative mt-8 aspect-[1110/459] overflow-hidden sm:hidden"
+        >
+          <div className="animate-page-zoom absolute inset-0 origin-center">
+            <Image src={mobileImage} alt="" fill priority sizes="100vw" className="object-cover" />
+          </div>
+          <div className="absolute inset-x-0 top-0 h-1/4 bg-gradient-to-b from-ink to-transparent" />
+        </div>
+      )}
     </section>
   );
 }

@@ -204,14 +204,21 @@ html[lang="fr"] [data-demo="short"]::after { content: "Démo"; }
   to { opacity: 1; }
 }
 
+/* Short rise used instead of fade-up when the phone asks for less motion (battery saver, "remove animations"). */
+@keyframes rise-soft {
+  from { opacity: 0; transform: translateY(14px); }
+  to { opacity: 1; transform: none; }
+}
+
 /* Many phones report "reduce motion" whenever battery saver or "remove animations" is on.
    Rather than switching everything off, keep the calm fades (entrances, scroll reveals, slide changes)
    and drop what moves: zoom, slide-in offsets, bounce and pulsing. */
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  .animate-fade-up, .animate-line-up, .animate-glow-sweep, .animate-header-in { animation-name: fade-in !important; }
-  .animate-ken-burns, .animate-page-zoom, .animate-bounce-slow, .animate-glow,
-  .animate-pulse-ring, .animate-pulse-ring-delay, .animate-draw-x { animation: none !important; }
+  /* Keep gentle motion (short rise, slow zoom, line drawing) so pages still feel alive; drop bouncing and pulsing. */
+  .animate-fade-up, .animate-line-up { animation-name: rise-soft !important; }
+  .animate-glow-sweep, .animate-header-in { animation-name: fade-in !important; }
+  .animate-bounce-slow, .animate-glow, .animate-pulse-ring, .animate-pulse-ring-delay { animation: none !important; }
   .reveal { transform: none !important; }
   .reveal[data-reveal="mask"] > * { clip-path: none; transform: none; transition: none; }
   .scroll-progress { display: none; }

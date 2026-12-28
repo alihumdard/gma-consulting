@@ -5,6 +5,8 @@ const P = "/images/products";
 
 export const hero = {
   image: `${P}/products-hero.jpg`,
+  /** Phones show this crop (the four products) under the hero text. */
+  mobileImage: `${P}/products-hero-mobile.jpg`,
 };
 
 export const intro = {

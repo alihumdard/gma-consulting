@@ -35,6 +35,7 @@ export default async function ProductsPage() {
         text={page.text}
         image={hero.image}
         focus="wideRight"
+        mobileImage={hero.mobileImage}
         breadcrumb={{ home: dict.nav.home, href: base, items: [page.breadcrumb] }}
       />
       <ProductCategories
