@@ -10,19 +10,26 @@ type Props = {
   image: string;
   /** Trail after "home": a plain string for the current page, or { label, href } for a parent page. */
   breadcrumb?: { home: string; href: string; items: (string | { label: string; href: string })[] };
+  /** Where the photo's subject sits, so phones (which show only a slice) keep it in view. Default: right edge. */
+  focus?: keyof typeof FOCUS;
+};
+
+const FOCUS = {
+  right: { zoom: "origin-right", img: "object-right" },
+  threeQuarters: { zoom: "origin-[78%_50%]", img: "object-[78%_50%]" },
 };
 
 /**
  * Dark banner used at the top of inner pages: photo background, gold diagonal glow, eyebrow + title + text.
  * Plays once on load: slow photo zoom, the glow glides in, then breadcrumb, eyebrow, title and text rise one after another.
  */
-export function PageHero({ eyebrow, title, titleAccent, text, image, breadcrumb }: Props) {
+export function PageHero({ eyebrow, title, titleAccent, text, image, breadcrumb, focus = "right" }: Props) {
   return (
     <section className="relative isolate overflow-hidden bg-ink py-16 sm:py-28">
       {/* The photo sits behind the text. Hero photos are 3:1 with the subject on the right,
           so phones anchor that end: the building / chess piece stays whole behind the text. */}
-      <div aria-hidden className="animate-page-zoom absolute inset-0 origin-right sm:origin-center">
-        <Image src={image} alt="" fill priority sizes="100vw" className="object-cover object-right sm:object-center" />
+      <div aria-hidden className={`animate-page-zoom absolute inset-0 ${FOCUS[focus].zoom} sm:origin-center`}>
+        <Image src={image} alt="" fill priority sizes="100vw" className={`object-cover ${FOCUS[focus].img} sm:object-center`} />
       </div>
       <div aria-hidden className="absolute inset-0 bg-black/55 sm:bg-transparent sm:bg-gradient-to-r sm:from-ink sm:via-ink/85 sm:to-ink/40" />
       <div aria-hidden className="absolute inset-0 bg-gradient-to-t from-ink/80 via-transparent to-transparent sm:from-ink" />
@@ -34,8 +41,8 @@ export function PageHero({ eyebrow, title, titleAccent, text, image, breadcrumb 
 
       <div className="relative mx-auto max-w-[1240px] px-6">
         {breadcrumb && (
-          <nav aria-label="Breadcrumb" style={{ animationDelay: "150ms" }} className="animate-fade-up mb-5 flex items-center gap-2 text-[13px] font-medium text-white/60">
-            <Link href={breadcrumb.href} className="flex items-center gap-1.5 transition-colors hover:text-gold">
+          <nav aria-label="Breadcrumb" style={{ animationDelay: "150ms" }} className="animate-fade-up mb-5 flex flex-wrap items-center gap-x-2 gap-y-1 text-[13px] font-medium text-white/60">
+            <Link href={breadcrumb.href} className="flex items-center whitespace-nowrap gap-1.5 transition-colors hover:text-gold">
               <House className="size-3.5" aria-hidden />
               {breadcrumb.home}
             </Link>
@@ -43,7 +50,7 @@ export function PageHero({ eyebrow, title, titleAccent, text, image, breadcrumb 
               const label = typeof item === "string" ? item : item.label;
               const last = i === breadcrumb.items.length - 1;
               return (
-                <span key={label} className="flex items-center gap-2">
+                <span key={label} className={`flex items-center gap-2 ${last ? "" : "whitespace-nowrap"}`}>
                   <ChevronRight className="size-3.5 text-white/30" aria-hidden />
                   {typeof item === "string" ? (
                     <span className={last ? "font-semibold text-white" : ""} aria-current={last ? "page" : undefined}>{label}</span>

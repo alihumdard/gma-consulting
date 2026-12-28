@@ -57,6 +57,7 @@ export default async function ProjectDetailPage({ params }: PageProps<"/[lang]/p
         titleAccent=""
         text={t(detail.heroText)}
         image={detailHero}
+        focus="threeQuarters"
         breadcrumb={{
           home: dict.nav.home,
           href: base,
