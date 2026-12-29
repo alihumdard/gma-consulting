@@ -20,7 +20,7 @@ import {
   type LucideIcon,
 } from "lucide-react";
 
-export type QuoteLabels = {
+export type RequestLabels = {
   name: string;
   namePh: string;
   email: string;
@@ -54,12 +54,15 @@ export type QuoteLabels = {
 };
 
 type Props = {
+  /** "contact" keeps the shared fields only (no timeline, budget or files) and labels the select as the subject. */
+  variant?: "quote" | "contact";
+  /** Choices for the main select: services (quote) or subjects (contact). */
   services: string[];
   timelines: string[];
   budgets: string[];
   /** Address the request is e-mailed to until the API takes quote requests. */
   mailTo: string;
-  labels: QuoteLabels;
+  labels: RequestLabels;
 };
 
 type Values = { name: string; email: string; phone: string; org: string; service: string; details: string; timeline: string; budget: string };
@@ -80,10 +83,11 @@ function size(bytes: number) {
 }
 
 /**
- * Quote request form with client-side checks. Until the API accepts quote requests, sending opens the visitor's
- * e-mail app with the request filled in (files are attached there).
+ * Quote request / contact form with client-side checks. Until the API accepts these requests, sending opens the
+ * visitor's e-mail app with the request filled in (files are attached there).
  */
-export function QuoteForm({ services, timelines, budgets, mailTo, labels }: Props) {
+export function RequestForm({ variant = "quote", services, timelines, budgets, mailTo, labels }: Props) {
+  const full = variant === "quote";
   const uid = useId();
   const [values, setValues] = useState<Values>(EMPTY);
   const [touched, setTouched] = useState<Partial<Record<keyof Values, boolean>>>({});
@@ -146,7 +150,7 @@ export function QuoteForm({ services, timelines, budgets, mailTo, labels }: Prop
       `${labels.details}:`,
       values.details.trim(),
     ].join("\n");
-    const subject = `${labels.mailSubject} – ${values.name.trim()}`;
+    const subject = `${full ? labels.mailSubject : values.service} – ${values.name.trim()}`;
     window.location.href = `mailto:${mailTo}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
     setSent(true);
   };
@@ -254,11 +258,11 @@ export function QuoteForm({ services, timelines, budgets, mailTo, labels }: Prop
           {error("details")}
         </div>
 
-        {select("timeline", labels.timeline, labels.timelinePh, CalendarDays, timelines)}
-        {select("budget", labels.budget, labels.budgetPh, Coins, budgets, { optional: true })}
+        {full && select("timeline", labels.timeline, labels.timelinePh, CalendarDays, timelines)}
+        {full && select("budget", labels.budget, labels.budgetPh, Coins, budgets, { optional: true })}
       </div>
 
-      <div className="mt-6">
+      {full && <div className="mt-6">
         <div className="flex gap-3">
           <Paperclip className="mt-0.5 size-5 shrink-0 -rotate-45 text-gold" aria-hidden />
           <div>
@@ -322,7 +326,7 @@ export function QuoteForm({ services, timelines, budgets, mailTo, labels }: Prop
             ))}
           </ul>
         )}
-      </div>
+      </div>}
 
       <button type="submit" className="btn-gold group mt-7 inline-flex cursor-pointer items-center gap-2.5 rounded-lg px-8 py-3.5 text-[15.5px] font-bold">
         {labels.submit}

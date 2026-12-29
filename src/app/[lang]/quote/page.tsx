@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { lang as langParam } from "next/root-params";
 import { QuoteAside } from "@/components/quote/QuoteAside";
-import { QuoteForm } from "@/components/quote/QuoteForm";
+import { RequestForm } from "@/components/forms/RequestForm";
 import { QuoteProcess } from "@/components/quote/QuoteProcess";
 import { TailoredCta } from "@/components/services/TailoredCta";
 import { PageHero } from "@/components/site/PageHero";
@@ -51,7 +51,7 @@ export default async function QuotePage() {
               <p className="mt-3 max-w-[640px] text-[15.5px] leading-relaxed text-ink/75">{page.formText}</p>
             </Reveal>
             <Reveal className="mt-7">
-              <QuoteForm
+              <RequestForm
                 services={[...services.map((s) => t(s.title)), page.otherService]}
                 timelines={timelines.map(t)}
                 budgets={budgets.map(t)}
