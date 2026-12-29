@@ -187,7 +187,7 @@ export const newsDetails: Record<string, NewsDetail> = {
       text: { fr: "Une stratégie partagée est une stratégie qui se réalise.", en: "A shared strategy is a strategy that gets delivered." },
       ...director,
     },
-    gallery: [`${N}/planning-workshop.jpg`, `${H}/news-1.jpg`, `${A}/whowearegmaconsulting.png`],
+    gallery: [`${N}/planning-workshop.jpg`, `${H}/news-1.jpg`, `${H}/about-team.jpg`],
   },
   "why-branding-matters-for-institutions": {
     intro: {
