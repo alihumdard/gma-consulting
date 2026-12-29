@@ -16,6 +16,8 @@ type Props = {
   mobileImage?: string;
   /** Put the gold accent on its own line from tablets up, so a short title keeps it clear of the banner's gold stripe. */
   accentBreak?: boolean;
+  /** Narrower intro text from tablets up, ending before a gold stripe that sits close to the text (Get a Quote). */
+  narrowText?: boolean;
 };
 
 const DARK = {
@@ -46,7 +48,7 @@ const FOCUS = {
  * Dark banner used at the top of inner pages: photo background, gold diagonal glow, eyebrow + title + text.
  * Plays once on load: slow photo zoom, the glow glides in, then breadcrumb, eyebrow, title and text rise one after another.
  */
-export function PageHero({ eyebrow, title, titleAccent, text, image, breadcrumb, focus = "right", mobileImage, accentBreak = false }: Props) {
+export function PageHero({ eyebrow, title, titleAccent, text, image, breadcrumb, focus = "right", mobileImage, accentBreak = false, narrowText = false }: Props) {
   return (
     <section className={`relative isolate overflow-hidden bg-ink ${FOCUS[focus].section} py-16`}>
       {/* The photo sits behind the text. Hero photos are 3:1 with the subject on the right,
@@ -97,7 +99,7 @@ export function PageHero({ eyebrow, title, titleAccent, text, image, breadcrumb,
         <h1 style={{ animationDelay: "550ms" }} className={`animate-fade-up mt-3 ${FOCUS[focus].title} text-[32px] font-bold leading-[1.15] tracking-[-0.02em] text-white sm:text-[44px] lg:text-[56px] lg:leading-[1.1]`}>
           {title} <span className={`text-gold ${accentBreak ? "sm:block" : ""}`}>{titleAccent}</span>
         </h1>
-        <p style={{ animationDelay: "800ms" }} className="animate-fade-up mt-4 max-w-[560px] text-[15px] leading-relaxed text-white/75">
+        <p style={{ animationDelay: "800ms" }} className={`animate-fade-up mt-4 max-w-[560px] ${narrowText ? "sm:max-w-[290px]" : ""} text-[15px] leading-relaxed text-white/75`}>
           {text}
         </p>
       </div>
