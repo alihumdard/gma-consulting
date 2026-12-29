@@ -50,7 +50,7 @@ export default async function NewsPage() {
       <NewsBoard
         featured={toItem(featured)}
         items={rest.map(toItem)}
-        latest={rest.slice(0, 3).map(toItem)}
+        latest={rest.slice(0, 5).map(toItem)}
         categories={newsCategories.map((c) => ({ key: c.key, label: t(c.label), count: articles.filter((a) => a.category === c.key).length }))}
         labels={{ ...page, previous: dict.common.previous, next: dict.common.next, page: dict.common.page }}
       />
