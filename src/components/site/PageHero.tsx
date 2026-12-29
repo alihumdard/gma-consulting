@@ -108,7 +108,7 @@ export function PageHero({ eyebrow, title, titleAccent, text, image, breadcrumb,
         <h1 style={{ animationDelay: "550ms" }} className={`animate-fade-up mt-3 ${FOCUS[focus].title} text-[32px] font-bold leading-[1.15] tracking-[-0.02em] text-white sm:text-[44px] lg:text-[56px] lg:leading-[1.1]`}>
           {title} <span className={`text-gold ${accentBreak ? "sm:block" : ""}`}>{titleAccent}</span>
         </h1>
-        <p style={{ animationDelay: "800ms" }} className={`animate-fade-up mt-4 max-w-[560px] ${narrowText ? "sm:max-w-[270px]" : ""} text-[15px] leading-relaxed text-white/75`}>
+        <p style={{ animationDelay: "800ms" }} className={`animate-fade-up mt-4 max-w-[560px] ${narrowText ? "sm:max-w-[240px]" : ""} text-[15px] leading-relaxed text-white/75`}>
           {text}
         </p>
       </div>
