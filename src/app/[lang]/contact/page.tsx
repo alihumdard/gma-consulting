@@ -35,7 +35,7 @@ export default async function ContactPage() {
         titleAccent={page.titleAccent}
         text={page.text}
         image={hero.image}
-        focus="wideRightDim"
+        focus="wideShifted"
         mobileImage={hero.mobileImage}
         accentBreak
         narrowText

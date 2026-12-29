@@ -42,6 +42,15 @@ const FOCUS = {
     title: "sm:max-w-[560px]",
     section: "sm:flex sm:min-h-[calc(100vw*459/2170)] sm:items-center sm:py-8",
   },
+  /** wideRightDim with the photo shifted right from tablets up, moving its gold stripe away from the text (Contact). */
+  wideShifted: {
+    zoom: "origin-[66%_50%] sm:origin-[72%_50%]",
+    img: "object-[66%_50%] sm:object-[72%_50%]",
+    side: "bg-black/70 sm:bg-transparent sm:bg-gradient-to-r sm:from-ink/60 sm:via-transparent sm:to-transparent",
+    bottom: "from-ink/70 sm:from-transparent",
+    title: "sm:max-w-[560px]",
+    section: "sm:flex sm:min-h-[calc(100vw*459/2170)] sm:items-center sm:py-8",
+  },
   /** wideRight with a darker wash on phones, for a busy mobile photo (Get a Quote's mug) behind the title. */
   wideRightDim: {
     zoom: "origin-[66%_50%] sm:origin-right",

@@ -24,8 +24,11 @@ export const hours: L[] = [
   { fr: "(Sam – Dim : fermé)", en: "(Sat – Sun: Closed)" },
 ];
 
-/** Google Maps search for the office; the embed needs no API key. */
-export const mapQuery = "Quartier RYAD, Niamey, Niger";
+/**
+ * Google Maps search shown in the embed (no API key needed). Searching "Quartier RYAD" pins a shop of that name, so the
+ * map shows Niamey until the client gives the office's exact location (address or coordinates).
+ */
+export const mapQuery = "Niamey, Niger";
 
 export type TopicIcon = "handshake" | "message" | "headset" | "users";
 

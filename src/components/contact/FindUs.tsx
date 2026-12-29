@@ -36,7 +36,7 @@ export function FindUs({ title, text, mapQuery, mapTitle, openMap, topics }: Pro
           <Reveal variant="zoom" className="overflow-hidden rounded-2xl border border-black/[0.06] shadow-[0_18px_40px_-26px_rgb(0_0_0/0.45)]">
             <iframe
               title={mapTitle}
-              src={`https://www.google.com/maps?q=${q}&z=14&output=embed`}
+              src={`https://www.google.com/maps?q=${q}&z=13&output=embed`}
               loading="lazy"
               referrerPolicy="no-referrer-when-downgrade"
               className="block h-[260px] w-full border-0 sm:h-[300px]"
