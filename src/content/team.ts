@@ -26,6 +26,7 @@ export const members: Member[] = [
   { name: "Ahmed Khan", role: { fr: "Chef de projet", en: "Project Manager" }, photo: `${T}/ahmed-khan.png` },
   { name: "Ayesha Malik", role: { fr: "Responsable marketing", en: "Marketing Lead" }, photo: `${T}/ayesha-malik.png` },
   { name: "Usman Raza", role: { fr: "Responsable technique", en: "Technical Lead" }, photo: `${T}/usman-raza.png` },
+  { name: "Bilal Ahmed", role: { fr: "Développeur full stack", en: "Full Stack Developer" }, photo: `${T}/bilal-ahmed.png` },
   { name: "Fatima Noor", role: { fr: "RH & opérations", en: "HR & Operations" }, photo: `${T}/fatima-noor.png` },
   { name: "Danish Iqbal", role: { fr: "Développement commercial", en: "Business Development" }, photo: `${T}/danish-iqbal.png` },
   { name: "Mariam Shah", role: { fr: "Stratège de contenu", en: "Content Strategist" }, photo: `${T}/mariam-shah.png` },
