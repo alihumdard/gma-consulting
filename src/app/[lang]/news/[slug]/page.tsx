@@ -92,7 +92,7 @@ export default async function NewsDetailPage({ params }: PageProps<"/[lang]/news
             newsHref={newsHref}
             current={article.category}
             categories={newsCategories.map((c) => ({ key: c.key, label: t(c.label), count: articles.filter((a) => a.category === c.key).length }))}
-            recent={others.slice(0, 3).map(toItem)}
+            recent={others.slice(0, 5).map(toItem)}
             labels={{ ...news, recent: page.recent }}
           />
         </div>
