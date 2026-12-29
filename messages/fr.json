@@ -120,6 +120,26 @@
       "title": "Rencontrez notre",
       "titleAccent": "équipe",
       "text": "Une équipe passionnée et compétente, déterminée à transformer vos idées en impact durable."
+    },
+    "news": {
+      "breadcrumb": "Actualités",
+      "eyebrow": "Actualités & analyses",
+      "title": "Dernières actualités &",
+      "titleAccent": "analyses",
+      "text": "Annonces, nouvelles et analyses d’experts de GMA Consulting.",
+      "featuredEyebrow": "À la une",
+      "featuredTitle": "Sous les projecteurs",
+      "moreTitle": "Plus d’actualités & analyses",
+      "readMore": "Lire la suite",
+      "search": "Rechercher une actualité…",
+      "categories": "Catégories",
+      "all": "Toutes les actualités",
+      "latest": "Dernières mises à jour",
+      "empty": "Aucune actualité ne correspond à votre recherche.",
+      "newsletterTitle": "Abonnez-vous à notre newsletter",
+      "newsletterText": "Recevez nos dernières actualités, nouvelles de projets et analyses.",
+      "email": "Votre adresse e-mail",
+      "subscribe": "S’abonner"
     }
   }
 }

@@ -120,6 +120,26 @@
       "title": "Meet Our",
       "titleAccent": "Team",
       "text": "A passionate and skilled team dedicated to turn your ideas into lasting impact."
+    },
+    "news": {
+      "breadcrumb": "News",
+      "eyebrow": "News & insights",
+      "title": "Latest News &",
+      "titleAccent": "Insights",
+      "text": "Updates, announcements, and expert insights from GMA Consulting.",
+      "featuredEyebrow": "Featured news",
+      "featuredTitle": "In the Spotlight",
+      "moreTitle": "More News & Insights",
+      "readMore": "Read More",
+      "search": "Search news or insights…",
+      "categories": "Categories",
+      "all": "All News",
+      "latest": "Latest Updates",
+      "empty": "No news matches your search.",
+      "newsletterTitle": "Subscribe to Our Newsletter",
+      "newsletterText": "Get the latest news, project updates, and insights from GMA Consulting.",
+      "email": "Enter your email address",
+      "subscribe": "Subscribe"
     }
   }
 }
