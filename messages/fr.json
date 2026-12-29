@@ -140,6 +140,20 @@
       "newsletterText": "Recevez nos dernières actualités, nouvelles de projets et analyses.",
       "email": "Votre adresse e-mail",
       "subscribe": "S’abonner"
+    },
+    "newsDetail": {
+      "highlights": "Points clés",
+      "outcome": "Les résultats",
+      "share": "Partager cet article :",
+      "copyLink": "Copier le lien",
+      "copied": "Lien copié",
+      "recent": "Articles récents",
+      "related": "Actualités similaires",
+      "gallery": "Photos",
+      "ctaTitle": "Restez informé avec",
+      "ctaAccent": "GMA Consulting",
+      "ctaText": "Suivez nos dernières actualités, nos événements et nos réussites.",
+      "ctaButton": "Nous contacter"
     }
   }
 }

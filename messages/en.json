@@ -140,6 +140,20 @@
       "newsletterText": "Get the latest news, project updates, and insights from GMA Consulting.",
       "email": "Enter your email address",
       "subscribe": "Subscribe"
+    },
+    "newsDetail": {
+      "highlights": "Key Highlights",
+      "outcome": "The Outcome",
+      "share": "Share This Article:",
+      "copyLink": "Copy link",
+      "copied": "Link copied",
+      "recent": "Recent Posts",
+      "related": "Related News & Insights",
+      "gallery": "Photos",
+      "ctaTitle": "Stay Updated with",
+      "ctaAccent": "GMA Consulting",
+      "ctaText": "Follow our latest news, events, and success stories.",
+      "ctaButton": "Get in Touch"
     }
   }
 }

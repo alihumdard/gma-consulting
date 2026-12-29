@@ -2,8 +2,10 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { useRef, useState } from "react";
-import { ArrowRight, CalendarDays, Clock, Layers, Mail, Search } from "lucide-react";
+import { useEffect, useRef, useState, useSyncExternalStore } from "react";
+import { ArrowRight, Search } from "lucide-react";
+import { Badge, DateLine, NEWSLETTER_CARD, PostList, Rule, SIDEBAR_CARD, SidebarTitle } from "@/components/news/parts";
+import { Newsletter } from "@/components/news/Newsletter";
 import { Pagination } from "@/components/site/Pagination";
 import { Reveal } from "@/components/site/Reveal";
 import { Eyebrow, SectionTitle } from "@/components/site/SectionHeading";
@@ -46,35 +48,30 @@ type Props = {
 /** Cards per page: two rows of two beside the sidebar. */
 const PER_PAGE = 4;
 
-function Badge({ children }: { children: React.ReactNode }) {
-  return (
-    <span className="absolute left-3 top-3 rounded-md bg-gold px-3 py-1 text-[12px] font-bold text-ink shadow-[0_6px_14px_-6px_rgb(0_0_0/0.5)]">
-      {children}
-    </span>
-  );
-}
-
-function DateLine({ date }: { date: string }) {
-  return (
-    <p className="flex items-center gap-2 text-[13px] font-medium text-ink/70">
-      <CalendarDays className="size-4 text-gold-dark" aria-hidden />
-      {date}
-    </p>
-  );
-}
-
-/** Small gold rule under section titles, as in the mockup. */
-const Rule = () => <span aria-hidden className="mt-3 block h-[3px] w-12 rounded-full bg-gold" />;
+/** The URL is only read, never watched. */
+const noSubscribe = () => () => {};
 
 /**
  * News listing: featured article, then the other articles as cards (four per page) filtered by the sidebar's
  * search box and categories; the sidebar also lists the latest updates and the newsletter sign-up.
  */
 export function NewsBoard({ featured, items, categories, latest, labels }: Props) {
-  const [category, setCategory] = useState("all");
-  const [query, setQuery] = useState("");
+  // The article pages' sidebar links here with ?category= or ?q=; those apply until the visitor picks or types.
+  const search = useSyncExternalStore(noSubscribe, () => window.location.search, () => "");
+  const params = new URLSearchParams(search);
+  const urlCategory = params.get("category");
+  const [picked, setCategory] = useState<string | null>(null);
+  const [typed, setQuery] = useState<string | null>(null);
+  const category = picked ?? (categories.some((c) => c.key === urlCategory) ? urlCategory! : "all");
+  const query = typed ?? params.get("q") ?? "";
   const [page, setPage] = useState(1);
   const gridRef = useRef<HTMLDivElement>(null);
+  const fromLink = Boolean(search);
+
+  // Coming from such a link, bring the filtered cards into view once.
+  useEffect(() => {
+    if (fromLink) gridRef.current?.scrollIntoView({ block: "center" });
+  }, [fromLink]);
 
   const q = query.trim().toLowerCase();
   // While filtering, the featured article joins the list so each category shows all of its articles.
@@ -211,11 +208,8 @@ export function NewsBoard({ featured, items, categories, latest, labels }: Props
             </form>
           </Reveal>
 
-          <Reveal variant="right" delay={100} className="rounded-2xl border border-[#efe3cf] bg-[#fcf8f1] p-5 shadow-[0_14px_34px_-24px_rgb(194_141_44/0.45)]">
-            <h2 className="flex items-center gap-2.5 text-[20px] font-extrabold">
-              <Layers className="size-6 text-gold" aria-hidden />
-              {labels.categories}
-            </h2>
+          <Reveal variant="right" delay={100} className={SIDEBAR_CARD}>
+            <SidebarTitle icon="layers">{labels.categories}</SidebarTitle>
             <ul className="mt-3 divide-y divide-black/[0.06]">
               {[{ key: "all", label: labels.all, count: total }, ...categories].map((c) => {
                 const on = category === c.key;
@@ -238,48 +232,13 @@ export function NewsBoard({ featured, items, categories, latest, labels }: Props
             </ul>
           </Reveal>
 
-          <Reveal variant="right" delay={150} className="rounded-2xl border border-[#efe3cf] bg-[#fcf8f1] p-5 shadow-[0_14px_34px_-24px_rgb(194_141_44/0.45)]">
-            <h2 className="flex items-center gap-2.5 text-[20px] font-extrabold">
-              <Clock className="size-6 text-gold" aria-hidden />
-              {labels.latest}
-            </h2>
-            <ul className="mt-4 divide-y divide-black/[0.06]">
-              {latest.map((n) => (
-                <li key={n.href}>
-                  <Link href={n.href} className="group flex items-center gap-3.5 py-3">
-                    <span className="relative h-16 w-24 shrink-0 overflow-hidden rounded-lg">
-                      <Image src={n.image} alt="" fill sizes="96px" className="object-cover transition-transform duration-500 group-hover:scale-110" />
-                    </span>
-                    <span>
-                      <span className="line-clamp-2 text-[14.5px] font-bold leading-snug transition-colors group-hover:text-gold-dark">{n.title}</span>
-                      <span className="mt-1 block">
-                        <DateLine date={n.date} />
-                      </span>
-                    </span>
-                  </Link>
-                </li>
-              ))}
-            </ul>
+          <Reveal variant="right" delay={150} className={SIDEBAR_CARD}>
+            <SidebarTitle icon="clock">{labels.latest}</SidebarTitle>
+            <PostList items={latest} />
           </Reveal>
 
-          <Reveal variant="right" delay={200} className="relative isolate flex flex-1 flex-col justify-center overflow-hidden rounded-2xl bg-ink p-7 text-center text-white">
-            <span aria-hidden className="absolute -bottom-16 -right-16 -z-10 size-48 rounded-full border-[10px] border-gold/40 blur-[1px]" />
-            <span aria-hidden className="absolute -right-24 top-1/2 -z-10 size-56 rounded-full bg-gold/15 blur-3xl" />
-            <Mail className="mx-auto size-10 text-gold" strokeWidth={1.5} aria-hidden />
-            <h2 className="mt-3 text-[22px] font-extrabold leading-tight">{labels.newsletterTitle}</h2>
-            <p className="mt-2 text-[14px] leading-relaxed text-white/75">{labels.newsletterText}</p>
-            <form onSubmit={(e) => e.preventDefault()} className="mt-5 flex rounded-lg bg-white p-1">
-              <input
-                type="email"
-                required
-                placeholder={labels.email}
-                aria-label={labels.email}
-                className="min-w-0 flex-1 bg-transparent px-3 text-[14px] text-ink outline-none placeholder:text-ink/45"
-              />
-              <button type="submit" aria-label={labels.subscribe} className="grid size-10 cursor-pointer place-items-center rounded-md bg-gold text-ink transition-colors hover:bg-gold-dark hover:text-white">
-                <ArrowRight className="size-4" aria-hidden />
-              </button>
-            </form>
+          <Reveal variant="right" delay={200} className={`${NEWSLETTER_CARD} flex flex-1 flex-col justify-center`}>
+            <Newsletter title={labels.newsletterTitle} text={labels.newsletterText} email={labels.email} subscribe={labels.subscribe} />
           </Reveal>
         </aside>
 
