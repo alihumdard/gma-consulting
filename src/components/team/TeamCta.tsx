@@ -12,8 +12,8 @@ type Props = { image: string; title: string; titleAccent: string; titleEnd: stri
 export function TeamCta({ image, title, titleAccent, titleEnd, text, button, href }: Props) {
   return (
     <section className="relative isolate flex items-center overflow-hidden bg-[#070708] md:min-h-[calc(100vw*251/2170)]">
-      <Image src={image} alt="" fill sizes="100vw" className="-z-10 object-cover object-left md:object-center" />
-      <div aria-hidden className="absolute inset-0 -z-10 bg-black/65 md:hidden" />
+      <Image src={image} alt="" fill sizes="100vw" className="-z-10 object-cover object-[4%_50%] md:object-center" />
+      <div aria-hidden className="absolute inset-0 -z-10 bg-gradient-to-b from-black/25 via-black/50 to-black/70 md:hidden" />
 
       <Reveal className="flex w-full flex-col items-center gap-6 px-6 py-10 text-center md:flex-row md:justify-between md:gap-8 md:py-5 md:pl-[24%] md:pr-[17%] md:text-left">
         <div>
