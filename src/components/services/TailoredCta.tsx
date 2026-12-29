@@ -7,6 +7,8 @@ type Props = {
   image: string;
   title: string;
   titleAccent: string;
+  /** Words after the gold accent, e.g. "in Mind?" in "Have a Project in Mind?". */
+  titleEnd?: string;
   text: string;
   button: string;
   href: string;
@@ -17,7 +19,7 @@ type Props = {
  * The photo is an 8:1 strip, so on desktop the band keeps that ratio and nothing is cropped; the text sits in the dark middle
  * between the building and the swoosh. On phones the building end shows under a dark wash.
  */
-export function TailoredCta({ image, title, titleAccent, text, button, href }: Props) {
+export function TailoredCta({ image, title, titleAccent, titleEnd, text, button, href }: Props) {
   return (
     <section className="relative isolate flex items-center overflow-hidden bg-[#070708] md:min-h-[calc(100vw/8)]">
       <Image src={image} alt="" fill sizes="100vw" className="-z-10 object-cover object-left md:object-center" />
@@ -27,6 +29,7 @@ export function TailoredCta({ image, title, titleAccent, text, button, href }: P
         <div className="md:max-w-[520px] md:border-l-2 md:border-gold md:pl-6">
           <h2 className="text-[26px] font-bold leading-tight text-white md:text-[24px] lg:text-[30px]">
             {title} <span className="text-gold">{titleAccent}</span>
+            {titleEnd && <> {titleEnd}</>}
           </h2>
           <p className="mt-2 text-[15px] leading-relaxed text-white/80 md:text-[14px] lg:text-[15px]">{text}</p>
         </div>
