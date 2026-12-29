@@ -155,7 +155,7 @@ export function NewsBoard({ featured, items, categories, latest, labels }: Props
             {shown.map((n, i) => (
               <Reveal key={n.href} delay={(i % 2) * 130} className="h-full">
                 <article className="group flex h-full flex-col overflow-hidden rounded-xl border border-black/[0.06] bg-white shadow-[0_8px_26px_-16px_rgb(0_0_0/0.25)] transition-all duration-300 hover:-translate-y-1 hover:border-gold/40 hover:shadow-[0_22px_40px_-22px_rgb(0_0_0/0.3)]">
-                  <Link href={n.href} className="relative block aspect-[16/8] overflow-hidden">
+                  <Link href={n.href} className="relative block aspect-[16/7] overflow-hidden">
                     <Image
                       src={n.image}
                       alt={n.title}
@@ -165,15 +165,15 @@ export function NewsBoard({ featured, items, categories, latest, labels }: Props
                     />
                     <Badge>{n.categoryLabel}</Badge>
                   </Link>
-                  <div className="flex flex-1 flex-col p-5">
+                  <div className="flex flex-1 flex-col px-5 pb-5 pt-4">
                     <DateLine date={n.date} />
-                    <h3 className="mt-2 text-[18px] font-extrabold leading-snug">
+                    <h3 className="mt-2 line-clamp-2 min-h-[2lh] text-[18px] font-extrabold leading-snug">
                       <Link href={n.href} className="transition-colors hover:text-gold-dark">
                         {n.title}
                       </Link>
                     </h3>
-                    <p className="mt-2 flex-1 text-[14px] leading-relaxed text-ink/70">{n.excerpt}</p>
-                    <Link href={n.href} className="mt-4 inline-flex w-fit items-center gap-2 text-[14.5px] font-bold text-gold-dark">
+                    <p className="mt-1.5 line-clamp-2 min-h-[2lh] flex-1 text-[14px] leading-relaxed text-ink/70">{n.excerpt}</p>
+                    <Link href={n.href} className="mt-3 inline-flex w-fit items-center gap-2 text-[14.5px] font-bold text-gold-dark">
                       {labels.readMore}
                       <ArrowRight className="arrow-nudge size-4" aria-hidden />
                     </Link>
@@ -182,11 +182,9 @@ export function NewsBoard({ featured, items, categories, latest, labels }: Props
               </Reveal>
             ))}
           </div>
-
-          <Pagination pages={pages} current={current} onChange={goTo} labels={labels} />
         </div>
 
-        <aside className="space-y-6">
+        <aside className="order-last flex flex-col gap-6 lg:order-none lg:col-start-2 lg:row-start-1">
           <Reveal variant="right">
             <form
               role="search"
@@ -264,7 +262,7 @@ export function NewsBoard({ featured, items, categories, latest, labels }: Props
             </ul>
           </Reveal>
 
-          <Reveal variant="right" delay={200} className="relative isolate overflow-hidden rounded-2xl bg-ink p-7 text-center text-white">
+          <Reveal variant="right" delay={200} className="relative isolate flex flex-1 flex-col justify-center overflow-hidden rounded-2xl bg-ink p-7 text-center text-white">
             <span aria-hidden className="absolute -bottom-16 -right-16 -z-10 size-48 rounded-full border-[10px] border-gold/40 blur-[1px]" />
             <span aria-hidden className="absolute -right-24 top-1/2 -z-10 size-56 rounded-full bg-gold/15 blur-3xl" />
             <Mail className="mx-auto size-10 text-gold" strokeWidth={1.5} aria-hidden />
@@ -284,6 +282,11 @@ export function NewsBoard({ featured, items, categories, latest, labels }: Props
             </form>
           </Reveal>
         </aside>
+
+        {/* Below the cards only, so the sidebar ends level with the last row of cards. */}
+        <div className="-mt-10 min-w-0 lg:col-start-1 lg:row-start-2">
+          <Pagination pages={pages} current={current} onChange={goTo} labels={labels} />
+        </div>
       </div>
     </section>
   );
