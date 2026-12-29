@@ -35,7 +35,7 @@ const FOCUS = {
     img: "object-[66%_50%] sm:object-right",
     side: "bg-black/50 sm:bg-transparent sm:bg-gradient-to-r sm:from-ink/60 sm:via-transparent sm:to-transparent",
     bottom: "from-ink/70 sm:from-transparent",
-    title: "sm:max-w-[600px]",
+    title: "sm:max-w-[560px]",
     section: "sm:flex sm:min-h-[calc(100vw*459/2170)] sm:items-center sm:py-8",
   },
 };
