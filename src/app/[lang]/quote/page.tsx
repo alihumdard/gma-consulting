@@ -37,6 +37,7 @@ export default async function QuotePage() {
         image={hero.image}
         focus="wideRight"
         mobileImage={hero.mobileImage}
+        accentBreak
         breadcrumb={{ home: dict.nav.home, href: base, items: [page.breadcrumb] }}
       />
 
