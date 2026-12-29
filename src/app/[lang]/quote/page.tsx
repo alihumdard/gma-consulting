@@ -35,7 +35,7 @@ export default async function QuotePage() {
         titleAccent={page.titleAccent}
         text={page.text}
         image={hero.image}
-        focus="wideRight"
+        focus="wideRightDim"
         mobileImage={hero.mobileImage}
         accentBreak
         narrowText
