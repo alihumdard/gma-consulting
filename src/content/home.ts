@@ -252,7 +252,7 @@ export const news: { slug: string; date: string; image: string; title: L }[] = [
     },
   },
   {
-    slug: "new-partnership-institutional-communication",
+    slug: "new-partnership-institutional-support",
     date: "2026-12-08",
     image: `${IMG}/news-2.jpg`,
     title: {
@@ -261,7 +261,7 @@ export const news: { slug: string; date: string; image: string; title: L }[] = [
     },
   },
   {
-    slug: "innovation-and-impact",
+    slug: "keys-to-successful-project-implementation",
     date: "2026-11-28",
     image: `${IMG}/news-3.jpg`,
     title: {
