@@ -37,8 +37,7 @@ export default async function ContactPage() {
         image={hero.image}
         focus="wideShifted"
         mobileImage={hero.mobileImage}
-        accentBreak
-        narrowText
+        narrowText="medium"
         breadcrumb={{ home: dict.nav.home, href: base, items: [page.breadcrumb] }}
       />
 

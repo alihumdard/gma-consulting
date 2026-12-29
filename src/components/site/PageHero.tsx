@@ -16,8 +16,11 @@ type Props = {
   mobileImage?: string;
   /** Put the gold accent on its own line from tablets up, so a short title keeps it clear of the banner's gold stripe. */
   accentBreak?: boolean;
-  /** Narrower intro text from tablets up, ending before a gold stripe that sits close to the text (Get a Quote). */
-  narrowText?: boolean;
+  /**
+   * Narrower intro text from tablets up, ending before a gold stripe close to the text:
+   * true or "narrow" = 240px (Get a Quote), "medium" = 360px (Contact).
+   */
+  narrowText?: boolean | "narrow" | "medium";
 };
 
 const DARK = {
@@ -42,14 +45,15 @@ const FOCUS = {
     title: "sm:max-w-[560px]",
     section: "sm:flex sm:min-h-[calc(100vw*459/2170)] sm:items-center sm:py-8",
   },
-  /** wideRightDim with the photo shifted right from tablets up, moving its gold stripe away from the text (Contact). */
+  /** Contact: whole photo on desktops (banner at the photo's ratio); where the text needs more height, the photo shifts right so its stripe clears the text. */
   wideShifted: {
     zoom: "origin-[66%_50%] sm:origin-[72%_50%]",
     img: "object-[66%_50%] sm:object-[72%_50%]",
     side: "bg-black/70 sm:bg-transparent sm:bg-gradient-to-r sm:from-ink/60 sm:via-transparent sm:to-transparent",
     bottom: "from-ink/70 sm:from-transparent",
     title: "sm:max-w-[560px]",
-    section: "sm:flex sm:min-h-[calc(100vw*459/2170)] sm:items-center sm:py-8",
+    // Banner height = the photo's own ratio (2170×388) with tight padding, so desktops show the whole photo uncropped.
+    section: "sm:flex sm:min-h-[calc(100vw*388/2170)] sm:items-center sm:py-5",
   },
   /** wideRight with a darker wash on phones, for a busy mobile photo (Get a Quote's mug) behind the title. */
   wideRightDim: {
@@ -117,7 +121,7 @@ export function PageHero({ eyebrow, title, titleAccent, text, image, breadcrumb,
         <h1 style={{ animationDelay: "550ms" }} className={`animate-fade-up mt-3 ${FOCUS[focus].title} text-[32px] font-bold leading-[1.15] tracking-[-0.02em] text-white sm:text-[44px] lg:text-[56px] lg:leading-[1.1]`}>
           {title} <span className={`text-gold ${accentBreak ? "sm:block" : ""}`}>{titleAccent}</span>
         </h1>
-        <p style={{ animationDelay: "800ms" }} className={`animate-fade-up mt-4 max-w-[560px] ${narrowText ? "sm:max-w-[240px]" : ""} text-[15px] leading-relaxed text-white/75`}>
+        <p style={{ animationDelay: "800ms" }} className={`animate-fade-up mt-4 max-w-[560px] ${narrowText === "medium" ? "sm:max-w-[360px]" : narrowText ? "sm:max-w-[240px]" : ""} text-[15px] leading-relaxed text-white/75`}>
           {text}
         </p>
       </div>
