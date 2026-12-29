@@ -37,19 +37,19 @@ export function Article({ title, lead, image, date, categoryLabel, intro, highli
       </Reveal>
 
       <Reveal variant="zoom" className="mt-7">
-        <div className="relative aspect-[16/9] overflow-hidden rounded-2xl shadow-[0_24px_48px_-28px_rgb(0_0_0/0.55)]">
-          <Image src={image} alt={title} fill priority sizes="(min-width: 1240px) 820px, (min-width: 1024px) 64vw, 92vw" className="object-cover" />
+        <div className="relative aspect-[16/9] overflow-hidden rounded-2xl sm:aspect-[16/7] shadow-[0_24px_48px_-28px_rgb(0_0_0/0.55)]">
+          <Image src={image} alt={title} fill priority sizes="(min-width: 1240px) 820px, (min-width: 1024px) 64vw, 92vw" className="object-cover object-[50%_35%]" />
         </div>
       </Reveal>
 
-      <div className="mt-8 grid gap-7 md:grid-cols-[minmax(0,1fr)_240px]">
+      <div className="mt-7 grid gap-7 md:grid-cols-[minmax(0,1fr)_230px]">
         <Reveal>
-          <p className="text-[15.5px] leading-relaxed text-ink/80">{intro}</p>
-          <div className="mt-7">
+          <p className="text-[15px] leading-relaxed text-ink/80">{intro}</p>
+          <div className="mt-6">
             <BarTitle>{labels.highlights}</BarTitle>
-            <ul className="mt-4 space-y-2.5">
+            <ul className="mt-3.5 space-y-2">
               {highlights.map((h) => (
-                <li key={h} className="flex gap-3 text-[15px] leading-snug text-ink/80">
+                <li key={h} className="flex gap-3 text-[14.5px] leading-snug text-ink/80">
                   <span className="mt-px grid size-5 shrink-0 place-items-center rounded-full bg-gold text-white">
                     <Check className="size-3.5" strokeWidth={3} aria-hidden />
                   </span>
@@ -61,33 +61,34 @@ export function Article({ title, lead, image, date, categoryLabel, intro, highli
         </Reveal>
 
         <Reveal variant="right" delay={120} className="md:self-start">
-          <figure className="rounded-2xl border border-[#efe3cf] bg-[#fcf8f1] p-6 shadow-[0_14px_34px_-24px_rgb(194_141_44/0.45)]">
-            <span aria-hidden className="block font-serif text-[64px] font-bold leading-[0.6] text-gold">
+          <figure className="rounded-2xl border border-[#f3e6cc] bg-[#fdf3e0] px-5 py-6 shadow-[0_14px_34px_-24px_rgb(194_141_44/0.5)]">
+            <span aria-hidden className="block font-serif text-[60px] font-bold leading-[0.55] text-gold">
               &ldquo;
             </span>
-            <blockquote className="mt-4 text-[15px] italic leading-relaxed text-ink/85">&ldquo;{quote.text}&rdquo;</blockquote>
-            <figcaption className="mt-5 border-t border-gold/40 pt-4">
-              <span className="block text-[15px] font-extrabold">{quote.name}</span>
-              <span className="mt-0.5 block text-[13px] leading-snug text-ink/65">{quote.role}</span>
+            <blockquote className="mt-3 text-[15px] font-medium italic leading-snug text-ink">&ldquo;{quote.text}&rdquo;</blockquote>
+            <figcaption className="mt-5">
+              <span aria-hidden className="block h-[2px] w-9 rounded-full bg-ink" />
+              <span className="mt-3 block text-[15.5px] font-extrabold">{quote.name}</span>
+              <span className="mt-0.5 block text-[13px] leading-snug text-ink/70">{quote.role}</span>
             </figcaption>
           </figure>
         </Reveal>
       </div>
 
-      <Reveal className="mt-8">
+      <Reveal className="mt-7">
         <BarTitle>{labels.outcome}</BarTitle>
-        <p className="mt-3 text-[15.5px] leading-relaxed text-ink/80">{outcome}</p>
+        <p className="mt-3 text-[15px] leading-relaxed text-ink/80">{outcome}</p>
       </Reveal>
 
-      <ul aria-label={labels.gallery} className="mt-8 grid grid-cols-3 gap-3 sm:gap-4">
+      <ul aria-label={labels.gallery} className="mt-7 grid grid-cols-3 gap-3 sm:gap-4">
         {gallery.map((src, i) => (
-          <Reveal as="li" key={src} delay={i * 110} className="group relative aspect-[4/3] overflow-hidden rounded-xl shadow-[0_14px_30px_-20px_rgb(0_0_0/0.5)]">
+          <Reveal as="li" key={src} delay={i * 110} className="group relative aspect-[4/3] overflow-hidden rounded-xl sm:aspect-[16/10] shadow-[0_14px_30px_-20px_rgb(0_0_0/0.5)]">
             <Image src={src} alt="" fill sizes="(min-width: 1240px) 270px, 31vw" className="object-cover transition-transform duration-700 ease-out group-hover:scale-105" />
           </Reveal>
         ))}
       </ul>
 
-      <Reveal className="mt-7">
+      <Reveal className="mt-6">
         <ShareBar title={title} labels={labels} />
       </Reveal>
     </article>

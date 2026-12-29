@@ -26,7 +26,7 @@ type Props = {
 export function DetailSidebar({ newsHref, categories, current, recent, labels }: Props) {
   const total = categories.reduce((s, c) => s + c.count, 0);
   return (
-    <aside className="space-y-6">
+    <aside className="flex flex-col gap-6">
       <Reveal variant="right">
         <form
           role="search"
@@ -75,7 +75,7 @@ export function DetailSidebar({ newsHref, categories, current, recent, labels }:
         <PostList items={recent} />
       </Reveal>
 
-      <Reveal variant="right" delay={200} className={NEWSLETTER_CARD}>
+      <Reveal variant="right" delay={200} className={`${NEWSLETTER_CARD} flex flex-1 flex-col justify-center`}>
         <Newsletter title={labels.newsletterTitle} text={labels.newsletterText} email={labels.email} subscribe={labels.subscribe} />
       </Reveal>
     </aside>
