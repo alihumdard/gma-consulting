@@ -36,7 +36,7 @@ export default async function PrivacyPage() {
         titleAccent={page.titleAccent}
         text={page.text}
         image={hero.image}
-        focus="wideRight"
+        focus="wideRightDim"
         mobileImage={hero.mobileImage}
         breadcrumb={{ home: dict.nav.home, href: base, items: [page.breadcrumb] }}
       />
