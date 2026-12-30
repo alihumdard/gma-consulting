@@ -104,6 +104,10 @@ export async function Footer({ lang, dict, settings }: { lang: Locale; dict: Dic
         <div className="flex flex-col items-center justify-between gap-1 border-t border-white/15 py-4 text-center text-[12.5px] sm:flex-row sm:gap-3 sm:py-5 sm:text-[13.5px]">
           <p className="text-white/85">
             © {year} {settings.site_name}. {dict.common.rights}
+            <span aria-hidden className="mx-2 text-white/35">|</span>
+            <Link href={pageHref(base, "privacy")} className="underline-offset-2 transition-colors hover:text-gold hover:underline">
+              {dict.common.privacy}
+            </Link>
           </p>
           <p className="font-semibold text-gold">{dict.common.conception}</p>
         </div>

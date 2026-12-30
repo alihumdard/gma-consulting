@@ -23,7 +23,8 @@
     "next": "Next",
     "goToSlide": "Go to slide",
     "chatWhatsapp": "Chat on WhatsApp",
-    "page": "Page"
+    "page": "Page",
+    "privacy": "Privacy Policy"
   },
   "home": {
     "aboutEyebrow": "About us",
@@ -240,6 +241,29 @@
       "ctaAccent": "Work Together?",
       "ctaText": "Get in touch today and let’s turn your ideas into impact.",
       "ctaButton": "Get a Quote"
+    },
+    "privacy": {
+      "breadcrumb": "Privacy Policy",
+      "eyebrow": "Legal information",
+      "title": "Privacy",
+      "titleAccent": "Policy",
+      "text": "How we collect, use, and protect your information.",
+      "introEyebrow": "Privacy policy",
+      "introTitle": "Our Commitment to Your Privacy",
+      "introText": "At GMA Consulting, we value your trust and are committed to protecting your personal information. This Privacy Policy explains how we collect, use, store, and safeguard your data when you visit our website or interact with our services.",
+      "glance": "At a Glance",
+      "questionTitle": "Have a Privacy Question?",
+      "questionText": "If you have any questions about this Privacy Policy or how we handle your data, feel free to contact us.",
+      "questionButton": "Contact Us",
+      "details": "Policy Details",
+      "effective": "Effective Date",
+      "updated": "Last Updated",
+      "version": "Version",
+      "ctaTitle": "Your",
+      "ctaAccent": "Trust",
+      "ctaEnd": "Matters to Us",
+      "ctaText": "We are committed to transparency, security, and responsible data use.",
+      "ctaButton": "Contact Us"
     }
   }
 }

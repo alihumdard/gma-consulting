@@ -23,7 +23,8 @@
     "next": "Suivant",
     "goToSlide": "Aller à la diapositive",
     "chatWhatsapp": "Discuter sur WhatsApp",
-    "page": "Page"
+    "page": "Page",
+    "privacy": "Politique de confidentialité"
   },
   "home": {
     "aboutEyebrow": "À propos",
@@ -240,6 +241,29 @@
       "ctaAccent": "travailler ensemble ?",
       "ctaText": "Contactez-nous dès aujourd’hui pour transformer vos idées en impact.",
       "ctaButton": "Demander un devis"
+    },
+    "privacy": {
+      "breadcrumb": "Politique de confidentialité",
+      "eyebrow": "Informations légales",
+      "title": "Politique de",
+      "titleAccent": "confidentialité",
+      "text": "Comment nous collectons, utilisons et protégeons vos informations.",
+      "introEyebrow": "Politique de confidentialité",
+      "introTitle": "Notre engagement pour votre vie privée",
+      "introText": "Chez GMA Consulting, nous tenons à votre confiance et nous nous engageons à protéger vos données personnelles. Cette politique explique comment nous collectons, utilisons, conservons et protégeons vos données lorsque vous visitez notre site ou faites appel à nos services.",
+      "glance": "En bref",
+      "questionTitle": "Une question sur vos données ?",
+      "questionText": "Pour toute question sur cette politique ou sur la manière dont nous traitons vos données, n’hésitez pas à nous contacter.",
+      "questionButton": "Nous contacter",
+      "details": "Détails de la politique",
+      "effective": "Date d’entrée en vigueur",
+      "updated": "Dernière mise à jour",
+      "version": "Version",
+      "ctaTitle": "Votre",
+      "ctaAccent": "confiance",
+      "ctaEnd": "compte pour nous",
+      "ctaText": "Nous nous engageons pour la transparence, la sécurité et un usage responsable des données.",
+      "ctaButton": "Nous contacter"
     }
   }
 }
